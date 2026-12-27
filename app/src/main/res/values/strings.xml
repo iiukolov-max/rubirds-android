@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">RU-BIRDS</string>
+    <string name="track_notification_channel">Полевой GPS-трек</string>
+</resources>

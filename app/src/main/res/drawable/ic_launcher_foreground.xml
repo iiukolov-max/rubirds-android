@@ -1,0 +1,5 @@
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="24%" android:insetRight="24%"
+    android:insetTop="20%" android:insetBottom="23%">
+    <bitmap android:src="@drawable/site_owl" android:gravity="fill" android:filter="true"/>
+</inset>
