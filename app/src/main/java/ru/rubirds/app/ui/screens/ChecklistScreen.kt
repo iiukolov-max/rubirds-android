@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -90,6 +91,22 @@ fun ChecklistScreen(
     onVoiceChoice: (TaxonEntity) -> Unit,
     onResetVoice: () -> Unit,
     onDismissChoice: () -> Unit,
+    onStartSmartVoice: (Boolean) -> Unit = {},
+    smartVoiceActive: Boolean = false,
+    canCorrectVoice: Boolean = false,
+    onCorrectLastVoiceSpecies: (TaxonEntity) -> Unit = {},
+    onFinishSmartVoice: () -> Unit = {},
+    onCancelSmartVoice: () -> Unit = {},
+    onDismissVoiceDraft: () -> Unit = {},
+    onUpdateVoiceDraftCount: (String, Int) -> Unit = { _, _ -> },
+    onSetVoiceDraftCount: (String, Int) -> Unit = { _, _ -> },
+    onReplaceVoiceDraftTaxon: (String, TaxonEntity) -> Unit = { _, _ -> },
+    onRemoveVoiceDraftItem: (String) -> Unit = {},
+    onSetVoiceDraftDuplicateResolution: (String, ru.rubirds.app.voice.DuplicateResolution) -> Unit = { _, _ -> },
+    onCommitVoiceDraft: () -> Unit = {},
+    speechState: ru.rubirds.app.voice.SpeechEngineState = ru.rubirds.app.voice.SpeechEngineState.Idle,
+    voiceDraftItems: List<ru.rubirds.app.voice.VoiceParsedItem> = emptyList(),
+    voiceUnrecognized: List<String> = emptyList(),
     onStopVoice: () -> Unit,
     seen: ru.rubirds.app.ui.viewmodel.SeenHistory,
     countryCode: String,
@@ -200,6 +217,58 @@ fun ChecklistScreen(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) onStartVoice(constrained)
+    }
+
+    val smartMicPrefs = remember { ctx.getSharedPreferences("rubirds_voice_prefs", android.content.Context.MODE_PRIVATE) }
+    var showFirstVoiceChoice by remember { mutableStateOf(false) }
+    var pendingOffline by remember { mutableStateOf(false) }
+    var voiceSetupError by remember { mutableStateOf("") }
+    val smartMicPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) onStartSmartVoice(pendingOffline)
+        else voiceSetupError = "Разрешите доступ к микрофону для голосового ввода."
+    }
+    val startSmartVoice: (Boolean) -> Unit = { offline ->
+        voiceSetupError = ""
+        val micGranted = ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        if (micGranted) onStartSmartVoice(offline)
+        else {
+            pendingOffline = offline
+            smartMicPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+    val voiceModelScope = rememberCoroutineScope()
+    val voiceModelState by ru.rubirds.app.voice.VoiceModelManager.state.collectAsState()
+    val modelBusy = voiceModelState is ru.rubirds.app.voice.VoiceModelDownloadState.Downloading ||
+        voiceModelState is ru.rubirds.app.voice.VoiceModelDownloadState.Verifying ||
+        voiceModelState is ru.rubirds.app.voice.VoiceModelDownloadState.Unpacking
+    val triggerSmartVoice: () -> Unit = {
+        val installed = ru.rubirds.app.voice.VoiceModelManager.isInstalled(ctx)
+        when {
+            modelBusy -> Unit
+            smartMicPrefs.getString("asr_engine", "vosk") == "tinyasr" -> startSmartVoice(true)
+            installed -> startSmartVoice(true)
+            else -> showFirstVoiceChoice = true
+        }
+    }
+    if (showFirstVoiceChoice) {
+        AlertDialog(
+            onDismissRequest = { showFirstVoiceChoice = false },
+            title = { Text("Скачать модель Vosk") },
+            text = { Text("Модель нужна один раз. После установки голосовой ввод работает без интернета.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    showFirstVoiceChoice = false
+                    voiceSetupError = ""
+                    voiceModelScope.launch {
+                        if (ru.rubirds.app.voice.VoiceModelManager.downloadAndInstall(ctx)) startSmartVoice(true)
+                        else voiceSetupError = "Не удалось скачать модель Vosk."
+                    }
+                }) { Text("Скачать") }
+            },
+            dismissButton = { TextButton(onClick = { showFirstVoiceChoice = false }) { Text("Отмена") } },
+        )
     }
 
     val checklistSet = remember(regionChecklist) { regionChecklist.map { it.taxonCode }.toSet() }
@@ -407,6 +476,11 @@ fun ChecklistScreen(
             checklistSet = checklistSet,
             seasonalScores = seasonalScores,
             seen = seen,
+            introducedKeys = ru.rubirds.app.ui.viewmodel.introducedKeysForRegionChain(
+                card?.regionCode,
+                regions,
+                ru.rubirds.app.ui.viewmodel.LocalIntroduced.current,
+            ),
             fallbackLat = detailFallback.lat,
             fallbackLon = detailFallback.lon,
             referencePoints = cardReferencePoints,
@@ -571,16 +645,6 @@ fun ChecklistScreen(
                             tint = if (isTrackingThisCard) Color(0xFFB71C1C) else BirdBrand.OnHeaderYellow,
                         )
                     }
-                    IconButton(onClick = {
-                        voiceMode = !voiceMode
-                        if (!voiceMode) onStopVoice()
-                    }) {
-                        Icon(
-                            if (voiceMode) Icons.Default.Checklist else Icons.Default.Mic,
-                            contentDescription = "Голосовой ввод",
-                            tint = if (voiceMode) BirdBrand.ActionGreen else BirdBrand.OnHeaderYellow,
-                        )
-                    }
                 }
             },
         )
@@ -670,20 +734,44 @@ fun ChecklistScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable {
-                                searching = true
-                                searchAllSpecies = false
-                            }
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                            .padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Icon(Icons.Default.Add, contentDescription = null, tint = BirdBrand.ActionGreen)
-                        Text(
-                            "Добавить вид",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Medium,
-                        )
+                        Row(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clickable {
+                                    searching = true
+                                    searchAllSpecies = false
+                                }
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Icon(Icons.Default.Add, contentDescription = null, tint = BirdBrand.ActionGreen)
+                            Text(
+                                "Добавить вид",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
+                        if (allowAutoGps) {
+                            IconButton(
+                                onClick = {
+                                    if (smartVoiceActive) {
+                                        onFinishSmartVoice()
+                                    } else {
+                                        triggerSmartVoice()
+                                    }
+                                },
+                            ) {
+                                Icon(
+                                    if (smartVoiceActive) Icons.Default.Stop else Icons.Default.Mic,
+                                    contentDescription = "Голосовой ввод видов",
+                                    tint = if (smartVoiceActive) Color(0xFFC62828) else BirdBrand.ActionGreen,
+                                )
+                            }
+                        }
                     }
                 } else {
                     Row(
@@ -691,13 +779,32 @@ fun ChecklistScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         OutlinedTextField(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
                             placeholder = { Text("Название вида") },
                             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                            trailingIcon = if (allowAutoGps) {
+                                {
+                                    IconButton(
+                                        onClick = {
+                                            if (smartVoiceActive) {
+                                                onFinishSmartVoice()
+                                            } else {
+                                                triggerSmartVoice()
+                                            }
+                                        },
+                                    ) {
+                                        Icon(
+                                            if (smartVoiceActive) Icons.Default.Stop else Icons.Default.Mic,
+                                            contentDescription = "Голосовой ввод видов",
+                                            tint = if (smartVoiceActive) Color(0xFFC62828) else BirdBrand.ActionGreen,
+                                        )
+                                    }
+                                }
+                            } else null,
                             singleLine = true,
                             shape = RoundedCornerShape(12.dp),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -713,6 +820,85 @@ fun ChecklistScreen(
                             Text("Отмена")
                         }
                     }
+                }
+            }
+            if (voiceModelState is ru.rubirds.app.voice.VoiceModelDownloadState.Downloading ||
+                voiceModelState is ru.rubirds.app.voice.VoiceModelDownloadState.Verifying ||
+                voiceModelState is ru.rubirds.app.voice.VoiceModelDownloadState.Unpacking
+            ) {
+                Surface(
+                    color = Color(0xFFEFF8F1),
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
+                ) {
+                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            when (val ms = voiceModelState) {
+                                is ru.rubirds.app.voice.VoiceModelDownloadState.Downloading -> "Загрузка офлайн-модели: ${ms.percent}%"
+                                ru.rubirds.app.voice.VoiceModelDownloadState.Verifying -> "Проверка целостности модели…"
+                                ru.rubirds.app.voice.VoiceModelDownloadState.Unpacking -> "Распаковка модели…"
+                                else -> ""
+                            },
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                        if (voiceModelState is ru.rubirds.app.voice.VoiceModelDownloadState.Downloading) {
+                            LinearProgressIndicator(
+                                progress = (voiceModelState as ru.rubirds.app.voice.VoiceModelDownloadState.Downloading).percent / 100f,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                }
+            }
+            if (speechState !is ru.rubirds.app.voice.SpeechEngineState.Idle) {
+                ru.rubirds.app.ui.components.CompactVoiceListeningStrip(
+                    state = speechState,
+                    onFinish = onFinishSmartVoice,
+                    onCancel = onCancelSmartVoice,
+                    onRetry = triggerSmartVoice,
+                )
+            }
+            if (voiceSetupError.isNotBlank() || voiceNotice.isNotBlank() || canCorrectVoice) {
+                var correct by remember { mutableStateOf(false) }
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(voiceSetupError.ifBlank { voiceNotice }, Modifier.weight(1f),
+                        style = MaterialTheme.typography.labelSmall, maxLines = 2)
+                    if (canCorrectVoice) TextButton(onClick = {
+                        onCancelSmartVoice()
+                        correct = true
+                    }) { Text("Исправить вид") }
+                }
+                if (correct) {
+                    var query by remember { mutableStateOf("") }
+                    val matches = remember(query, species) {
+                        val label = query.trim()
+                        if (label.isBlank()) emptyList() else species.asSequence()
+                            .filter { it.isSpecies && !it.isFolder &&
+                                TextNormalize.matchScore(it.ru, it.lat, label) > 0 }
+                            .take(20).toList()
+                    }
+                    AlertDialog(
+                        onDismissRequest = { correct = false },
+                        title = { Text("Исправить последнюю голосовую встречу") },
+                        text = {
+                            Column {
+                                OutlinedTextField(query, { query = it }, label = { Text("Название вида") }, singleLine = true)
+                                LazyColumn(Modifier.heightIn(max = 230.dp)) {
+                                    items(matches) { taxon ->
+                                        TextButton(onClick = { correct = false; onCorrectLastVoiceSpecies(taxon) }) {
+                                            Text(taxon.ru)
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        confirmButton = { TextButton(onClick = { correct = false }) { Text("Закрыть") } },
+                    )
                 }
             }
             Divider(color = BirdBrand.DividerGray, thickness = 0.75.dp)
@@ -754,10 +940,14 @@ fun ChecklistScreen(
                             )
                         }
                         item {
+                            val introducedMapForSearch = ru.rubirds.app.ui.viewmodel.LocalIntroduced.current
+                            val introducedForSearch = remember(card?.regionCode, regions, introducedMapForSearch) {
+                                ru.rubirds.app.ui.viewmodel.introducedKeysForRegionChain(card?.regionCode, regions, introducedMapForSearch)
+                            }
                             GroupedCard {
                                 searchCandidates.forEachIndexed { idx, sp ->
                                     if (idx > 0) HairlineDivider()
-                                    val isLifer = seen.isLifer(sp.code)
+                                    val isLifer = seen.isLifer(sp.code) && ru.rubirds.app.ui.viewmodel.speciesKey(sp.code) !in introducedForSearch
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -1634,6 +1824,7 @@ private fun ObservationDetailPage(
     checklistSet: Set<String> = emptySet(),
     seasonalScores: Map<String, Double> = emptyMap(),
     seen: ru.rubirds.app.ui.viewmodel.SeenHistory = ru.rubirds.app.ui.viewmodel.SeenHistory(),
+    introducedKeys: Set<String> = emptySet(),
     fallbackLat: Double,
     fallbackLon: Double,
     referencePoints: List<Pair<LatLon, String>> = emptyList(),
@@ -1899,7 +2090,7 @@ private fun ObservationDetailPage(
                     GroupedCard {
                         spCandidates.forEachIndexed { idx, sp ->
                             if (idx > 0) HairlineDivider()
-                            val isLifer = seen.isLifer(sp.code)
+                            val isLifer = seen.isLifer(sp.code) && ru.rubirds.app.ui.viewmodel.speciesKey(sp.code) !in introducedKeys
                             val isCurrent = sp.code == taxonCode
                             Row(
                                 modifier = Modifier

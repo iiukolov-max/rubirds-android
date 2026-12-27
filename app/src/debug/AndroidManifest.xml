@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <instrumentation android:name="ru.rubirds.app.voice.AsrBenchInstrumentation"
+        android:targetPackage="ru.rubirds.app.debug" android:label="RU-BIRDS offline ASR benchmark" />
+</manifest>

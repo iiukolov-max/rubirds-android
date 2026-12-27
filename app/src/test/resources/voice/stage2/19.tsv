@@ -1,0 +1,978 @@
+phonetic_errors	жаворонок монкольский 2	20540	2	false	synthetic_err
+phonetic_errors	жаворонокполевой 2	20630	2	false	synthetic_err
+phonetic_errors	жаворонок рокатый 2	20610	2	false	synthetic_err
+phonetic_errors	жаворонк серый 2	20590	2	false	synthetic_err
+phonetic_errors	жаворонок солонаковый 2	20600	2	false	synthetic_err
+phonetic_errors	жаворонокстепной 2	20520	2	false	synthetic_err
+phonetic_errors	жаваронок хохлатый 2	20620	2	false	synthetic_err
+phonetic_errors	жаваронок черный 2	20560	2	false	synthetic_err
+phonetic_errors	жафоронок японский 2	20640	2	false	synthetic_err
+phonetic_errors	савирушка альпийская 2	32510	2	false	synthetic_err
+phonetic_errors	завирушка блидная 2	32540	2	false	synthetic_err
+phonetic_errors	звирушка гималайская 2	32520	2	false	synthetic_err
+phonetic_errors	завирушкалесная 2	32580	2	false	synthetic_err
+phonetic_errors	завирушкасибирская 2	32530	2	false	synthetic_err
+phonetic_errors	савирушка черногорлая 2	32560	2	false	synthetic_err
+phonetic_errors	завирушкаяпонская 2	32590	2	false	synthetic_err
+phonetic_errors	иволка китайская 2	36920	2	false	synthetic_err
+phonetic_errors	ивалга обыкновенная 2	36910	2	false	synthetic_err
+phonetic_errors	каролек желтоголовый 2	36010	2	false	synthetic_err
+phonetic_errors	каролек красноголовый 2	36020	2	false	synthetic_err
+phonetic_errors	крапифник 2	32410	2	false	synthetic_err
+phonetic_errors	варонок восточный 2	30110	2	false	synthetic_err
+phonetic_errors	берегавушка бледная 2	30030	2	false	synthetic_err
+phonetic_errors	ласочка городская 2	30100	2	false	synthetic_err
+phonetic_errors	ласточкадеревенская 2	30060	2	false	synthetic_err
+phonetic_errors	ласточка американская тревесная 2	30043	2	false	synthetic_err
+phonetic_errors	ласточка рыжепояничная 2	30080	2	false	synthetic_err
+phonetic_errors	ластачка скальная 2	30085	2	false	synthetic_err
+phonetic_errors	берегавушка 2	30020	2	false	synthetic_err
+phonetic_errors	личинкоет серый 2	32010	2	false	synthetic_err
+phonetic_errors	мухоловкажелтоспинная 2	34090	2	false	synthetic_err
+phonetic_errors	мухоловкамалая 2	34120	2	false	synthetic_err
+phonetic_errors	мухаловка пестрогрудая 2	34020	2	false	synthetic_err
+phonetic_errors	мухолофка райская 2	37120	2	false	synthetic_err
+phonetic_errors	мухаловка серая 2	34010	2	false	synthetic_err
+phonetic_errors	мухаловка сибирская 2	34030	2	false	synthetic_err
+phonetic_errors	мухолофка синяя 2	34140	2	false	synthetic_err
+phonetic_errors	мухаловка таежная 2	34110	2	false	synthetic_err
+phonetic_errors	мухаловка ширококлювая 2	34040	2	false	synthetic_err
+phonetic_errors	мухаловка японская 2	34100	2	false	synthetic_err
+phonetic_errors	мухоловка-белоейка 2	34070	2	false	synthetic_err
+phonetic_errors	дубр овник 2	40230	2	false	synthetic_err
+phonetic_errors	авсянка белобровая 2	40400	2	false	synthetic_err
+phonetic_errors	авсянка белошапочная 2	40040	2	false	synthetic_err
+phonetic_errors	авсянка годлевского 2	40080	2	false	synthetic_err
+phonetic_errors	авсянка горная 2	40070	2	false	synthetic_err
+phonetic_errors	овсяка желтобровая 2	40290	2	false	synthetic_err
+phonetic_errors	овсянка желтокорлая 2	40180	2	false	synthetic_err
+phonetic_errors	офсянка желчная 2	40170	2	false	synthetic_err
+phonetic_errors	офсянка камышовая 2	40190	2	false	synthetic_err
+phonetic_errors	овсянкакрасноухая 2	40090	2	false	synthetic_err
+phonetic_errors	авсянка обыкновенная 2	40030	2	false	synthetic_err
+phonetic_errors	офсянка ошейниковая 2	40110	2	false	synthetic_err
+phonetic_errors	авсянка пестрогрудая 2	40370	2	false	synthetic_err
+phonetic_errors	офсянка полярная 2	40200	2	false	synthetic_err
+phonetic_errors	овсянка ыжая 2	40240	2	false	synthetic_err
+phonetic_errors	офсянка рыжешейная 2	40220	2	false	synthetic_err
+phonetic_errors	авсянка саванная 2	40440	2	false	synthetic_err
+phonetic_errors	авсянка садовая 2	40130	2	false	synthetic_err
+phonetic_errors	овсянкаседоголовая 2	40250	2	false	synthetic_err
+phonetic_errors	авсянка скальная 2	40140	2	false	synthetic_err
+phonetic_errors	авсянка таежная 2	40310	2	false	synthetic_err
+phonetic_errors	овсянкачернобровая 2	40410	2	false	synthetic_err
+phonetic_errors	авсянка черноголовая 2	40160	2	false	synthetic_err
+phonetic_errors	авсянка сизая 2	40320	2	false	synthetic_err
+phonetic_errors	офсянка-крошка 2	40280	2	false	synthetic_err
+phonetic_errors	овсянка-ремес 2	40300	2	false	synthetic_err
+phonetic_errors	падорожник лапландский 2	40330	2	false	synthetic_err
+phonetic_errors	прос янка 2	40020	2	false	synthetic_err
+phonetic_errors	пуначка белая 2	40350	2	false	synthetic_err
+phonetic_errors	пуначка 2	40340	2	false	synthetic_err
+phonetic_errors	аляпка бурая 2	32320	2	false	synthetic_err
+phonetic_errors	аляпка 2	32310	2	false	synthetic_err
+phonetic_errors	пищуха кароткопалая 2	36520	2	false	synthetic_err
+phonetic_errors	пищ уха 2	36510	2	false	synthetic_err
+phonetic_errors	паползень косматый 2	36450	2	false	synthetic_err
+phonetic_errors	попо лзень 2	36410	2	false	synthetic_err
+phonetic_errors	поползень рыжегудый 2	36460	2	false	synthetic_err
+phonetic_errors	стенлаз 2	36470	2	false	synthetic_err
+phonetic_errors	свиристел 2	32210	2	false	synthetic_err
+phonetic_errors	свиристель япанский 2	32220	2	false	synthetic_err
+phonetic_errors	каичка сероголовая 2	36330	2	false	synthetic_err
+phonetic_errors	каичка черноголовая 2	36305	2	false	synthetic_err
+phonetic_errors	кнзек 2	36365	2	false	synthetic_err
+phonetic_errors	лазаревка 2	36360	2	false	synthetic_err
+phonetic_errors	масковка 2	36340	2	false	synthetic_err
+phonetic_errors	пухля 2	36310	2	false	synthetic_err
+phonetic_errors	римез 2	36281	2	false	synthetic_err
+phonetic_errors	рмез венценосный 2	36283	2	false	synthetic_err
+phonetic_errors	синица бальшая 2	36375	2	false	synthetic_err
+phonetic_errors	синицавосточная 2	36380	2	false	synthetic_err
+phonetic_errors	синица сера 2	36385	2	false	synthetic_err
+phonetic_errors	синицатиссовая 2	36355	2	false	synthetic_err
+phonetic_errors	синицахохлатая 2	36335	2	false	synthetic_err
+phonetic_errors	майн 2	38010	2	false	synthetic_err
+phonetic_errors	скварец малый 2	38025	2	false	synthetic_err
+phonetic_errors	скварец 2	38090	2	false	synthetic_err
+phonetic_errors	скварец розовый 2	38060	2	false	synthetic_err
+phonetic_errors	скфорец серый 2	38080	2	false	synthetic_err
+phonetic_errors	скварец краснощекий 2	38030	2	false	synthetic_err
+phonetic_errors	бормотушкасеверная 2	35350	2	false	synthetic_err
+phonetic_errors	бармотушка южная 2	35360	2	false	synthetic_err
+phonetic_errors	камышевка полотная 2	35290	2	false	synthetic_err
+phonetic_errors	камышевка драздовидная 2	35320	2	false	synthetic_err
+phonetic_errors	камышивка индийская 2	35250	2	false	synthetic_err
+phonetic_errors	широкохвосткабамбуковая 2	35040	2	false	synthetic_err
+phonetic_errors	камышевка чернопровая 2	35240	2	false	synthetic_err
+phonetic_errors	камышевкасадовая 2	35270	2	false	synthetic_err
+phonetic_errors	камышевкатолстоклювая 2	35340	2	false	synthetic_err
+phonetic_errors	камышевка танкоклювая 2	35200	2	false	synthetic_err
+phonetic_errors	камышевкатростниковая 2	35300	2	false	synthetic_err
+phonetic_errors	ширакохвостка соловьиная 2	35060	2	false	synthetic_err
+phonetic_errors	сверчак японский 2	35100	2	false	synthetic_err
+phonetic_errors	камышевка-барсучак 2	35220	2	false	synthetic_err
+phonetic_errors	кароткохвостка 2	35030	2	false	synthetic_err
+phonetic_errors	пеночкабледноногая 2	35520	2	false	synthetic_err
+phonetic_errors	пеноча бурая 2	35600	2	false	synthetic_err
+phonetic_errors	пеночка желтопрюхая 2	35510	2	false	synthetic_err
+phonetic_errors	пенока зеленая 2	35500	2	false	synthetic_err
+phonetic_errors	пеначка индийская 2	35590	2	false	synthetic_err
+phonetic_errors	пеночка кавкасская 2	35440	2	false	synthetic_err
+phonetic_errors	пеночка корольквая 2	35580	2	false	synthetic_err
+phonetic_errors	пенчка сахалинская 2	35530	2	false	synthetic_err
+phonetic_errors	пеначка светлоголовая 2	35550	2	false	synthetic_err
+phonetic_errors	пеначка толстоклювая 2	35610	2	false	synthetic_err
+phonetic_errors	зарничкатусклая 2	35570	2	false	synthetic_err
+phonetic_errors	пеначка-весничка 2	35410	2	false	synthetic_err
+phonetic_errors	пеначка-зарничка 2	35560	2	false	synthetic_err
+phonetic_errors	пеначка-таловка 2	35490	2	false	synthetic_err
+phonetic_errors	пеначка-теньковка 2	35420	2	false	synthetic_err
+phonetic_errors	пеначка-трещотка 2	35480	2	false	synthetic_err
+phonetic_errors	пересмешкабледная 2	35370	2	false	synthetic_err
+phonetic_errors	пересешка зеленая 2	35400	2	false	synthetic_err
+phonetic_errors	песрогрудка малая 2	35070	2	false	synthetic_err
+phonetic_errors	пестрогрутка сибирская 2	35080	2	false	synthetic_err
+phonetic_errors	сверчок обкновенный 2	35180	2	false	synthetic_err
+phonetic_errors	сферчок островной 2	35170	2	false	synthetic_err
+phonetic_errors	сверчак охотский 2	35160	2	false	synthetic_err
+phonetic_errors	сверчокпевчий 2	35150	2	false	synthetic_err
+phonetic_errors	сверчок пянистый 2	35190	2	false	synthetic_err
+phonetic_errors	сверчокречной 2	35140	2	false	synthetic_err
+phonetic_errors	сверчак сахалинский 2	35120	2	false	synthetic_err
+phonetic_errors	сверчоксоловьиный 2	35130	2	false	synthetic_err
+phonetic_errors	сверчок таеный 2	35110	2	false	synthetic_err
+phonetic_errors	славка белаусая 2	35690	2	false	synthetic_err
+phonetic_errors	слафка пустынная 2	35730	2	false	synthetic_err
+phonetic_errors	слвка садовая 2	35630	2	false	synthetic_err
+phonetic_errors	славка сирая 2	35660	2	false	synthetic_err
+phonetic_errors	славкаястребиная 2	35640	2	false	synthetic_err
+phonetic_errors	слафка-мельничек 2	35670	2	false	synthetic_err
+phonetic_errors	славка-чероголовка 2	35620	2	false	synthetic_err
+phonetic_errors	жула 2	36860	2	false	synthetic_err
+phonetic_errors	жулан пуланый 2	36840	2	false	synthetic_err
+phonetic_errors	жула сибирский 2	36830	2	false	synthetic_err
+phonetic_errors	жулан туркестанскй 2	36850	2	false	synthetic_err
+phonetic_errors	сарокопут длиннохвостый 2	36880	2	false	synthetic_err
+phonetic_errors	соокопут клинохвостый 2	36886	2	false	synthetic_err
+phonetic_errors	сарокопут красноголовый 2	36890	2	false	synthetic_err
+phonetic_errors	сарокопут серый 2	36882	2	false	synthetic_err
+phonetic_errors	соокопут тигровый 2	36820	2	false	synthetic_err
+phonetic_errors	сарокопут чернолобый 2	36881	2	false	synthetic_err
+phonetic_errors	сорокпут японский 2	36810	2	false	synthetic_err
+phonetic_errors	синца усатая 2	36210	2	false	synthetic_err
+phonetic_errors	сутара бурая 2	36220	2	false	synthetic_err
+phonetic_errors	суторатростниковая 2	36230	2	false	synthetic_err
+phonetic_errors	канек гольцовый 2	31100	2	false	synthetic_err
+phonetic_errors	конекгорный 2	31110	2	false	synthetic_err
+phonetic_errors	канек годлевского 2	31020	2	false	synthetic_err
+phonetic_errors	канек краснозобый 2	31090	2	false	synthetic_err
+phonetic_errors	канек лесной 2	31050	2	false	synthetic_err
+phonetic_errors	конек луковой 2	31040	2	false	synthetic_err
+phonetic_errors	конекполевой 2	31030	2	false	synthetic_err
+phonetic_errors	канек пятнистый 2	31060	2	false	synthetic_err
+phonetic_errors	конек сибиский 2	31070	2	false	synthetic_err
+phonetic_errors	конекстепной 2	31010	2	false	synthetic_err
+phonetic_errors	трясогуска белая 2	31230	2	false	synthetic_err
+phonetic_errors	трясагузка горная 2	31220	2	false	synthetic_err
+phonetic_errors	трясогуска древесная 2	31270	2	false	synthetic_err
+phonetic_errors	трясагузка желтая 2	31130	2	false	synthetic_err
+phonetic_errors	трясогузка жлтоголовая 2	31190	2	false	synthetic_err
+phonetic_errors	трясагузка желтолобая 2	31150	2	false	synthetic_err
+phonetic_errors	трясогука зеленоголовая 2	31180	2	false	synthetic_err
+phonetic_errors	трясогуска камчатская 2	31240	2	false	synthetic_err
+phonetic_errors	трясагузка маскированная 2	31250	2	false	synthetic_err
+phonetic_errors	трясогузка черногоовая 2	31140	2	false	synthetic_err
+phonetic_errors	гагара белаклювая 2	3060	2	false	synthetic_err
+phonetic_errors	гагарабелошейная 2	3040	2	false	synthetic_err
+phonetic_errors	гагара краснособая 2	3020	2	false	synthetic_err
+phonetic_errors	гагара чернособая 2	3030	2	false	synthetic_err
+phonetic_errors	кагара черноклювая 2	3050	2	false	synthetic_err
+phonetic_errors	аист пелый 2	6230	2	false	synthetic_err
+phonetic_errors	аист дальневасточный 2	6240	2	false	synthetic_err
+phonetic_errors	аист чирный 2	6220	2	false	synthetic_err
+phonetic_errors	карафайка 2	6290	2	false	synthetic_err
+phonetic_errors	калпица малая 2	6310	2	false	synthetic_err
+phonetic_errors	калпица 2	6300	2	false	synthetic_err
+phonetic_errors	вочок 2	6030	2	false	synthetic_err
+phonetic_errors	валчок амурский 2	6050	2	false	synthetic_err
+phonetic_errors	выпь бальшая 2	6020	2	false	synthetic_err
+phonetic_errors	валчок китайский 2	6040	2	false	synthetic_err
+phonetic_errors	кваква зелена 2	6090	2	false	synthetic_err
+phonetic_errors	кфаква 2	6080	2	false	synthetic_err
+phonetic_errors	цапля пелокрылая 2	6120	2	false	synthetic_err
+phonetic_errors	цапля бальшая белая 2	6170	2	false	synthetic_err
+phonetic_errors	цапля египетска 2	6130	2	false	synthetic_err
+phonetic_errors	цапля шелтая 2	6100	2	false	synthetic_err
+phonetic_errors	цапля желтоклюфая 2	6150	2	false	synthetic_err
+phonetic_errors	цапля малая билая 2	6140	2	false	synthetic_err
+phonetic_errors	цапля рышая 2	6200	2	false	synthetic_err
+phonetic_errors	цапля сера 2	6190	2	false	synthetic_err
+phonetic_errors	цапля среняя белая 2	6160	2	false	synthetic_err
+phonetic_errors	вяхерь 2	13150	2	false	synthetic_err
+phonetic_errors	голубь японсий зеленый 2	13400	2	false	synthetic_err
+phonetic_errors	голубьсизый 2	13300	2	false	synthetic_err
+phonetic_errors	галубь скальный 2	13350	2	false	synthetic_err
+phonetic_errors	горлицабольшая 2	13650	2	false	synthetic_err
+phonetic_errors	грлица кольчатая 2	13500	2	false	synthetic_err
+phonetic_errors	гарлица короткохвостая 2	13550	2	false	synthetic_err
+phonetic_errors	горица малая 2	13700	2	false	synthetic_err
+phonetic_errors	горлицаобыкновенная 2	13600	2	false	synthetic_err
+phonetic_errors	кинтух 2	13200	2	false	synthetic_err
+phonetic_errors	рябак чернобрюхий 2	12130	2	false	synthetic_err
+phonetic_errors	садж 2	12400	2	false	synthetic_err
+phonetic_errors	скапа 2	9175	2	false	synthetic_err
+phonetic_errors	балбан 2	9120	2	false	synthetic_err
+phonetic_errors	дер бник 2	9070	2	false	synthetic_err
+phonetic_errors	кобчикамурский 2	9060	2	false	synthetic_err
+phonetic_errors	кабчик 2	9050	2	false	synthetic_err
+phonetic_errors	кричет 2	9140	2	false	synthetic_err
+phonetic_errors	пуст ельга 2	9030	2	false	synthetic_err
+phonetic_errors	пустельгастепная 2	9020	2	false	synthetic_err
+phonetic_errors	сапса 2	9150	2	false	synthetic_err
+phonetic_errors	чглок 2	9080	2	false	synthetic_err
+phonetic_errors	бер кут 2	9570	2	false	synthetic_err
+phonetic_errors	бародач 2	9330	2	false	synthetic_err
+phonetic_errors	кума 2	9300	2	false	synthetic_err
+phonetic_errors	грифчерный 2	9320	2	false	synthetic_err
+phonetic_errors	симняк 2	9520	2	false	synthetic_err
+phonetic_errors	змеед 2	9350	2	false	synthetic_err
+phonetic_errors	конюк 2	9490	2	false	synthetic_err
+phonetic_errors	коршун дыматый 2	9210	2	false	synthetic_err
+phonetic_errors	коршун красый 2	9220	2	false	synthetic_err
+phonetic_errors	каршун черный 2	9230	2	false	synthetic_err
+phonetic_errors	курганник мохноноий 2	9510	2	false	synthetic_err
+phonetic_errors	курганик 2	9500	2	false	synthetic_err
+phonetic_errors	лунь балотный 2	9360	2	false	synthetic_err
+phonetic_errors	лунь луовой 2	9410	2	false	synthetic_err
+phonetic_errors	лун пегий 2	9380	2	false	synthetic_err
+phonetic_errors	лунь полефой 2	9390	2	false	synthetic_err
+phonetic_errors	лунь степнай 2	9400	2	false	synthetic_err
+phonetic_errors	арел степной 2	9550	2	false	synthetic_err
+phonetic_errors	арел хохлатый 2	9600	2	false	synthetic_err
+phonetic_errors	арел-карлик 2	9580	2	false	synthetic_err
+phonetic_errors	магильник 2	9560	2	false	synthetic_err
+phonetic_errors	орлан блоплечий 2	9270	2	false	synthetic_err
+phonetic_errors	арлан-белохвост 2	9250	2	false	synthetic_err
+phonetic_errors	арлан-долгохвост 2	9240	2	false	synthetic_err
+phonetic_errors	осед 2	9190	2	false	synthetic_err
+phonetic_errors	осоет хохлатый 2	9200	2	false	synthetic_err
+phonetic_errors	перепелятник малы 2	9450	2	false	synthetic_err
+phonetic_errors	перепелятни 2	9460	2	false	synthetic_err
+phonetic_errors	подорликбольшой 2	9540	2	false	synthetic_err
+phonetic_errors	падорлик малый 2	9530	2	false	synthetic_err
+phonetic_errors	сарыч ястребины 2	9480	2	false	synthetic_err
+phonetic_errors	сип белаголовый 2	9310	2	false	synthetic_err
+phonetic_errors	стерфятник 2	9340	2	false	synthetic_err
+phonetic_errors	тетеревятни 2	9470	2	false	synthetic_err
+phonetic_errors	тювик еврапейский 2	9430	2	false	synthetic_err
+phonetic_errors	тюфик китайский 2	9440	2	false	synthetic_err
+phonetic_errors	виртишейка 2	19100	2	false	synthetic_err
+phonetic_errors	дятел белспинный 2	19550	2	false	synthetic_err
+phonetic_errors	дятелбольшой острокрылый 2	19700	2	false	synthetic_err
+phonetic_errors	дятл большой пестрый 2	19350	2	false	synthetic_err
+phonetic_errors	дятел селеный 2	19150	2	false	synthetic_err
+phonetic_errors	дятел маый острокрылый 2	19750	2	false	synthetic_err
+phonetic_errors	тятел малый пестрый 2	19650	2	false	synthetic_err
+phonetic_errors	тятел рыжебрюхий 2	19600	2	false	synthetic_err
+phonetic_errors	дятел седай 2	19250	2	false	synthetic_err
+phonetic_errors	дятил сирийский 2	19450	2	false	synthetic_err
+phonetic_errors	тятел средний пестрый 2	19500	2	false	synthetic_err
+phonetic_errors	дятел трехпалы 2	19800	2	false	synthetic_err
+phonetic_errors	желн 2	19300	2	false	synthetic_err
+phonetic_errors	драфа 2	10250	2	false	synthetic_err
+phonetic_errors	стр епет 2	10260	2	false	synthetic_err
+phonetic_errors	журавль даурски 2	10060	2	false	synthetic_err
+phonetic_errors	журавльканадский 2	10050	2	false	synthetic_err
+phonetic_errors	журафль серый 2	10040	2	false	synthetic_err
+phonetic_errors	журавль черны 2	10070	2	false	synthetic_err
+phonetic_errors	журавль япанский 2	10020	2	false	synthetic_err
+phonetic_errors	крас авка 2	10080	2	false	synthetic_err
+phonetic_errors	стер 2	10030	2	false	synthetic_err
+phonetic_errors	камышниц 2	10190	2	false	synthetic_err
+phonetic_errors	каростель 2	10180	2	false	synthetic_err
+phonetic_errors	лысухо 2	10220	2	false	synthetic_err
+phonetic_errors	пастушак водяной 2	10100	2	false	synthetic_err
+phonetic_errors	погоныш белогрутый 2	10170	2	false	synthetic_err
+phonetic_errors	погоныш пелокрылый 2	10160	2	false	synthetic_err
+phonetic_errors	погонышбольшой 2	10150	2	false	synthetic_err
+phonetic_errors	пагоныш красноногий 2	10140	2	false	synthetic_err
+phonetic_errors	пагоныш малый 2	10120	2	false	synthetic_err
+phonetic_errors	пагоныш 2	10110	2	false	synthetic_err
+phonetic_errors	поконыш-крошка 2	10130	2	false	synthetic_err
+phonetic_errors	султонка 2	10210	2	false	synthetic_err
+phonetic_errors	трехп ерстка 2	11010	2	false	synthetic_err
+phonetic_errors	косодой большой 2	16200	2	false	synthetic_err
+phonetic_errors	коз одой 2	16300	2	false	synthetic_err
+phonetic_errors	кукушкаглухая 2	14500	2	false	synthetic_err
+phonetic_errors	кукушкаиндийская 2	14300	2	false	synthetic_err
+phonetic_errors	кукушкамалая 2	14600	2	false	synthetic_err
+phonetic_errors	кукука 2	14400	2	false	synthetic_err
+phonetic_errors	кукушкахохлатая 2	14110	2	false	synthetic_err
+phonetic_errors	кукушкаширококрылая 2	14200	2	false	synthetic_err
+phonetic_errors	глухарь каменны 2	1050	2	false	synthetic_err
+phonetic_errors	глухар 2	1040	2	false	synthetic_err
+phonetic_errors	дик уша 2	1030	2	false	synthetic_err
+phonetic_errors	куропатка пелая 2	1090	2	false	synthetic_err
+phonetic_errors	курапатка тундряная 2	1080	2	false	synthetic_err
+phonetic_errors	ряб чик 2	1020	2	false	synthetic_err
+phonetic_errors	тетерев авказский 2	1070	2	false	synthetic_err
+phonetic_errors	тетерев обыкновеный 2	1060	2	false	synthetic_err
+phonetic_errors	кек лик 2	1160	2	false	synthetic_err
+phonetic_errors	куропатка боротатая 2	1200	2	false	synthetic_err
+phonetic_errors	куропатк серая 2	1190	2	false	synthetic_err
+phonetic_errors	перепел немай 2	1220	2	false	synthetic_err
+phonetic_errors	перепел быкновенный 2	1210	2	false	synthetic_err
+phonetic_errors	улар атайский 2	1150	2	false	synthetic_err
+phonetic_errors	улар кавкзский 2	1110	2	false	synthetic_err
+phonetic_errors	фазан абыкновенный 2	1230	2	false	synthetic_err
+phonetic_errors	кага очковая 2	2550	2	false	synthetic_err
+phonetic_errors	гага сипирская 2	2520	2	false	synthetic_err
+phonetic_errors	гага-грепенушка 2	2540	2	false	synthetic_err
+phonetic_errors	гоголь-г оловастик 2	2630	2	false	synthetic_err
+phonetic_errors	коголь 2	2640	2	false	synthetic_err
+phonetic_errors	куменник 2	2080	2	false	synthetic_err
+phonetic_errors	гусь белалобый 2	2100	2	false	synthetic_err
+phonetic_errors	гусь белы 2	2140	2	false	synthetic_err
+phonetic_errors	гусь гарный 2	2130	2	false	synthetic_err
+phonetic_errors	гусь серй 2	2120	2	false	synthetic_err
+phonetic_errors	бел ошей 2	2160	2	false	synthetic_err
+phonetic_errors	казарка белащекая 2	2190	2	false	synthetic_err
+phonetic_errors	касарка канадская 2	2170	2	false	synthetic_err
+phonetic_errors	казарка красназобая 2	2210	2	false	synthetic_err
+phonetic_errors	казарка черна 2	2200	2	false	synthetic_err
+phonetic_errors	каменушк 2	2560	2	false	synthetic_err
+phonetic_errors	крахаль большой 2	2690	2	false	synthetic_err
+phonetic_errors	крохальдлинноносый 2	2670	2	false	synthetic_err
+phonetic_errors	крахаль чешуйчатый 2	2680	2	false	synthetic_err
+phonetic_errors	кря ква 2	2340	2	false	synthetic_err
+phonetic_errors	кряква чирная 2	2360	2	false	synthetic_err
+phonetic_errors	лебедь амеиканский 2	2060	2	false	synthetic_err
+phonetic_errors	лебедь малы 2	2050	2	false	synthetic_err
+phonetic_errors	лебедь-шипу 2	2020	2	false	synthetic_err
+phonetic_errors	лутак 2	2660	2	false	synthetic_err
+phonetic_errors	мандаринк 2	2260	2	false	synthetic_err
+phonetic_errors	марянка 2	2620	2	false	synthetic_err
+phonetic_errors	нырак белоглазый 2	2470	2	false	synthetic_err
+phonetic_errors	нырок пэров 2	2460	2	false	synthetic_err
+phonetic_errors	нырок красногоовый 2	2450	2	false	synthetic_err
+phonetic_errors	нырак красноносый 2	2420	2	false	synthetic_err
+phonetic_errors	агарь 2	2220	2	false	synthetic_err
+phonetic_errors	пег анка 2	2240	2	false	synthetic_err
+phonetic_errors	пискулка 2	2110	2	false	synthetic_err
+phonetic_errors	савка белаголовая 2	2700	2	false	synthetic_err
+phonetic_errors	свиясь американская 2	2280	2	false	synthetic_err
+phonetic_errors	сви язь 2	2270	2	false	synthetic_err
+phonetic_errors	синька американская 2	2580	2	false	synthetic_err
+phonetic_errors	синьг 2	2570	2	false	synthetic_err
+phonetic_errors	суханос 2	2070	2	false	synthetic_err
+phonetic_errors	турпан гарбоносый 2	2600	2	false	synthetic_err
+phonetic_errors	турпан абыкновенный 2	2610	2	false	synthetic_err
+phonetic_errors	турпанпестроносый 2	2590	2	false	synthetic_err
+phonetic_errors	уткасерая 2	2300	2	false	synthetic_err
+phonetic_errors	косатка 2	2290	2	false	synthetic_err
+phonetic_errors	чернеть малая марская 2	2510	2	false	synthetic_err
+phonetic_errors	чернеть марская 2	2500	2	false	synthetic_err
+phonetic_errors	чернеть хахлатая 2	2490	2	false	synthetic_err
+phonetic_errors	чирак зеленокрылый 2	2330	2	false	synthetic_err
+phonetic_errors	клактун 2	2310	2	false	synthetic_err
+phonetic_errors	чирак-свистунок 2	2320	2	false	synthetic_err
+phonetic_errors	чирок-тескунок 2	2380	2	false	synthetic_err
+phonetic_errors	шиловость 2	2370	2	false	synthetic_err
+phonetic_errors	широк оноска 2	2400	2	false	synthetic_err
+phonetic_errors	поганка краношейная 2	8060	2	false	synthetic_err
+phonetic_errors	паганка малая 2	8020	2	false	synthetic_err
+phonetic_errors	поганка серощкая 2	8030	2	false	synthetic_err
+phonetic_errors	паганка черношейная 2	8050	2	false	synthetic_err
+phonetic_errors	чмга 2	8040	2	false	synthetic_err
+phonetic_errors	зимародок большой пегий 2	18250	2	false	synthetic_err
+phonetic_errors	зимародок 2	18500	2	false	synthetic_err
+phonetic_errors	зимородокошейниковый 2	18400	2	false	synthetic_err
+phonetic_errors	сизаворонка 2	18100	2	false	synthetic_err
+phonetic_errors	широкоро восточный 2	18150	2	false	synthetic_err
+phonetic_errors	щурка зиленая 2	18650	2	false	synthetic_err
+phonetic_errors	щурка залотистая 2	18600	2	false	synthetic_err
+phonetic_errors	авдатка 2	11030	2	false	synthetic_err
+phonetic_errors	бекас асиатский 2	11425	2	false	synthetic_err
+phonetic_errors	пекас 2	11410	2	false	synthetic_err
+phonetic_errors	бекас япанский 2	11415	2	false	synthetic_err
+phonetic_errors	вальдшне 2	11440	2	false	synthetic_err
+phonetic_errors	веретенник асиатский бекасовидный 2	11490	2	false	synthetic_err
+phonetic_errors	веретенник американский бекасовитный 2	11485	2	false	synthetic_err
+phonetic_errors	веретенник польшой 2	11475	2	false	synthetic_err
+phonetic_errors	веретенник малы 2	11480	2	false	synthetic_err
+phonetic_errors	гаршнип 2	11405	2	false	synthetic_err
+phonetic_errors	грязавик 2	11400	2	false	synthetic_err
+phonetic_errors	тупель горный 2	11430	2	false	synthetic_err
+phonetic_errors	дупель леснай 2	11420	2	false	synthetic_err
+phonetic_errors	дупль 2	11435	2	false	synthetic_err
+phonetic_errors	тутыш 2	11365	2	false	synthetic_err
+phonetic_errors	желтазобик 2	11390	2	false	synthetic_err
+phonetic_errors	красназобик 2	11340	2	false	synthetic_err
+phonetic_errors	краншнеп большой 2	11460	2	false	synthetic_err
+phonetic_errors	кроншнеп тальневосточный 2	11465	2	false	synthetic_err
+phonetic_errors	крншнеп средний 2	11470	2	false	synthetic_err
+phonetic_errors	краншнеп-малютка 2	11450	2	false	synthetic_err
+phonetic_errors	кулик-варобей 2	11300	2	false	synthetic_err
+phonetic_errors	лопатнь 2	11295	2	false	synthetic_err
+phonetic_errors	моро дунка 2	11270	2	false	synthetic_err
+phonetic_errors	перев озчик 2	11260	2	false	synthetic_err
+phonetic_errors	песочник пелохвостый 2	11325	2	false	synthetic_err
+phonetic_errors	песачник берингийский 2	11355	2	false	synthetic_err
+phonetic_errors	песочникбольшой 2	11375	2	false	synthetic_err
+phonetic_errors	песочник тлиннопалый 2	11315	2	false	synthetic_err
+phonetic_errors	песачник исландский 2	11370	2	false	synthetic_err
+phonetic_errors	песочник маый 2	11305	2	false	synthetic_err
+phonetic_errors	песочникморской 2	11350	2	false	synthetic_err
+phonetic_errors	песачник острохвостый 2	11360	2	false	synthetic_err
+phonetic_errors	песочникперепончатопалый 2	11380	2	false	synthetic_err
+phonetic_errors	песачник-красношейка 2	11310	2	false	synthetic_err
+phonetic_errors	песочник-рошка 2	11320	2	false	synthetic_err
+phonetic_errors	песч анка 2	11385	2	false	synthetic_err
+phonetic_errors	плаунчик круглоносый 2	11285	2	false	synthetic_err
+phonetic_errors	плавунчикплосконосый 2	11275	2	false	synthetic_err
+phonetic_errors	пручейник 2	11245	2	false	synthetic_err
+phonetic_errors	тра вник 2	11235	2	false	synthetic_err
+phonetic_errors	туру хтан 2	11290	2	false	synthetic_err
+phonetic_errors	улит амириканский пепельный 2	11255	2	false	synthetic_err
+phonetic_errors	улит бальшой 2	11215	2	false	synthetic_err
+phonetic_errors	улит желтонгий 2	11230	2	false	synthetic_err
+phonetic_errors	улит ахотский 2	11220	2	false	synthetic_err
+phonetic_errors	улит сипирский пепельный 2	11250	2	false	synthetic_err
+phonetic_errors	черно зобик 2	11345	2	false	synthetic_err
+phonetic_errors	черны 2	11205	2	false	synthetic_err
+phonetic_errors	щегаль 2	11240	2	false	synthetic_err
+phonetic_errors	кулик-сороа 2	11185	2	false	synthetic_err
+phonetic_errors	поморникбольшой 2	11535	2	false	synthetic_err
+phonetic_errors	паморник длиннохвостый 2	11550	2	false	synthetic_err
+phonetic_errors	паморник короткохвостый 2	11545	2	false	synthetic_err
+phonetic_errors	паморник средний 2	11540	2	false	synthetic_err
+phonetic_errors	галстучни 2	11070	2	false	synthetic_err
+phonetic_errors	галстучник ерепончатопалый 2	11075	2	false	synthetic_err
+phonetic_errors	суек восточный 2	11110	2	false	synthetic_err
+phonetic_errors	зуик каспийский 2	11105	2	false	synthetic_err
+phonetic_errors	зуек малй 2	11080	2	false	synthetic_err
+phonetic_errors	суек монгольский 2	11100	2	false	synthetic_err
+phonetic_errors	зуек марской 2	11115	2	false	synthetic_err
+phonetic_errors	зуектолстоклювый 2	11095	2	false	synthetic_err
+phonetic_errors	зуекуссурийский 2	11085	2	false	synthetic_err
+phonetic_errors	камне шарка 2	11155	2	false	synthetic_err
+phonetic_errors	кечетка 2	11125	2	false	synthetic_err
+phonetic_errors	пигалица белахвостая 2	11130	2	false	synthetic_err
+phonetic_errors	ржака бурокрылая 2	11055	2	false	synthetic_err
+phonetic_errors	ржанка залотистая 2	11065	2	false	synthetic_err
+phonetic_errors	туле 2	11050	2	false	synthetic_err
+phonetic_errors	хрутан 2	11120	2	false	synthetic_err
+phonetic_errors	чиис 2	11135	2	false	synthetic_err
+phonetic_errors	чибиссерый 2	11140	2	false	synthetic_err
+phonetic_errors	тркушка восточная 2	11520	2	false	synthetic_err
+phonetic_errors	тиркушкалуговая 2	11515	2	false	synthetic_err
+phonetic_errors	тиркушка степна 2	11525	2	false	synthetic_err
+phonetic_errors	бургамистр 2	11635	2	false	synthetic_err
+phonetic_errors	коворушка красноногая 2	11675	2	false	synthetic_err
+phonetic_errors	галубок морской 2	11595	2	false	synthetic_err
+phonetic_errors	хале 2	11610	2	false	synthetic_err
+phonetic_errors	клуш 2	11600	2	false	synthetic_err
+phonetic_errors	крачка камчатска 2	11730	2	false	synthetic_err
+phonetic_errors	крачка белакрылая 2	11695	2	false	synthetic_err
+phonetic_errors	крачка белащекая 2	11700	2	false	synthetic_err
+phonetic_errors	крачка мала 2	11735	2	false	synthetic_err
+phonetic_errors	крачка пестраносая 2	11715	2	false	synthetic_err
+phonetic_errors	крачка палярная 2	11725	2	false	synthetic_err
+phonetic_errors	крача речная 2	11720	2	false	synthetic_err
+phonetic_errors	крачка чайканосая 2	11705	2	false	synthetic_err
+phonetic_errors	крачка черна 2	11690	2	false	synthetic_err
+phonetic_errors	моека 2	11670	2	false	synthetic_err
+phonetic_errors	хахотун черноголовый 2	11565	2	false	synthetic_err
+phonetic_errors	чайкабелая 2	11685	2	false	synthetic_err
+phonetic_errors	чайкавилохвостая 2	11665	2	false	synthetic_err
+phonetic_errors	чайка ктайская 2	11655	2	false	synthetic_err
+phonetic_errors	чайкамалая 2	11575	2	false	synthetic_err
+phonetic_errors	чайка орская 2	11640	2	false	synthetic_err
+phonetic_errors	чайка азерная 2	11580	2	false	synthetic_err
+phonetic_errors	чайка палярная 2	11630	2	false	synthetic_err
+phonetic_errors	чайк реликтовая 2	11570	2	false	synthetic_err
+phonetic_errors	чайка разовая 2	11680	2	false	synthetic_err
+phonetic_errors	чайка серепристая 2	11605	2	false	synthetic_err
+phonetic_errors	чака серокрылая 2	11625	2	false	synthetic_err
+phonetic_errors	чайкасизая 2	11645	2	false	synthetic_err
+phonetic_errors	чайка тихаокеанская 2	11620	2	false	synthetic_err
+phonetic_errors	чайка черноколовая 2	11590	2	false	synthetic_err
+phonetic_errors	чайка чернохфостая 2	11650	2	false	synthetic_err
+phonetic_errors	хохо тунья 2	11615	2	false	synthetic_err
+phonetic_errors	чеграа 2	11710	2	false	synthetic_err
+phonetic_errors	белабрюшка 2	11835	2	false	synthetic_err
+phonetic_errors	гагарк 2	11765	2	false	synthetic_err
+phonetic_errors	иатка 2	11850	2	false	synthetic_err
+phonetic_errors	кайра толстоклюфая 2	11775	2	false	synthetic_err
+phonetic_errors	кайр тонкоклювая 2	11770	2	false	synthetic_err
+phonetic_errors	конга большая 2	11820	2	false	synthetic_err
+phonetic_errors	кнюга малая 2	11825	2	false	synthetic_err
+phonetic_errors	канюга-крошка 2	11830	2	false	synthetic_err
+phonetic_errors	люри 2	11760	2	false	synthetic_err
+phonetic_errors	пыик длинноклювый 2	11795	2	false	synthetic_err
+phonetic_errors	пыжик кароткоклювый 2	11800	2	false	synthetic_err
+phonetic_errors	стари 2	11805	2	false	synthetic_err
+phonetic_errors	старик хохлаый 2	11810	2	false	synthetic_err
+phonetic_errors	тапорок 2	11855	2	false	synthetic_err
+phonetic_errors	тупи 2	11845	2	false	synthetic_err
+phonetic_errors	тупик-насорог 2	11840	2	false	synthetic_err
+phonetic_errors	честик 2	11780	2	false	synthetic_err
+phonetic_errors	чистикочковый 2	11790	2	false	synthetic_err
+phonetic_errors	чистик тихоокеанкий 2	11785	2	false	synthetic_err
+phonetic_errors	ходул очник 2	11170	2	false	synthetic_err
+phonetic_errors	шилок лювка 2	11175	2	false	synthetic_err
+phonetic_errors	сипуха абыкновенная 2	15600	2	false	synthetic_err
+phonetic_errors	неясыть бародатая 2	15540	2	false	synthetic_err
+phonetic_errors	неясыть длиннохвстая 2	15510	2	false	synthetic_err
+phonetic_errors	ниясыть серая 2	15480	2	false	synthetic_err
+phonetic_errors	сава белая 2	15060	2	false	synthetic_err
+phonetic_errors	сава болотная 2	15180	2	false	synthetic_err
+phonetic_errors	сава иглоногая 2	15450	2	false	synthetic_err
+phonetic_errors	сава ушастая 2	15150	2	false	synthetic_err
+phonetic_errors	соваястребиная 2	15420	2	false	synthetic_err
+phonetic_errors	савка ошейниковая 2	15300	2	false	synthetic_err
+phonetic_errors	сплюшка фосточная 2	15240	2	false	synthetic_err
+phonetic_errors	сплюшк 2	15210	2	false	synthetic_err
+phonetic_errors	сычикворобьиный 2	15390	2	false	synthetic_err
+phonetic_errors	сы домовый 2	15360	2	false	synthetic_err
+phonetic_errors	сыч мохнонокий 2	15330	2	false	synthetic_err
+phonetic_errors	филин абыкновенный 2	15090	2	false	synthetic_err
+phonetic_errors	филинрыбный 2	15120	2	false	synthetic_err
+phonetic_errors	стриж белабрюхий 2	17600	2	false	synthetic_err
+phonetic_errors	стрижбелопоясный 2	17500	2	false	synthetic_err
+phonetic_errors	стрижколючехвостый 2	17200	2	false	synthetic_err
+phonetic_errors	стрижчерный 2	17400	2	false	synthetic_err
+phonetic_errors	альпатрос белоспинный 2	4020	2	false	synthetic_err
+phonetic_errors	альбатростемноспинный 2	4040	2	false	synthetic_err
+phonetic_errors	альбатрас черноногий 2	4030	2	false	synthetic_err
+phonetic_errors	буревестник бледнаногий 2	4201	2	false	synthetic_err
+phonetic_errors	буревестник буллерав 2	4150	2	false	synthetic_err
+phonetic_errors	буревестник пестролцый 2	4110	2	false	synthetic_err
+phonetic_errors	буревестник серы 2	4190	2	false	synthetic_err
+phonetic_errors	буревестник тонкоклвый 2	4200	2	false	synthetic_err
+phonetic_errors	глупы 2	4070	2	false	synthetic_err
+phonetic_errors	тайфунник пистрый 2	4090	2	false	synthetic_err
+phonetic_errors	тайфунниксоландера 2	4080	2	false	synthetic_err
+phonetic_errors	качурка сиверная 2	4240	2	false	synthetic_err
+phonetic_errors	качурка сисая 2	4250	2	false	synthetic_err
+phonetic_errors	фламинго росовый 2	7020	2	false	synthetic_err
+phonetic_errors	цапя восточная белая 2	6180	2	false	synthetic_err
+phonetic_errors	касарка малая канадская 2	2180	2	false	synthetic_err
+phonetic_errors	куменник короткоклювый 2	2090	2	false	synthetic_err
+phonetic_errors	лунь фосточный 2	9370	2	false	synthetic_err
+phonetic_errors	скворецшелковистый 2	38070	2	false	synthetic_err
+phonetic_errors	буривестник левантский 2	4170	2	false	synthetic_err
+phonetic_errors	кусь нильский 2	2710	2	false	synthetic_err
+phonetic_errors	тайфунник белашейный 2	4105	2	false	synthetic_err
+ambiguous	авдотка 2		2	false	genus_x2
+ambiguous	азиатский 2		2	false	genus_x3
+ambiguous	аист 2		2	false	genus_x3
+ambiguous	алтайский 2		2	false	genus_x2
+ambiguous	альбатрос 2		2	false	genus_x3
+ambiguous	альпийская 2		2	false	genus_x2
+ambiguous	американская 2		2	false	genus_x11
+ambiguous	американские 2		2	false	genus_x2
+ambiguous	американский 2		2	false	genus_x10
+ambiguous	амурский 2		2	false	genus_x2
+ambiguous	антильский 2		2	false	genus_x2
+ambiguous	баклан 2		2	false	genus_x9
+ambiguous	бекас 2		2	false	genus_x5
+ambiguous	бекасовидный 2		2	false	genus_x2
+ambiguous	белая 2		2	false	genus_x10
+ambiguous	белобрюхий 2		2	false	genus_x3
+ambiguous	белоглазка 2		2	false	genus_x2
+ambiguous	белоглазый 2		2	false	genus_x2
+ambiguous	белоголовый 2		2	false	genus_x3
+ambiguous	белогрудый 2		2	false	genus_x2
+ambiguous	белокрылая 2		2	false	genus_x3
+ambiguous	белокрылый 2		2	false	genus_x4
+ambiguous	белолобый 2		2	false	genus_x2
+ambiguous	белоспинный 2		2	false	genus_x2
+ambiguous	белошейка 2		2	false	genus_x2
+ambiguous	белощекая 2		2	false	genus_x2
+ambiguous	белый 2		2	false	genus_x3
+ambiguous	береговушка 2		2	false	genus_x3
+ambiguous	бледная 2		2	false	genus_x3
+ambiguous	бледный 2		2	false	genus_x2
+ambiguous	болотная 2		2	false	genus_x3
+ambiguous	большая 2		2	false	genus_x8
+ambiguous	большеклювая 2		2	false	genus_x2
+ambiguous	большой 2		2	false	genus_x18
+ambiguous	бормотушка 2		2	false	genus_x2
+ambiguous	бородатая 2		2	false	genus_x2
+ambiguous	браминский 2		2	false	genus_x3
+ambiguous	буланый 2		2	false	genus_x3
+ambiguous	бурая 2		2	false	genus_x4
+ambiguous	буревестник 2		2	false	genus_x11
+ambiguous	бурый 2		2	false	genus_x4
+ambiguous	бюльбюль 2		2	false	genus_x6
+ambiguous	веретенник 2		2	false	genus_x4
+ambiguous	виреон 2		2	false	genus_x5
+ambiguous	волчок 2		2	false	genus_x5
+ambiguous	воробей 2		2	false	genus_x14
+ambiguous	воробьиная 2		2	false	genus_x3
+ambiguous	ворон 2		2	false	genus_x3
+ambiguous	ворона 2		2	false	genus_x4
+ambiguous	восточная 2		2	false	genus_x8
+ambiguous	восточный 2		2	false	genus_x8
+ambiguous	выпь 2		2	false	genus_x2
+ambiguous	вьюрок 2		2	false	genus_x10
+ambiguous	вяхирь 2		2	false	genus_x2
+ambiguous	гага 2		2	false	genus_x4
+ambiguous	гагара 2		2	false	genus_x5
+ambiguous	гаичка 2		2	false	genus_x5
+ambiguous	галка 2		2	false	genus_x3
+ambiguous	галстучник 2		2	false	genus_x2
+ambiguous	гималайская 2		2	false	genus_x2
+ambiguous	гималайский 2		2	false	genus_x2
+ambiguous	глухарь 2		2	false	genus_x2
+ambiguous	гоголь 2		2	false	genus_x3
+ambiguous	годлевского 2		2	false	genus_x2
+ambiguous	голубая 2		2	false	genus_x4
+ambiguous	голубь 2		2	false	genus_x7
+ambiguous	горихвостка 2		2	false	genus_x9
+ambiguous	горлица 2		2	false	genus_x9
+ambiguous	горная 2		2	false	genus_x5
+ambiguous	горный 2		2	false	genus_x3
+ambiguous	гриф 2		2	false	genus_x2
+ambiguous	гуменник 2		2	false	genus_x2
+ambiguous	гусь 2		2	false	genus_x6
+ambiguous	дальневосточный 2		2	false	genus_x2
+ambiguous	длиннохвостый 2		2	false	genus_x3
+ambiguous	домовый 2		2	false	genus_x2
+ambiguous	древесная 2		2	false	genus_x3
+ambiguous	древесница 2		2	false	genus_x12
+ambiguous	дрозд 2		2	false	genus_x25
+ambiguous	дроздовка 2		2	false	genus_x2
+ambiguous	дронго 2		2	false	genus_x3
+ambiguous	дубонос 2		2	false	genus_x4
+ambiguous	дупель 2		2	false	genus_x3
+ambiguous	дятел 2		2	false	genus_x16
+ambiguous	египетская 2		2	false	genus_x2
+ambiguous	жаворонок 2		2	false	genus_x19
+ambiguous	желтая 2		2	false	genus_x4
+ambiguous	желтоголовая 2		2	false	genus_x2
+ambiguous	желтогорлая 2		2	false	genus_x2
+ambiguous	желтогрудый 2		2	false	genus_x3
+ambiguous	желтоклювая 2		2	false	genus_x2
+ambiguous	желтолобая 2		2	false	genus_x2
+ambiguous	жулан 2		2	false	genus_x5
+ambiguous	журавль 2		2	false	genus_x6
+ambiguous	завирушка 2		2	false	genus_x9
+ambiguous	западный 2		2	false	genus_x3
+ambiguous	зарничка 2		2	false	genus_x2
+ambiguous	зарянка 2		2	false	genus_x2
+ambiguous	зеленая 2		2	false	genus_x6
+ambiguous	зеленушка 2		2	false	genus_x2
+ambiguous	зеленый 2		2	false	genus_x3
+ambiguous	земляной 2		2	false	genus_x3
+ambiguous	зимородок 2		2	false	genus_x7
+ambiguous	змеешейка 2		2	false	genus_x2
+ambiguous	золотистая 2		2	false	genus_x2
+ambiguous	зуек 2		2	false	genus_x10
+ambiguous	ибис 2		2	false	genus_x4
+ambiguous	иволга 2		2	false	genus_x3
+ambiguous	индийская 2		2	false	genus_x5
+ambiguous	индийский 2		2	false	genus_x4
+ambiguous	исландский 2		2	false	genus_x2
+ambiguous	кавказский 2		2	false	genus_x2
+ambiguous	казарка 2		2	false	genus_x5
+ambiguous	кайра 2		2	false	genus_x2
+ambiguous	каменка 2		2	false	genus_x10
+ambiguous	каменный 2		2	false	genus_x4
+ambiguous	камнешарка 2		2	false	genus_x2
+ambiguous	камчатская 2		2	false	genus_x2
+ambiguous	камышевка 2		2	false	genus_x15
+ambiguous	камышница 2		2	false	genus_x2
+ambiguous	канадская 2		2	false	genus_x2
+ambiguous	канадский 2		2	false	genus_x2
+ambiguous	канюк 2		2	false	genus_x3
+ambiguous	каролинская 2		2	false	genus_x2
+ambiguous	каролинский 2		2	false	genus_x2
+ambiguous	каспийский 2		2	false	genus_x2
+ambiguous	качурка 2		2	false	genus_x5
+ambiguous	кваква 2		2	false	genus_x5
+ambiguous	китайская 2		2	false	genus_x4
+ambiguous	китайский 2		2	false	genus_x6
+ambiguous	клест 2		2	false	genus_x3
+ambiguous	князек 2		2	false	genus_x2
+ambiguous	кобчик 2		2	false	genus_x2
+ambiguous	козодой 2		2	false	genus_x6
+ambiguous	колибри 2		2	false	genus_x3
+ambiguous	колорин 2		2	false	genus_x3
+ambiguous	колпица 2		2	false	genus_x3
+ambiguous	кольчатый 2		2	false	genus_x3
+ambiguous	комароловка 2		2	false	genus_x3
+ambiguous	конек 2		2	false	genus_x13
+ambiguous	коноплянка 2		2	false	genus_x2
+ambiguous	конюга 2		2	false	genus_x4
+ambiguous	королек 2		2	false	genus_x3
+ambiguous	короткоклювый 2		2	false	genus_x2
+ambiguous	короткохвостая 2		2	false	genus_x2
+ambiguous	коршун 2		2	false	genus_x7
+ambiguous	красноголовый 2		2	false	genus_x3
+ambiguous	краснозобая 2		2	false	genus_x2
+ambiguous	краснозобый 2		2	false	genus_x2
+ambiguous	красноногая 2		2	false	genus_x2
+multi_species	три Стриж колючехвостый, двадцать пять Поморник длиннохвостый, один Перепел немой, три Сверчок речной, двадцать пять Чайка эскимосская	17200,11550,1220,35140,11618	3,25,1,3,25	true	k=5
+multi_species	Дятел седой 25, три Дрозд бледный, Бекас 1	19250,33010,11410	25,3,1	true	k=3
+multi_species	пять Поморник короткохвостый, Песочник большой 25, три Сверчок охотский, Камышница 5	11545,11375,35160,10190	5,25,3,5	true	k=4
+multi_species	Журавль даурский 3 два Конек пятнистый	10060,31060	3,2	true	k=2
+multi_species	один Неясыть длиннохвостая Пеночка желтобрюхая 2	15510,35510	1,2	true	k=2
+multi_species	Пеночка-весничка 1 и Береговушка 5 и Улит желтоногий 25 и Журавль японский 2 и Чайка китайская 25	35410,30020,11230,10020,11655	1,5,25,2,25	true	k=5
+multi_species	Веретенник малый 3 и пять Баклан большой и один Кукушка индийская и Снегирь краснощекий 10 и Сутора тростниковая 1	11480,5110,14300,39350,36230	3,5,1,10,1	true	k=5
+multi_species	Крачка камчатская 2, два Лебедь-кликун, пять Крачка малая, Пастушок водяной 5	11730,2030,11735,10100	2,2,5,5	true	k=4
+multi_species	один Буревестник левантский Жаворонок степной 1 Сорокопут чернолобый 1	4170,20520,36881	1,1,1	true	k=3
+multi_species	Хохотунья 25 и Жаворонок монгольский 25	11615,20540	25,25	true	k=2
+multi_species	два Улар алтайский и 10 Синица серая и два Кукушка и три Гаршнеп и Чекан луговой 5	1150,36385,14400,11405,33490	2,10,2,3,5	true	k=5
+multi_species	Чекан восточный черноголовый 25 Пересмешка бледная 2 Славка серая 5 10 Улит сибирский пепельный	33512,35370,35660,11250	25,2,5,10	true	k=4
+multi_species	Кукушка малая 5 Конек полевой 5 Мухоловка синяя 25 Буревестник тонкоклювый 5 двадцать пять Пухляк	14600,31030,34140,4200,36310	5,5,25,5,25	true	k=5
+multi_species	Кряква черная 10 один Баклан большой Дрозд синий каменный 5	2360,5110,33260	10,1,5	true	k=3
+multi_species	пять Канюк восточный, Соловей-свистун 3, Подорлик большой 25, один Конюга большая, двадцать пять Жаворонок полевой	9491,33410,9540,11820,20630	5,3,25,1,25	true	k=5
+multi_species	Конек горный 1 двадцать пять Крачка пестроносая два Казарка канадская пять Щурка золотистая двадцать пять Баклан берингов	31110,11715,2170,18600,5140	1,25,2,5,25	true	k=5
+multi_species	три Погоныш белокрылый Завирушка сибирская 1	10160,32530	3,1	true	k=2
+multi_species	Сверчок соловьиный 5 и Цапля серая 10	35130,6190	5,10	true	k=2
+multi_species	пять Иволга обыкновенная Береговушка бледная 2 Дубонос 10	36910,30030,39390	5,2,10	true	k=3
+multi_species	пять Чайка озерная, двадцать пять Камышевка болотная, Глухарь каменный 1, три Камышевка дроздовидная, три Чистик очковый	11580,35290,1050,35320,11790	5,25,1,3,3	true	k=5
+multi_species	Стриж черный 5 и пять Скворец серый и Кукушка 10 и Жулан 25 и Овсянка горная 25	17400,38080,14400,36860,40070	5,5,10,25,25	true	k=5
+multi_species	один Перевозчик Филин рыбный 25	11260,15120	1,25	true	k=2
+multi_species	два Поползень рыжегрудый двадцать пять Кречетка двадцать пять Цапля белокрылая два Овсянка-ремез	36460,11125,6120,40300	2,25,25,2	true	k=4
+multi_species	Сорокопут серый 10, Лысуха 2	36882,10220	10,2	true	k=2
+multi_species	10 Трясогузка горная, три Тювик европейский, три Береговушка бледная, три Овсянка желтогорлая	31220,9430,30030,40180	10,3,3,3	true	k=4
+multi_species	два Славка белоусая, двадцать пять Гагара чернозобая, пять Дрозд бледный, Куропатка бородатая 10, Вьюрок сибирский 5	35690,3030,33010,1200,39170	2,25,5,10,5	true	k=5
+multi_species	двадцать пять Кукушка индийская Горлица обыкновенная 10	14300,13600	25,10	true	k=2
+multi_species	10 Горихвостка сибирская, Сова болотная 10, Гаичка сероголовая 10, один Перепел обыкновенный	33320,15180,36330,1210	10,10,10,1	true	k=4
+multi_species	один Тайфунник Соландера, три Жулан, Чеграва 1, Перепелятник 10, Дрозд золотистый 5	4080,36860,11710,9460,33020	1,3,1,10,5	true	k=5
+multi_species	Улит сибирский пепельный 10 и Жаворонок полевой 3 и Тетеревятник 3 и пять Конюга большая и Щегол 3	11250,20630,9470,11820,39090	10,3,3,5,3	true	k=5
+multi_species	Бекас 3 и один Чайка тихоокеанская и Цапля серая 5 и два Галка	11410,11620,6190,37300	3,1,5,2	true	k=4
+multi_species	два Воробей монгольский земляной, Трясогузка маскированная 2	38210,31250	2,2	true	k=2
+multi_species	два Улит охотский и Овсянка черноголовая 10 и два Свиристель японский	11220,40160,32220	2,10,2	true	k=3
+multi_species	Воронок восточный 1, два Горихвостка-чернушка, Старик 1, Мухоловка малая восточная 1	30110,33300,11805,34130	1,2,1,1	true	k=4
+multi_species	10 Чирок-свистунок и пять Дрозд белозобый и Клушица 10 и двадцать пять Гага очковая и пять Погоныш-крошка	2320,33120,37280,2550,10130	10,5,10,25,5	true	k=5
+multi_species	пять Галка и пять Гоголь-головастик	37300,2630	5,5	true	k=2
+multi_species	Вьюрок корольковый 2, двадцать пять Зеленушка, Конек полевой 25, 10 Пигалица белохвостая, пять Дронго лирохвостый	39030,39050,31030,11130,37010	2,25,25,10,5	true	k=5
+multi_species	двадцать пять Щегол Качурка северная 5 Дрозд бледный 2 Конюга большая 5 Гагарка 25	39090,4240,33010,11820,11765	25,5,2,5,25	true	k=5
+multi_species	Синица усатая 5 Чистик 1 один Камышевка дроздовидная три Дербник Жаворонок малый 10	36210,11780,35320,9070,20570	5,1,1,3,10	true	k=5
+multi_species	пять Сипуха обыкновенная Дрозд пестрый 25 три Подорлик малый Цапля египетская 3	15600,33190,9530,6130	5,25,3,3	true	k=4
+multi_species	Жаворонок полевой 1, Конюга-крошка 10, три Гусь белолобый	20630,11830,2100	1,10,3	true	k=3
+multi_species	один Кроншнеп средний двадцать пять Клуша Чибис серый 3 три Сова болотная три Чайка серокрылая	11470,11600,11140,15180,11625	1,25,3,3,3	true	k=5
+multi_species	Горихвостка синелобая 5 двадцать пять Береговушка Соловей-красношейка 1 Перевозчик 10	33351,30020,33440,11260	5,25,1,10	true	k=4
+multi_species	три Кукушка глухая 10 Аист дальневосточный Жаворонок солончаковый 1 Клинтух 10 Сорокопут японский 1	14500,6240,20600,13200,36810	3,10,1,10,1	true	k=5
+multi_species	Белошей 10, Кречетка 5, двадцать пять Пастушок водяной, пять Тетеревятник, Пеночка корольковая 3	2160,11125,10100,9470,35580	10,5,25,5,3	true	k=5
+multi_species	два Зуек восточный, Ворон 3, Завирушка монгольская 1, Овсянка обыкновенная 5, пять Славка-черноголовка	11110,37380,32570,40030,35620	2,3,1,5,5	true	k=5
+multi_species	Луток 1 и Кроншнеп большой 25 и Ходулочник 1	2660,11460,11170	1,25,1	true	k=3
+multi_species	Синица усатая 10 и Песочник-красношейка 25	36210,11310	10,25	true	k=2
+multi_species	два Орлан-долгохвост и Ворона черная восточная 10	9240,37340	2,10	true	k=2
+multi_species	Снегирь краснощекий 10 и Красавка 1 и три Горихвостка красноспинная и Синица серая 2	39350,10080,33310,36385	10,1,3,2	true	k=4
+multi_species	10 Дубонос большой черноголовый, Савка белоголовая 3, двадцать пять Чайка белая	39380,2700,11685	10,3,25	true	k=3
+multi_species	два Белобровик, Чекан западный черноголовый 25, Камышевка индийская 25	33150,33510,35250	2,25,25	true	k=3
+multi_species	Сплюшка 25 и Мородунка 5 и пять Чайка серокрылая и три Чайка китайская и три Крачка белощекая	15210,11270,11625,11655,11700	25,5,5,3,3	true	k=5
+multi_species	Дикуша 3 и один Козодой большой и Баклан краснолицый 10 и 10 Ворона серая	1030,16200,5150,37350	3,1,10,10	true	k=4
+multi_species	Султанка 2 пять Песочник малый	10210,11305	2,5	true	k=2
+multi_species	Трехперстка 25 и Белобровик 25	11010,33150	25,25	true	k=2
+multi_species	10 Лунь восточный Стерх 3 Камышница 3	9370,10030,10190	10,3,3	true	k=3
+multi_species	Совка ошейниковая 3 один Галстучник перепончатопалый Воробей рыжий 5 двадцать пять Моевка	15300,11075,38150,11670	3,1,5,25	true	k=4
+multi_species	два Трясогузка маскированная три Зяблик двадцать пять Турухтан	31250,39010,11290	2,3,25	true	k=3
+multi_species	Поморник короткохвостый 10 и три Скворец шелковистый и двадцать пять Клест-сосновик	11545,38070,39310	10,3,25	true	k=3
+multi_species	Чайка черноголовая 10 и Сипуха обыкновенная 3	11590,15600	10,3	true	k=2
+multi_species	Аист дальневосточный 2, три Белошей, один Мухоловка японская	6240,2160,34100	2,3,1	true	k=3
+multi_species	два Старик хохлатый Гагара белошейная 2	11810,3040	2,2	true	k=2
+multi_species	двадцать пять Стерх и пять Пеликан розовый и двадцать пять Подорлик малый	10030,5020,9530	25,5,25	true	k=3
+multi_species	Чомга 2 и 10 Пухляк и пять Сорокопут серый	8040,36310,36882	2,10,5	true	k=3
+multi_species	два Морянка один Шилохвость три Дятел белоспинный один Жаворонок японский 10 Овсянка желтобровая	2620,2370,19550,20640,40290	2,1,3,1,10	true	k=5
+multi_species	два Клест-еловик один Жаворонок черный два Пеночка корольковая три Султанка	39320,20560,35580,10210	2,1,2,3	true	k=4
+multi_species	Воробей снежный 1 и Лунь пегий 1 и один Морянка и Балобан 25 и Князек 2	38200,9380,2620,9120,36365	1,1,1,25,2	true	k=5
+multi_species	пять Улар алтайский и Буревестник пестролицый 1 и два Соловей и 10 Казарка малая канадская	1150,4110,33400,2180	5,1,2,10	true	k=4
+multi_species	Деряба 2, Сверчок охотский 10, один Московка, пять Славка-черноголовка, один Дрозд певчий	33170,35160,36340,35620,33160	2,10,1,5,1	true	k=5
+multi_species	Соловей-свистун 10, Сверчок речной 10, двадцать пять Желна	33410,35140,19300	10,10,25	true	k=3
+multi_species	Сорока 10 Чирок-свистунок 5 пять Бекас три Огарь	37240,2320,11410,2220	10,5,5,3	true	k=4
+multi_species	один Сорока двадцать пять Колпица Ремез венценосный 2 Конюга-крошка 10	37240,6300,36283,11830	1,25,2,10	true	k=4
+multi_species	Филин обыкновенный 25 и Рябчик 2 и Буревестник пестролицый 5	15090,1020,4110	25,2,5	true	k=3
+multi_species	три Пеликан розовый и Овсянка желтобровая 10 и один Олуша северная	5020,40290,5050	3,10,1	true	k=3
+multi_species	Пестрогрудка сибирская 3 Цапля малая белая 3 пять Бюльбюль рыжеухий	35080,6140,32130	3,3,5	true	k=3
+multi_species	Гагара черноклювая 10 и один Мухоловка серая и Лебедь американский 1 и два Альбатрос темноспинный и Лебедь малый 3	3050,34010,2060,4040,2050	10,1,1,2,3	true	k=5
+multi_species	Старик 25 Славка белоусая 25 Сорокопут длиннохвостый 5 три Погоныш красноногий	11805,35690,36880,10140	25,25,5,3	true	k=4
+multi_species	Пеночка светлоголовая 5 двадцать пять Чайка полярная Ворона серая 1 10 Вьюрок монгольский Неясыть бородатая 5	35550,11630,37350,39210,15540	5,25,1,10,5	true	k=5
+multi_species	Князек 3 и Чайка тихоокеанская 10	36365,11620	3,10	true	k=2
+multi_species	пять Совка ошейниковая и Султанка 10 и Рябок чернобрюхий 3	15300,10210,12130	5,10,3	true	k=3
+multi_species	Скворец розовый 10 и Дрозд белозобый 10 и три Мухоловка малая восточная и два Мухоловка райская	38060,33120,34130,37120	10,10,3,2	true	k=4
+multi_species	Буревестник бледноногий 1, Каменушка 25, один Овсянка желтобровая, три Дрозд пестрый	4201,2560,40290,33190	1,25,1,3	true	k=4
+multi_species	три Веретенник малый и двадцать пять Авдотка	11480,11030	3,25	true	k=2
+multi_species	два Голубь японский зеленый, два Пеганка, Оляпка бурая 1	13400,2240,32320	2,2,1	true	k=3
+multi_species	Кеклик 1, двадцать пять Гаршнеп, Зарянка 10, пять Хрустан	1160,11405,33380,11120	1,25,10,5	true	k=4
+multi_species	Дрозд сизый 1 двадцать пять Конек горный	33050,31110	1,25	true	k=2
+multi_species	Гаршнеп 2, один Чайка реликтовая, Улит сибирский пепельный 10	11405,11570,11250	2,1,10	true	k=3
+multi_species	три Жаворонок японский, 10 Конек пятнистый, Буревестник левантский 1	20640,31060,4170	3,10,1	true	k=3
+multi_species	один Дрозд сизый два Крачка малая Жулан буланый 10 двадцать пять Тиркушка восточная	33050,11735,36840,11520	1,2,10,25	true	k=4
+multi_species	двадцать пять Лопатень, три Олуша северная, Юнко орегонский 10, Зяблик 25	11295,5050,40430,39010	25,3,10,25	true	k=4
+multi_species	Чайка серебристая 5 один Жулан Гусь белый 2 Синица тиссовая 5	11605,36860,2140,36355	5,1,2,5	true	k=4
+multi_species	три Кречетка два Соловей-свистун 10 Синица усатая Конек краснозобый 3	11125,33410,36210,31090	3,2,10,3	true	k=4
+multi_species	Пеночка бледноногая 2, три Султанка	35520,10210	2,3	true	k=2
+multi_species	Скворец 2, Жаворонок хохлатый 10, Трясогузка древесная 3, один Песчанка, Синица усатая 10	38090,20620,31270,11385,36210	2,10,3,1,10	true	k=5
+multi_species	Овсянка чернобровая 1, 10 Улит американский пепельный, двадцать пять Цапля большая белая	40410,11255,6170	1,10,25	true	k=3
+multi_species	три Зимородок ошейниковый, Пастушок восточный 5, Горихвостка сибирская 5, Стрепет 10	18400,10105,33320,10260	3,5,5,10	true	k=4
+multi_species	три Вьюрок корольковый 10 Зимняк Нырок Бэров 1 Трехперстка 1	39030,9520,2460,11010	3,10,1,1	true	k=4
+multi_species	Краснозобик 10 Горлица кольчатая 1 два Соловей-свистун пять Овсянка горная	11340,13500,33410,40070	10,1,2,5	true	k=4
+multi_species	Камнешарка 10 и пять Сухонос и двадцать пять Соловей синий	11155,2070,33430	10,5,25	true	k=3
+multi_species	Огарь 10 Пискулька 1 Поганка черношейная 25 пять Казарка черная	2220,2110,8050,2200	10,1,25,5	true	k=4
+multi_species	двадцать пять Галстучник и 10 Фазан обыкновенный	11070,1230	25,10	true	k=2
+multi_species	10 Улит американский пепельный, 10 Гоголь	11255,2640	10,10	true	k=2
+multi_species	Дронго лирохвостый 1 Сплюшка 5 Синица восточная 2 Овсянка японская 2 10 Песочник морской	37010,15210,36380,40270,11350	1,5,2,2,10	true	k=5
+multi_species	два Казарка малая канадская Синехвостка 25	2180,33480	2,25	true	k=2
+multi_species	три Сутора бурая двадцать пять Крапивник Глухарь каменный 25 Поганка черношейная 5 Аист черный 2	36220,32410,1050,8050,6220	3,25,25,5,2	true	k=5
+multi_species	двадцать пять Оляпка, Славка садовая 3, 10 Сверчок охотский, Цапля восточная белая 25	32310,35630,35160,6180	25,3,10,25	true	k=4
+multi_species	пять Песочник острохвостый пять Сова иглоногая	11360,15450	5,5	true	k=2
+multi_species	Сверчок пятнистый 1 пять Пеликан кудрявый Сверчок островной 25	35190,5030,35170	1,5,25	true	k=3
+multi_species	Широкорот восточный 3 10 Пеночка индийская Кроншнеп-малютка 2	18150,35590,11450	3,10,2	true	k=3
+multi_species	Чайка озерная 5, Свиристель японский 5, Воробей рыжий 2	11580,32220,38150	5,5,2	true	k=3
+multi_species	Осоед хохлатый 25 и Кайра толстоклювая 3 и Гага очковая 25	9200,11775,2550	25,3,25	true	k=3
+multi_species	10 Ипатка, один Песочник острохвостый	11850,11360	10,1	true	k=2
+multi_species	Вертишейка 5 и двадцать пять Ласточка городская и три Баклан большой	19100,30100,5110	5,25,3	true	k=3
+multi_species	один Славка серая Песочник берингийский 3	35660,11355	1,3	true	k=2
+multi_species	Каменка черношейная 3, пять Нырок Бэров, Куропатка бородатая 25, Пеночка корольковая 25, три Мухоловка-белошейка	33570,2460,1200,35580,34070	3,5,25,25,3	true	k=5
+multi_species	пять Береговушка бледная и Тулес 1 и Чайка полярная 1	30030,11050,11630	5,1,1	true	k=3
+multi_species	Гага сибирская 3, пять Конек сибирский, Скворец 3	2520,31070,38090	3,5,3	true	k=3
+multi_species	Камышевка тонкоклювая 25 и Кайра тонкоклювая 25	35200,11770	25,25	true	k=2
+multi_species	три Жаворонок хохлатый двадцать пять Осоед Филин рыбный 3 Морянка 2	20620,9190,15120,2620	3,25,3,2	true	k=4
+multi_species	Гага-гребенушка 10 двадцать пять Жаворонок малый пять Кукушка индийская	2540,20570,14300	10,25,5	true	k=3
+multi_species	Скворец малый 10, Сплюшка восточная 25, Поморник средний 10	38025,15240,11540	10,25,10	true	k=3
+multi_species	три Песочник морской, Зимородок ошейниковый 5, два Жаворонок белокрылый	11350,18400,20550	3,5,2	true	k=3
+multi_species	Чечевица большая 10, Савка белоголовая 10, пять Погоныш красноногий, три Ворон, Кукушка глухая 5	39280,2700,10140,37380,14500	10,10,5,3,5	true	k=5
+multi_species	Овсянка-крошка 1, Плавунчик круглоносый 25	40280,11285	1,25	true	k=2
+multi_species	Вьюрок американский 3, два Улар алтайский	39180,1150	3,2	true	k=2
+multi_species	двадцать пять Дербник, Беркут 10, Погоныш-крошка 3, Кречет 10, два Кобчик амурский	9070,9570,10130,9140,9060	25,10,3,10,2	true	k=5
+multi_species	двадцать пять Сорокопут северный и пять Камышевка маньчжурская и Славка серая 2	36885,35260,35660	25,5,2	true	k=3
+multi_species	Жаворонок полевой 25, Пеночка толстоклювая 1, Мухоловка синяя 1, Дрозд белогорлый 1	20630,35610,34140,33270	25,1,1,1	true	k=4
+multi_species	Синица тиссовая 5 и два Фрегат-ариэль	36355,5200	5,2	true	k=2
+multi_species	два Соловей синий и двадцать пять Нырок белоглазый	33430,2470	2,25	true	k=2
+multi_species	Лазоревка 2 Жулан 3 10 Соловей-красношейка два Старик	36360,36860,33440,11805	2,3,10,2	true	k=4
+multi_species	пять Дутыш три Кряква черная Бюльбюль рыжеухий 5 Колпица малая 5 Чайка серокрылая 10	11365,2360,32130,6310,11625	5,3,5,5,10	true	k=5
+multi_species	один Славка-мельничек и пять Лунь восточный и Соловей-свистун 2	35670,9370,33410	1,5,2	true	k=3
+multi_species	Овсянка красноухая 3 и двадцать пять Трясогузка желтолобая и Чайка чернохвостая 1 и двадцать пять Дубонос	40090,31150,11650,39390	3,25,1,25	true	k=4
+multi_species	двадцать пять Вьюрок канареечный Мухоловка сибирская 2	39040,34030	25,2	true	k=2
+multi_species	один Жулан буланый пять Канюк восточный двадцать пять Овсянка садовая Мухоловка таежная 2	36840,9491,40130,34110	1,5,25,2	true	k=4
+multi_species	пять Грязовик и Конек полевой 3 и три Пересмешка бледная	11400,31030,35370	5,3,3	true	k=3
+multi_species	Тетерев обыкновенный 3 и 10 Щегол седоголовый и Куропатка серая 25 и три Конек лесной и 10 Овсянка красноухая	1060,39100,1190,31050,40090	3,10,25,3,10	true	k=5
+multi_species	10 Славка белоусая и пять Жаворонок малый и Овсянка белобровая 25 и пять Трясогузка желтоголовая и двадцать пять Поползень рыжегрудый	35690,20570,40400,31190,36460	10,5,25,5,25	true	k=5
+multi_species	два Завирушка японская и 10 Цапля белокрылая и один Иволга китайская и один Соловей синий и Вальдшнеп 25	32590,6120,36920,33430,11440	2,10,1,1,25	true	k=5
+multi_species	Сип белоголовый 2 Рябинник 2	9310,33110	2,2	true	k=2
+multi_species	пять Балобан Галка даурская 1 Бургомистр 10 один Чайка озерная три Чистик очковый	9120,37310,11635,11580,11790	5,1,10,1,3	true	k=5
+multi_species	Конек скальный 2 и один Морянка и Буревестник тонкоклювый 2 и Сова белая 10	31120,2620,4200,15060	2,1,2,10	true	k=4
+multi_species	пять Пеночка бледноногая и Лунь полевой 25 и двадцать пять Дубонос и один Балобан	35520,9390,39390,9120	5,25,25,1	true	k=4
+multi_species	пять Чечевица сибирская и один Осоед	39250,9190	5,1	true	k=2
+multi_species	три Клест белокрылый один Лебедь-шипун Журавль серый 1	39330,2020,10040	3,1,1	true	k=3
+multi_species	10 Пеночка индийская два Белоглазка японская Вьюрок монгольский 3 два Сыч мохноногий двадцать пять Пеночка-теньковка	35590,36710,39210,15330,35420	10,2,3,2,25	true	k=5
+multi_species	два Славка ястребиная пять Завирушка альпийская	35640,32510	2,5	true	k=2
+multi_species	двадцать пять Кумай Соловей синий 1 два Стриж колючехвостый три Дубонос	9300,33430,17200,39390	25,1,2,3	true	k=4
+multi_species	Трясогузка горная 2 и Овсянка монгольская 5 и двадцать пять Чайка вилохвостая и Пеночка корольковая 5 и Трехперстка 10	31220,40210,11665,35580,11010	2,5,25,5,10	true	k=5
+multi_species	пять Вьюрок корольковый, Клест белокрылый 25, Пеночка бурая 5	39030,39330,35600	5,25,5	true	k=3
+multi_species	Чечевица большая 5 и Каролинская утка 3	39280,2261	5,3	true	k=2
+multi_species	10 Мухоловка серая и Стрепет 5	34010,10260	10,5	true	k=2
+multi_species	10 Цапля египетская, три Дупель лесной	6130,11420	10,3	true	k=2
+multi_species	один Сверчок речной и 10 Стервятник	35140,9340	1,10	true	k=2
+multi_species	Песочник малый 5 Чернеть малая морская 3 Иволга китайская 5	11305,2510,36920	5,3,5	true	k=3
+multi_species	пять Журавль черный и Пеночка толстоклювая 3 и два Дятел зеленый	10070,35610,19150	5,3,2	true	k=3
+multi_species	Поморник длиннохвостый 3, Тиркушка степная 5, Овсянка белобровая 10, Кукушка хохлатая 3, пять Горихвостка-лысушка	11550,11525,40400,14110,33290	3,5,10,3,5	true	k=5
+multi_species	Славка-мельничек 2 два Конек луговой Зуек морской 3	35670,31040,11115	2,2,3	true	k=3
+multi_species	Песочник-красношейка 3 и Синица восточная 10 и Трясогузка белая 10 и Кобчик 10 и Пеночка-теньковка 25	11310,36380,31230,9050,35420	3,10,10,10,25	true	k=5
+multi_species	пять Стерх, два Сверчок речной, Альбатрос черноногий 2	10030,35140,4030	5,2,2	true	k=3
+multi_species	Дятел малый пестрый 10 и пять Кречет и Вьюрок корольковый 25	19650,9140,39030	10,5,25	true	k=3
+multi_species	10 Цапля средняя белая Качурка северная 1	6160,4240	10,1	true	k=2
+multi_species	двадцать пять Люрик, 10 Тупик-носорог, двадцать пять Цапля желтая	11760,11840,6100	25,10,25	true	k=3
+multi_species	два Дрофа и 10 Горихвостка красноспинная и двадцать пять Чайка монгольская и Щегол седоголовый 5	10250,33310,11614,39100	2,10,25,5	true	k=4
+multi_species	Совка ошейниковая 1 и Фифи 3 и Альбатрос белоспинный 1 и Луток 25 и Жаворонок двупятнистый 3	15300,11210,4020,2660,20530	1,3,1,25,3	true	k=5
+multi_species	Чернеть малая морская 1 и Гусь белый 25 и Выпь большая 1	2510,2140,6020	1,25,1	true	k=3
+multi_species	один Камышевка маньчжурская два Каравайка	35260,6290	1,2	true	k=2
+multi_species	три Турпан горбоносый, Воронок восточный 5, пять Грязовик	2600,30110,11400	3,5,5	true	k=3
+multi_species	один Чайка реликтовая и Люрик 2 и Журавль даурский 5	11570,11760,10060	1,2,5	true	k=3
+multi_species	Овсянка ошейниковая 10, Пеночка-зарничка 10, Фламинго розовый 3	40110,35560,7020	10,10,3	true	k=3
+multi_species	10 Камышевка тростниковая и три Сипуха обыкновенная	35300,15600	10,3	true	k=2
+multi_species	два Улит сибирский пепельный двадцать пять Дрозд белозобый 10 Выпь большая Цапля белокрылая 25 Кукушка хохлатая 1	11250,33120,6020,6120,14110	2,25,10,25,1	true	k=5
+multi_species	два Мухоловка желтоспинная пять Балобан	34090,9120	2,5	true	k=2
+multi_species	двадцать пять Дятел малый пестрый два Мухоловка райская Казарка белощекая 5 Чайка китайская 2 пять Сизоворонка	19650,37120,2190,11655,18100	25,2,5,2,5	true	k=5
+multi_species	10 Чайка восточносибирская и Гусь серый 5 и Каменка-плясунья 5 и Дубровник 5	11613,2120,33610,40230	10,5,5,5	true	k=4
+multi_species	Мородунка 3, два Овсянка маскированная	11270,40260	3,2	true	k=2
+multi_species	Кукушка хохлатая 10 Перевозчик 1 10 Кряква черная	14110,11260,2360	10,1,10	true	k=3
+multi_species	Авдотка 5, двадцать пять Олуша северная, три Лысуха, Вальдшнеп 1	11030,5050,10220,11440	5,25,3,1	true	k=4
+multi_species	двадцать пять Снегирь серый, три Камышница, 10 Дрозд краснозобый, два Лазоревка	39360,10190,33060,36360	25,3,10,2	true	k=4
+multi_species	Овсянка пестрогрудая 10 и Галка альпийская 10 и Песочник длиннопалый 25	40370,37290,11315	10,10,25	true	k=3
+multi_species	один Синьга и Совка ошейниковая 25 и Чечетка 2 и Каменка-плешанка 25	2570,15300,39130,33540	1,25,2,25	true	k=4
+multi_species	10 Сова иглоногая, Курганник 25, Казарка черная 5	15450,9500,2200	10,25,5	true	k=3
+multi_species	три Орлан белоплечий Сухонос 3	9270,2070	3,3	true	k=2
+multi_species	двадцать пять Трясогузка древесная один Травник Чекан восточный черноголовый 5 пять Чечевица сибирская Кукушка ширококрылая 5	31270,11235,33512,39250,14200	25,1,5,5,5	true	k=5
+multi_species	пять Гагара краснозобая двадцать пять Веретенник азиатский бекасовидный Песчанка 1 Зарянка японская 5	3020,11490,11385,33420	5,25,1,5	true	k=4
+multi_species	два Лысуха и два Кукушка и Чайка делаверская 3	10220,14400,11647	2,2,3	true	k=3
+multi_species	три Чечевица сибирская, Конюга большая 25, пять Вяхирь, двадцать пять Скворец серый	39250,11820,13150,38080	3,25,5,25	true	k=4
+multi_species	Желна 1 Конюга малая 5 Чечевица большая 10	19300,11825,39280	1,5,10	true	k=3
+multi_species	Чайка восточносибирская 25 и Пастушок восточный 1 и один Буревестник пестролицый и Каравайка 1 и три Дрозд оливковый	11613,10105,4110,6290,33030	25,1,1,1,3	true	k=5
+multi_species	Беркут 2 Каменка пустынная 10 Чайка розовая 25	9570,33580,11680	2,10,25	true	k=3
+multi_species	Овсянка скальная 25 Крачка речная 2 Жаворонок лесной 1 один Сарыч ястребиный	40140,11720,20660,9480	25,2,1,1	true	k=4
+multi_species	Кваква 25 и 10 Желна и двадцать пять Сутора тростниковая и Соловей синий 25 и двадцать пять Скворец малый	6080,19300,36230,33430,38025	25,10,25,25,25	true	k=5
+multi_species	Турпан пестроносый 25, Кречетка 25, Пискулька 2	2590,11125,2110	25,25,2	true	k=3
+multi_species	Ремез венценосный 10 один Лебедь-шипун	36283,2020	10,1	true	k=2
+multi_species	10 Каменка и пять Змееяд и Песочник большой 1 и Дятел большой пестрый 1	33530,9350,11375,19350	10,5,1,1	true	k=4
+multi_species	три Баклан японский 10 Галка даурская пять Лунь степной	5120,37310,9400	3,10,5	true	k=3
+multi_species	Чайка реликтовая 10 Зимородок ошейниковый 1	11570,18400	10,1	true	k=2
+multi_species	10 Жаворонок рогатый и двадцать пять Зимородок ошейниковый и Трясогузка горная 1	20610,18400,31220	10,25,1	true	k=3
+multi_species	пять Пухляк, Ворона черная европейская 1, двадцать пять Синица тиссовая, Снегирь 2, Журавль серый 25	36310,37330,36355,39340,10040	5,1,25,2,25	true	k=5
+multi_species	10 Завирушка бледная и Лебедь американский 25	32540,2060	10,25	true	k=2
+multi_species	Дрозд синий каменный 5 и Пеночка желтобрюхая 1 и 10 Дрозд краснозобый и Овсянка монгольская 5	33260,35510,33060,40210	5,1,10,5	true	k=4
+multi_species	Ворон 2 и один Лебедь-шипун и двадцать пять Песочник белохвостый и два Завирушка сибирская	37380,2020,11325,32530	2,1,25,2	true	k=4
+multi_species	Фрегат-ариэль 1, пять Поползень якутский	5200,36420	1,5	true	k=2
+multi_species	Баклан берингов 2 и пять Дупель горный и Конюга малая 3	5140,11430,11825	2,5,3	true	k=3
+multi_species	10 Песочник малый, Скопа 1	11305,9175	10,1	true	k=2
+multi_species	три Орел-карлик и Вьюрок американский 3	9580,39180	3,3	true	k=2
+multi_species	двадцать пять Пастушок восточный и Горлица обыкновенная 5 и пять Овсянка желтогорлая и два Сверчок речной и 10 Лопатень	10105,13600,40180,35140,11295	25,5,5,2,10	true	k=5
+multi_species	два Жаворонок двупятнистый, двадцать пять Горихвостка синелобая, один Подорлик большой	20530,33351,9540	2,25,1	true	k=3
+multi_species	Люрик 25 два Кобчик	11760,9050	25,2	true	k=2
+multi_species	Дятел большой острокрылый 25, один Крохаль большой, Галка даурская 10	19700,2690,37310	25,1,10	true	k=3
+multi_species	два Кукушка ширококрылая Клест-сосновик 5 Поручейник 10 двадцать пять Чечетка	14200,39310,11245,39130	2,5,10,25	true	k=4
+multi_species	двадцать пять Сверчок речной и Камышевка тонкоклювая 3 и Сутора тростниковая 3	35140,35200,36230	25,3,3	true	k=3
+multi_species	Каменка-плясунья 1, Улит большой 5, один Горихвостка сизая	33610,11215,33350	1,5,1	true	k=3
+multi_species	Козодой большой 1 и Сорокопут красноголовый 25 и двадцать пять Куропатка тундряная	16200,36890,1080	1,25,25	true	k=3
+multi_species	один Овсянка чернобровая, Трясогузка древесная 3	40410,31270	1,3	true	k=2
+multi_species	Сова ушастая 2 и пять Славка ястребиная	15150,35640	2,5	true	k=2
+multi_species	Коноплянка горная 1, Куропатка белая 2, Ополовник 5	39120,1090,36260	1,2,5	true	k=3
+multi_species	Турухтан 1 и Улит охотский 1	11290,11220	1,1	true	k=2
+multi_species	Дрозд черный 1 и Чечевица 10 и Трясогузка зеленоголовая 25 и Дрозд пестрый 1 и Пеликан кудрявый 5	33130,39240,31180,33190,5030	1,10,25,1,5	true	k=5
+multi_species	Мухоловка серая 2 и 10 Пеночка светлоголовая и Пеночка-таловка 25	34010,35550,35490	2,10,25	true	k=3
+multi_species	Веретенник малый 2 и двадцать пять Гоголь-головастик и Галка 10 и 10 Снегирь серый и пять Пеночка-таловка	11480,2630,37300,39360,35490	2,25,10,10,5	true	k=5
+multi_species	Гоголь 10 Бекас 3 три Гусь серый один Колпица малая	2640,11410,2120,6310	10,3,3,1	true	k=4
+multi_species	два Ворона черная европейская Улар алтайский 1 Поганка красношейная 2 Цапля рыжая 25	37330,1150,8060,6200	2,1,2,25	true	k=4
+multi_species	Песочник-красношейка 2, три Канюк, Цапля желтая 25	11310,9490,6100	2,3,25	true	k=3
+multi_species	10 Фламинго розовый и 10 Тайфунник Соландера	7020,4080	10,10	true	k=2
+multi_species	Авдотка 1, Сорокопут серый 2, Береговушка бледная 5, Каменушка 10, Баклан краснолицый 2	11030,36882,30030,2560,5150	1,2,5,10,2	true	k=5
+multi_species	10 Конек сибирский, два Галка альпийская, 10 Широкохвостка короткокрылая	31070,37290,35050	10,2,10	true	k=3
+multi_species	пять Балобан Цапля восточная белая 3	9120,6180	5,3	true	k=2
+multi_species	Жаворонок солончаковый 25 и двадцать пять Красавка и двадцать пять Чайка полярная	20600,10080,11630	25,25,25	true	k=3
+multi_species	три Пуночка и Чистик 3 и Чернозобик 25 и двадцать пять Береговушка бледная	40340,11780,11345,30030	3,3,25,25	true	k=4
+multi_species	два Песочник берингийский один Чайка эскимосская Личинкоед серый 2 Зуек монгольский 1 Конек Годлевского 3	11355,11618,32010,11100,31020	2,1,2,1,3	true	k=5
+multi_species	двадцать пять Скворец шелковистый Сипуха обыкновенная 5	38070,15600	25,5	true	k=2
+multi_species	три Скворец розовый и Альбатрос черноногий 25 и Сорока 5	38060,4030,37240	3,25,5	true	k=3
+multi_species	Завирушка сибирская 5 пять Стервятник 10 Крохаль длинноносый Пустельга 25 Кваква 5	32530,9340,2670,9030,6080	5,5,10,25,5	true	k=5
+multi_species	три Сверчок таежный и Сорокопут пустынный 1	35110,36884	3,1	true	k=2
+multi_species	10 Жаворонок черный Вьюрок монгольский 25 Веретенник азиатский бекасовидный 25 Чечевица сибирская 5 Гагара чернозобая 1	20560,39210,11490,39250,3030	10,25,25,5,1	true	k=5
+multi_species	двадцать пять Подорлик большой Буревестник серый 25 Дупель лесной 2	9540,4190,11420	25,25,2	true	k=3
+multi_species	Песочник малый 1 и три Веретенник большой и двадцать пять Каменушка и Жаворонок монгольский 2 и Воробей черногрудый 2	11305,11475,2560,20540,38140	1,3,25,2,2	true	k=5
+multi_species	Зяблик 5 и Улар кавказский 25 и двадцать пять Дрозд бурый и Сорокопут красноголовый 2	39010,1110,33090,36890	5,25,25,2	true	k=4
+multi_species	Клинтух 5 и три Мухоловка серая и два Погоныш красноногий и Фрегат-ариэль 25 и Широкохвостка соловьиная 25	13200,34010,10140,5200,35060	5,3,2,25,25	true	k=5
+multi_species	пять Чернозобик двадцать пять Пищуха пять Дупель горный Галка 2 Змееяд 1	11345,36510,11430,37300,9350	5,25,5,2,1	true	k=5
+multi_species	10 Морянка Песочник исландский 10	2620,11370	10,10	true	k=2
+multi_species	Крапивник 5, Завирушка черногорлая 25, Овсянка садовая 25, Мухоловка-белошейка 10, двадцать пять Дрозд синий каменный	32410,32560,40130,34070,33260	5,25,25,10,25	true	k=5
+multi_species	пять Снегирь серый три Канюк	39360,9490	5,3	true	k=2
+multi_species	10 Тайфунник Соландера Крачка белокрылая 1	4080,11695	10,1	true	k=2
+multi_species	один Песочник белохвостый, один Фифи, 10 Турухтан	11325,11210,11290	1,1,10	true	k=3
+multi_species	Сверчок японский 5 Бородач 3 10 Конюга большая Белошей 25 пять Песочник малый	35100,9330,11820,2160,11305	5,3,10,25,5	true	k=5
+multi_species	Альбатрос белоспинный 3 и Московка 3 и пять Воробей каменный и Гага 25	4020,36340,38190,2530	3,3,5,25	true	k=4
+multi_species	три Каменка черношейная и 10 Славка-мельничек и Погоныш белогрудый 2	33570,35670,10170	3,10,2	true	k=3
+multi_species	Гусь серый 1, Турпан горбоносый 10, 10 Балобан, Ворона большеклювая 1, два Сухонос	2120,2600,9120,37360,2070	1,10,10,1,2	true	k=5
+multi_species	Чайка эскимосская 25 и три Кукушка и Воробей монгольский земляной 10	11618,14400,38210	25,3,10	true	k=3
+multi_species	Сплюшка 3, Овсянка маскированная 5	15210,40260	3,5	true	k=2
+multi_species	двадцать пять Улит охотский и Гаршнеп 1 и Кваква зеленая 5 и 10 Колпица малая и два Завирушка бледная	11220,11405,6090,6310,32540	25,1,5,10,2	true	k=5
+multi_species	пять Сова ушастая Овсянка пестрогрудая 25 два Пеночка желтобрюхая	15150,40370,35510	5,25,2	true	k=3
+multi_species	три Оляпка бурая двадцать пять Бормотушка северная	32320,35350	3,25	true	k=2
+multi_species	три Кобчик и Волчок китайский 10 и Глухарь каменный 1 и двадцать пять Бормотушка северная и три Овсянка-крошка	9050,6040,1050,35350,40280	3,10,1,25,3	true	k=5
+multi_species	три Славка серая, Сыч мохноногий 25, Горихвостка сибирская 3, двадцать пять Гусь белолобый	35660,15330,33320,2100	3,25,3,25	true	k=4
+multi_species	Мухоловка сибирская 10, три Жаворонок белокрылый, Турпан обыкновенный 25, пять Ремез венценосный	34030,20550,2610,36283	10,3,25,5	true	k=4
+multi_species	двадцать пять Дятел белоспинный Орлан-долгохвост 2 Канюк 25 10 Баклан берингов	19550,9240,9490,5140	25,2,25,10	true	k=4

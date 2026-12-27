@@ -103,6 +103,8 @@ class MainActivity : ComponentActivity() {
                         val obs = androidx.lifecycle.LifecycleEventObserver { _, event ->
                             if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
                                 vm.refreshCurrentDay()
+                            } else if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) {
+                                vm.stopVoiceFlow()
                             }
                         }
                         lifecycleOwner.lifecycle.addObserver(obs)
@@ -240,6 +242,22 @@ class MainActivity : ComponentActivity() {
                                     onResetVoice = vm::resetVoiceDictionary,
                                     onDismissChoice = vm::dismissVoiceChoice,
                                     onStopVoice = vm::stopVoiceFlow,
+                                    onStartSmartVoice = vm::startSmartVoice,
+                                    smartVoiceActive = vm.smartVoiceActive.collectAsStateWithLifecycle().value,
+                                    canCorrectVoice = vm.canCorrectVoice.collectAsStateWithLifecycle().value,
+                                    onCorrectLastVoiceSpecies = vm::correctLastVoiceSpecies,
+                                    onFinishSmartVoice = vm::finishSmartVoice,
+                                    onCancelSmartVoice = vm::cancelSmartVoice,
+                                    onDismissVoiceDraft = vm::dismissVoiceDraft,
+                                    onUpdateVoiceDraftCount = vm::updateVoiceDraftCount,
+                                    onSetVoiceDraftCount = vm::setVoiceDraftCount,
+                                    onReplaceVoiceDraftTaxon = vm::replaceVoiceDraftTaxon,
+                                    onRemoveVoiceDraftItem = vm::removeVoiceDraftItem,
+                                    onSetVoiceDraftDuplicateResolution = vm::setVoiceDraftDuplicateResolution,
+                                    onCommitVoiceDraft = vm::commitVoiceDraft,
+                                    speechState = vm.speechState.collectAsStateWithLifecycle().value,
+                                    voiceDraftItems = vm.voiceDraftItems.collectAsStateWithLifecycle().value,
+                                    voiceUnrecognized = vm.voiceUnrecognized.collectAsStateWithLifecycle().value,
                                     onRequestLocation = vm::detectRegion,
                                     countryCode = vm.currentCountry.collectAsStateWithLifecycle().value,
                                     defaultRegionCode = prefs.defaultRegionCode,
@@ -343,6 +361,7 @@ class MainActivity : ComponentActivity() {
                                 )
 
                                 AppPage.SETTINGS -> SettingsScreen(
+                                    voiceDiagnostics = vm.voiceDiagnostics.collectAsStateWithLifecycle().value,
                                     prefs = prefs,
                                     session = session,
                                     regions = regions,

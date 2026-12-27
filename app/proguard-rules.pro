@@ -38,3 +38,6 @@
 -dontwarn org.osmdroid.**
 -dontwarn com.google.errorprone.annotations.**
 -dontwarn javax.annotation.**
+
+# JNI symbols used by the experimental TinyASR build.
+-keep class ru.rubirds.app.voice.TinyAsrNative { native <methods>; }

@@ -15,8 +15,12 @@ android {
         applicationId = "ru.rubirds.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 56
-        versionName = "4.0.55"
+        versionCode = 68
+        versionName = "4.0.67"
+
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -61,7 +65,8 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug"
+            versionNameSuffix = "-tinyasr-exp.1"
+            ndk.abiFilters += "x86_64"
         }
     }
 
@@ -95,6 +100,10 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }
+}
+
+androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) { variant ->
+    variant.outputs.forEach { it.versionCode.set(69) }
 }
 
 dependencies {

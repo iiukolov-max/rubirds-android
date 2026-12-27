@@ -1,0 +1,1363 @@
+canonical	один Пастушковые	10090	1	true	word_before_1
+canonical	два Пастушковые	10090	2	true	word_before_2
+canonical	пять Пастушковые	10090	5	true	word_before_5
+canonical	двадцать пять Пастушковые	10090	25	true	word_before_25
+canonical	сто Пастушковые	10090	100	true	word_before_100
+canonical	тысяча Пастушковые	10090	1000	true	word_before_1000
+canonical_nocount	Камышница	10190		false	no_count
+canonical	Камышница 1	10190	1	true	digit_after_1
+canonical	Камышница 2	10190	2	true	digit_after_2
+canonical	Камышница 3	10190	3	true	digit_after_3
+canonical	Камышница 5	10190	5	true	digit_after_5
+canonical	Камышница 11	10190	11	true	digit_after_11
+canonical	Камышница 21	10190	21	true	digit_after_21
+canonical	Камышница 22	10190	22	true	digit_after_22
+canonical	Камышница 25	10190	25	true	digit_after_25
+canonical	Камышница 100	10190	100	true	digit_after_100
+canonical	Камышница 123	10190	123	true	digit_after_123
+canonical	Камышница 1000	10190	1000	true	digit_after_1000
+canonical	Камышница 1500	10190	1500	true	digit_after_1500
+canonical	один Камышница	10190	1	true	word_before_1
+canonical	два Камышница	10190	2	true	word_before_2
+canonical	пять Камышница	10190	5	true	word_before_5
+canonical	двадцать пять Камышница	10190	25	true	word_before_25
+canonical	сто Камышница	10190	100	true	word_before_100
+canonical	тысяча Камышница	10190	1000	true	word_before_1000
+canonical_nocount	Камышница рогатая	10200		false	no_count
+canonical	Камышница рогатая 1	10200	1	true	digit_after_1
+canonical	Камышница рогатая 2	10200	2	true	digit_after_2
+canonical	Камышница рогатая 3	10200	3	true	digit_after_3
+canonical	Камышница рогатая 5	10200	5	true	digit_after_5
+canonical	Камышница рогатая 11	10200	11	true	digit_after_11
+canonical	Камышница рогатая 21	10200	21	true	digit_after_21
+canonical	Камышница рогатая 22	10200	22	true	digit_after_22
+canonical	Камышница рогатая 25	10200	25	true	digit_after_25
+canonical	Камышница рогатая 100	10200	100	true	digit_after_100
+canonical	Камышница рогатая 123	10200	123	true	digit_after_123
+canonical	Камышница рогатая 1000	10200	1000	true	digit_after_1000
+canonical	Камышница рогатая 1500	10200	1500	true	digit_after_1500
+canonical	один Камышница рогатая	10200	1	true	word_before_1
+canonical	два Камышница рогатая	10200	2	true	word_before_2
+canonical	пять Камышница рогатая	10200	5	true	word_before_5
+canonical	двадцать пять Камышница рогатая	10200	25	true	word_before_25
+canonical	сто Камышница рогатая	10200	100	true	word_before_100
+canonical	тысяча Камышница рогатая	10200	1000	true	word_before_1000
+morphology	рогатая камышница 2	10200	2	true	reversed_2w
+canonical_nocount	Коростель	10180		false	no_count
+canonical	Коростель 1	10180	1	true	digit_after_1
+canonical	Коростель 2	10180	2	true	digit_after_2
+canonical	Коростель 3	10180	3	true	digit_after_3
+canonical	Коростель 5	10180	5	true	digit_after_5
+canonical	Коростель 11	10180	11	true	digit_after_11
+canonical	Коростель 21	10180	21	true	digit_after_21
+canonical	Коростель 22	10180	22	true	digit_after_22
+canonical	Коростель 25	10180	25	true	digit_after_25
+canonical	Коростель 100	10180	100	true	digit_after_100
+canonical	Коростель 123	10180	123	true	digit_after_123
+canonical	Коростель 1000	10180	1000	true	digit_after_1000
+canonical	Коростель 1500	10180	1500	true	digit_after_1500
+canonical	один Коростель	10180	1	true	word_before_1
+canonical	два Коростель	10180	2	true	word_before_2
+canonical	пять Коростель	10180	5	true	word_before_5
+canonical	двадцать пять Коростель	10180	25	true	word_before_25
+canonical	сто Коростель	10180	100	true	word_before_100
+canonical	тысяча Коростель	10180	1000	true	word_before_1000
+canonical_nocount	Лысуха	10220		false	no_count
+canonical	Лысуха 1	10220	1	true	digit_after_1
+canonical	Лысуха 2	10220	2	true	digit_after_2
+canonical	Лысуха 3	10220	3	true	digit_after_3
+canonical	Лысуха 5	10220	5	true	digit_after_5
+canonical	Лысуха 11	10220	11	true	digit_after_11
+canonical	Лысуха 21	10220	21	true	digit_after_21
+canonical	Лысуха 22	10220	22	true	digit_after_22
+canonical	Лысуха 25	10220	25	true	digit_after_25
+canonical	Лысуха 100	10220	100	true	digit_after_100
+canonical	Лысуха 123	10220	123	true	digit_after_123
+canonical	Лысуха 1000	10220	1000	true	digit_after_1000
+canonical	Лысуха 1500	10220	1500	true	digit_after_1500
+canonical	один Лысуха	10220	1	true	word_before_1
+canonical	два Лысуха	10220	2	true	word_before_2
+canonical	пять Лысуха	10220	5	true	word_before_5
+canonical	двадцать пять Лысуха	10220	25	true	word_before_25
+canonical	сто Лысуха	10220	100	true	word_before_100
+canonical	тысяча Лысуха	10220	1000	true	word_before_1000
+canonical_nocount	Пастушок водяной	10100		false	no_count
+canonical	Пастушок водяной 1	10100	1	true	digit_after_1
+canonical	Пастушок водяной 2	10100	2	true	digit_after_2
+canonical	Пастушок водяной 3	10100	3	true	digit_after_3
+canonical	Пастушок водяной 5	10100	5	true	digit_after_5
+canonical	Пастушок водяной 11	10100	11	true	digit_after_11
+canonical	Пастушок водяной 21	10100	21	true	digit_after_21
+canonical	Пастушок водяной 22	10100	22	true	digit_after_22
+canonical	Пастушок водяной 25	10100	25	true	digit_after_25
+canonical	Пастушок водяной 100	10100	100	true	digit_after_100
+canonical	Пастушок водяной 123	10100	123	true	digit_after_123
+canonical	Пастушок водяной 1000	10100	1000	true	digit_after_1000
+canonical	Пастушок водяной 1500	10100	1500	true	digit_after_1500
+canonical	один Пастушок водяной	10100	1	true	word_before_1
+canonical	два Пастушок водяной	10100	2	true	word_before_2
+canonical	пять Пастушок водяной	10100	5	true	word_before_5
+canonical	двадцать пять Пастушок водяной	10100	25	true	word_before_25
+canonical	сто Пастушок водяной	10100	100	true	word_before_100
+canonical	тысяча Пастушок водяной	10100	1000	true	word_before_1000
+morphology	водяной пастушок 2	10100	2	true	reversed_2w
+canonical_nocount	Погоныш белогрудый	10170		false	no_count
+canonical	Погоныш белогрудый 1	10170	1	true	digit_after_1
+canonical	Погоныш белогрудый 2	10170	2	true	digit_after_2
+canonical	Погоныш белогрудый 3	10170	3	true	digit_after_3
+canonical	Погоныш белогрудый 5	10170	5	true	digit_after_5
+canonical	Погоныш белогрудый 11	10170	11	true	digit_after_11
+canonical	Погоныш белогрудый 21	10170	21	true	digit_after_21
+canonical	Погоныш белогрудый 22	10170	22	true	digit_after_22
+canonical	Погоныш белогрудый 25	10170	25	true	digit_after_25
+canonical	Погоныш белогрудый 100	10170	100	true	digit_after_100
+canonical	Погоныш белогрудый 123	10170	123	true	digit_after_123
+canonical	Погоныш белогрудый 1000	10170	1000	true	digit_after_1000
+canonical	Погоныш белогрудый 1500	10170	1500	true	digit_after_1500
+canonical	один Погоныш белогрудый	10170	1	true	word_before_1
+canonical	два Погоныш белогрудый	10170	2	true	word_before_2
+canonical	пять Погоныш белогрудый	10170	5	true	word_before_5
+canonical	двадцать пять Погоныш белогрудый	10170	25	true	word_before_25
+canonical	сто Погоныш белогрудый	10170	100	true	word_before_100
+canonical	тысяча Погоныш белогрудый	10170	1000	true	word_before_1000
+morphology	белогрудый погоныш 2	10170	2	true	reversed_2w
+canonical_nocount	Погоныш белокрылый	10160		false	no_count
+canonical	Погоныш белокрылый 1	10160	1	true	digit_after_1
+canonical	Погоныш белокрылый 2	10160	2	true	digit_after_2
+canonical	Погоныш белокрылый 3	10160	3	true	digit_after_3
+canonical	Погоныш белокрылый 5	10160	5	true	digit_after_5
+canonical	Погоныш белокрылый 11	10160	11	true	digit_after_11
+canonical	Погоныш белокрылый 21	10160	21	true	digit_after_21
+canonical	Погоныш белокрылый 22	10160	22	true	digit_after_22
+canonical	Погоныш белокрылый 25	10160	25	true	digit_after_25
+canonical	Погоныш белокрылый 100	10160	100	true	digit_after_100
+canonical	Погоныш белокрылый 123	10160	123	true	digit_after_123
+canonical	Погоныш белокрылый 1000	10160	1000	true	digit_after_1000
+canonical	Погоныш белокрылый 1500	10160	1500	true	digit_after_1500
+canonical	один Погоныш белокрылый	10160	1	true	word_before_1
+canonical	два Погоныш белокрылый	10160	2	true	word_before_2
+canonical	пять Погоныш белокрылый	10160	5	true	word_before_5
+canonical	двадцать пять Погоныш белокрылый	10160	25	true	word_before_25
+canonical	сто Погоныш белокрылый	10160	100	true	word_before_100
+canonical	тысяча Погоныш белокрылый	10160	1000	true	word_before_1000
+morphology	белокрылый погоныш 2	10160	2	true	reversed_2w
+canonical_nocount	Погоныш большой	10150		false	no_count
+canonical	Погоныш большой 1	10150	1	true	digit_after_1
+canonical	Погоныш большой 2	10150	2	true	digit_after_2
+canonical	Погоныш большой 3	10150	3	true	digit_after_3
+canonical	Погоныш большой 5	10150	5	true	digit_after_5
+canonical	Погоныш большой 11	10150	11	true	digit_after_11
+canonical	Погоныш большой 21	10150	21	true	digit_after_21
+canonical	Погоныш большой 22	10150	22	true	digit_after_22
+canonical	Погоныш большой 25	10150	25	true	digit_after_25
+canonical	Погоныш большой 100	10150	100	true	digit_after_100
+canonical	Погоныш большой 123	10150	123	true	digit_after_123
+canonical	Погоныш большой 1000	10150	1000	true	digit_after_1000
+canonical	Погоныш большой 1500	10150	1500	true	digit_after_1500
+canonical	один Погоныш большой	10150	1	true	word_before_1
+canonical	два Погоныш большой	10150	2	true	word_before_2
+canonical	пять Погоныш большой	10150	5	true	word_before_5
+canonical	двадцать пять Погоныш большой	10150	25	true	word_before_25
+canonical	сто Погоныш большой	10150	100	true	word_before_100
+canonical	тысяча Погоныш большой	10150	1000	true	word_before_1000
+morphology	большой погоныш 2	10150	2	true	reversed_2w
+canonical_nocount	Погоныш красноногий	10140		false	no_count
+canonical	Погоныш красноногий 1	10140	1	true	digit_after_1
+canonical	Погоныш красноногий 2	10140	2	true	digit_after_2
+canonical	Погоныш красноногий 3	10140	3	true	digit_after_3
+canonical	Погоныш красноногий 5	10140	5	true	digit_after_5
+canonical	Погоныш красноногий 11	10140	11	true	digit_after_11
+canonical	Погоныш красноногий 21	10140	21	true	digit_after_21
+canonical	Погоныш красноногий 22	10140	22	true	digit_after_22
+canonical	Погоныш красноногий 25	10140	25	true	digit_after_25
+canonical	Погоныш красноногий 100	10140	100	true	digit_after_100
+canonical	Погоныш красноногий 123	10140	123	true	digit_after_123
+canonical	Погоныш красноногий 1000	10140	1000	true	digit_after_1000
+canonical	Погоныш красноногий 1500	10140	1500	true	digit_after_1500
+canonical	один Погоныш красноногий	10140	1	true	word_before_1
+canonical	два Погоныш красноногий	10140	2	true	word_before_2
+canonical	пять Погоныш красноногий	10140	5	true	word_before_5
+canonical	двадцать пять Погоныш красноногий	10140	25	true	word_before_25
+canonical	сто Погоныш красноногий	10140	100	true	word_before_100
+canonical	тысяча Погоныш красноногий	10140	1000	true	word_before_1000
+morphology	красноногий погоныш 2	10140	2	true	reversed_2w
+canonical_nocount	Погоныш малый	10120		false	no_count
+canonical	Погоныш малый 1	10120	1	true	digit_after_1
+canonical	Погоныш малый 2	10120	2	true	digit_after_2
+canonical	Погоныш малый 3	10120	3	true	digit_after_3
+canonical	Погоныш малый 5	10120	5	true	digit_after_5
+canonical	Погоныш малый 11	10120	11	true	digit_after_11
+canonical	Погоныш малый 21	10120	21	true	digit_after_21
+canonical	Погоныш малый 22	10120	22	true	digit_after_22
+canonical	Погоныш малый 25	10120	25	true	digit_after_25
+canonical	Погоныш малый 100	10120	100	true	digit_after_100
+canonical	Погоныш малый 123	10120	123	true	digit_after_123
+canonical	Погоныш малый 1000	10120	1000	true	digit_after_1000
+canonical	Погоныш малый 1500	10120	1500	true	digit_after_1500
+canonical	один Погоныш малый	10120	1	true	word_before_1
+canonical	два Погоныш малый	10120	2	true	word_before_2
+canonical	пять Погоныш малый	10120	5	true	word_before_5
+canonical	двадцать пять Погоныш малый	10120	25	true	word_before_25
+canonical	сто Погоныш малый	10120	100	true	word_before_100
+canonical	тысяча Погоныш малый	10120	1000	true	word_before_1000
+morphology	малый погоныш 2	10120	2	true	reversed_2w
+canonical_nocount	Погоныш	10110		false	no_count
+canonical	Погоныш 1	10110	1	true	digit_after_1
+canonical	Погоныш 2	10110	2	true	digit_after_2
+canonical	Погоныш 3	10110	3	true	digit_after_3
+canonical	Погоныш 5	10110	5	true	digit_after_5
+canonical	Погоныш 11	10110	11	true	digit_after_11
+canonical	Погоныш 21	10110	21	true	digit_after_21
+canonical	Погоныш 22	10110	22	true	digit_after_22
+canonical	Погоныш 25	10110	25	true	digit_after_25
+canonical	Погоныш 100	10110	100	true	digit_after_100
+canonical	Погоныш 123	10110	123	true	digit_after_123
+canonical	Погоныш 1000	10110	1000	true	digit_after_1000
+canonical	Погоныш 1500	10110	1500	true	digit_after_1500
+canonical	один Погоныш	10110	1	true	word_before_1
+canonical	два Погоныш	10110	2	true	word_before_2
+canonical	пять Погоныш	10110	5	true	word_before_5
+canonical	двадцать пять Погоныш	10110	25	true	word_before_25
+canonical	сто Погоныш	10110	100	true	word_before_100
+canonical	тысяча Погоныш	10110	1000	true	word_before_1000
+canonical_nocount	Погоныш-крошка	10130		false	no_count
+canonical	Погоныш-крошка 1	10130	1	true	digit_after_1
+canonical	Погоныш-крошка 2	10130	2	true	digit_after_2
+canonical	Погоныш-крошка 3	10130	3	true	digit_after_3
+canonical	Погоныш-крошка 5	10130	5	true	digit_after_5
+canonical	Погоныш-крошка 11	10130	11	true	digit_after_11
+canonical	Погоныш-крошка 21	10130	21	true	digit_after_21
+canonical	Погоныш-крошка 22	10130	22	true	digit_after_22
+canonical	Погоныш-крошка 25	10130	25	true	digit_after_25
+canonical	Погоныш-крошка 100	10130	100	true	digit_after_100
+canonical	Погоныш-крошка 123	10130	123	true	digit_after_123
+canonical	Погоныш-крошка 1000	10130	1000	true	digit_after_1000
+canonical	Погоныш-крошка 1500	10130	1500	true	digit_after_1500
+canonical	один Погоныш-крошка	10130	1	true	word_before_1
+canonical	два Погоныш-крошка	10130	2	true	word_before_2
+canonical	пять Погоныш-крошка	10130	5	true	word_before_5
+canonical	двадцать пять Погоныш-крошка	10130	25	true	word_before_25
+canonical	сто Погоныш-крошка	10130	100	true	word_before_100
+canonical	тысяча Погоныш-крошка	10130	1000	true	word_before_1000
+morphology	крошка погоныш 2	10130	2	true	reversed_2w
+morphology	Погоныш крошка 3	10130	3	true	hyphen_space
+canonical_nocount	Султанка	10210		false	no_count
+canonical	Султанка 1	10210	1	true	digit_after_1
+canonical	Султанка 2	10210	2	true	digit_after_2
+canonical	Султанка 3	10210	3	true	digit_after_3
+canonical	Султанка 5	10210	5	true	digit_after_5
+canonical	Султанка 11	10210	11	true	digit_after_11
+canonical	Султанка 21	10210	21	true	digit_after_21
+canonical	Султанка 22	10210	22	true	digit_after_22
+canonical	Султанка 25	10210	25	true	digit_after_25
+canonical	Султанка 100	10210	100	true	digit_after_100
+canonical	Султанка 123	10210	123	true	digit_after_123
+canonical	Султанка 1000	10210	1000	true	digit_after_1000
+canonical	Султанка 1500	10210	1500	true	digit_after_1500
+canonical	один Султанка	10210	1	true	word_before_1
+canonical	два Султанка	10210	2	true	word_before_2
+canonical	пять Султанка	10210	5	true	word_before_5
+canonical	двадцать пять Султанка	10210	25	true	word_before_25
+canonical	сто Султанка	10210	100	true	word_before_100
+canonical	тысяча Султанка	10210	1000	true	word_before_1000
+canonical_nocount	Трехперстковые	11005		false	no_count
+canonical	Трехперстковые 1	11005	1	true	digit_after_1
+canonical	Трехперстковые 2	11005	2	true	digit_after_2
+canonical	Трехперстковые 3	11005	3	true	digit_after_3
+canonical	Трехперстковые 5	11005	5	true	digit_after_5
+canonical	Трехперстковые 11	11005	11	true	digit_after_11
+canonical	Трехперстковые 21	11005	21	true	digit_after_21
+canonical	Трехперстковые 22	11005	22	true	digit_after_22
+canonical	Трехперстковые 25	11005	25	true	digit_after_25
+canonical	Трехперстковые 100	11005	100	true	digit_after_100
+canonical	Трехперстковые 123	11005	123	true	digit_after_123
+canonical	Трехперстковые 1000	11005	1000	true	digit_after_1000
+canonical	Трехперстковые 1500	11005	1500	true	digit_after_1500
+canonical	один Трехперстковые	11005	1	true	word_before_1
+canonical	два Трехперстковые	11005	2	true	word_before_2
+canonical	пять Трехперстковые	11005	5	true	word_before_5
+canonical	двадцать пять Трехперстковые	11005	25	true	word_before_25
+canonical	сто Трехперстковые	11005	100	true	word_before_100
+canonical	тысяча Трехперстковые	11005	1000	true	word_before_1000
+canonical_nocount	Трехперстка	11010		false	no_count
+canonical	Трехперстка 1	11010	1	true	digit_after_1
+canonical	Трехперстка 2	11010	2	true	digit_after_2
+canonical	Трехперстка 3	11010	3	true	digit_after_3
+canonical	Трехперстка 5	11010	5	true	digit_after_5
+canonical	Трехперстка 11	11010	11	true	digit_after_11
+canonical	Трехперстка 21	11010	21	true	digit_after_21
+canonical	Трехперстка 22	11010	22	true	digit_after_22
+canonical	Трехперстка 25	11010	25	true	digit_after_25
+canonical	Трехперстка 100	11010	100	true	digit_after_100
+canonical	Трехперстка 123	11010	123	true	digit_after_123
+canonical	Трехперстка 1000	11010	1000	true	digit_after_1000
+canonical	Трехперстка 1500	11010	1500	true	digit_after_1500
+canonical	один Трехперстка	11010	1	true	word_before_1
+canonical	два Трехперстка	11010	2	true	word_before_2
+canonical	пять Трехперстка	11010	5	true	word_before_5
+canonical	двадцать пять Трехперстка	11010	25	true	word_before_25
+canonical	сто Трехперстка	11010	100	true	word_before_100
+canonical	тысяча Трехперстка	11010	1000	true	word_before_1000
+canonical_nocount	Козодоеобразные	16000		false	no_count
+canonical	Козодоеобразные 1	16000	1	true	digit_after_1
+canonical	Козодоеобразные 2	16000	2	true	digit_after_2
+canonical	Козодоеобразные 3	16000	3	true	digit_after_3
+canonical	Козодоеобразные 5	16000	5	true	digit_after_5
+canonical	Козодоеобразные 11	16000	11	true	digit_after_11
+canonical	Козодоеобразные 21	16000	21	true	digit_after_21
+canonical	Козодоеобразные 22	16000	22	true	digit_after_22
+canonical	Козодоеобразные 25	16000	25	true	digit_after_25
+canonical	Козодоеобразные 100	16000	100	true	digit_after_100
+canonical	Козодоеобразные 123	16000	123	true	digit_after_123
+canonical	Козодоеобразные 1000	16000	1000	true	digit_after_1000
+canonical	Козодоеобразные 1500	16000	1500	true	digit_after_1500
+canonical	один Козодоеобразные	16000	1	true	word_before_1
+canonical	два Козодоеобразные	16000	2	true	word_before_2
+canonical	пять Козодоеобразные	16000	5	true	word_before_5
+canonical	двадцать пять Козодоеобразные	16000	25	true	word_before_25
+canonical	сто Козодоеобразные	16000	100	true	word_before_100
+canonical	тысяча Козодоеобразные	16000	1000	true	word_before_1000
+canonical_nocount	Козодоевые	16100		false	no_count
+canonical	Козодоевые 1	16100	1	true	digit_after_1
+canonical	Козодоевые 2	16100	2	true	digit_after_2
+canonical	Козодоевые 3	16100	3	true	digit_after_3
+canonical	Козодоевые 5	16100	5	true	digit_after_5
+canonical	Козодоевые 11	16100	11	true	digit_after_11
+canonical	Козодоевые 21	16100	21	true	digit_after_21
+canonical	Козодоевые 22	16100	22	true	digit_after_22
+canonical	Козодоевые 25	16100	25	true	digit_after_25
+canonical	Козодоевые 100	16100	100	true	digit_after_100
+canonical	Козодоевые 123	16100	123	true	digit_after_123
+canonical	Козодоевые 1000	16100	1000	true	digit_after_1000
+canonical	Козодоевые 1500	16100	1500	true	digit_after_1500
+canonical	один Козодоевые	16100	1	true	word_before_1
+canonical	два Козодоевые	16100	2	true	word_before_2
+canonical	пять Козодоевые	16100	5	true	word_before_5
+canonical	двадцать пять Козодоевые	16100	25	true	word_before_25
+canonical	сто Козодоевые	16100	100	true	word_before_100
+canonical	тысяча Козодоевые	16100	1000	true	word_before_1000
+canonical_nocount	Козодой большой	16200		false	no_count
+canonical	Козодой большой 1	16200	1	true	digit_after_1
+canonical	Козодой большой 2	16200	2	true	digit_after_2
+canonical	Козодой большой 3	16200	3	true	digit_after_3
+canonical	Козодой большой 5	16200	5	true	digit_after_5
+canonical	Козодой большой 11	16200	11	true	digit_after_11
+canonical	Козодой большой 21	16200	21	true	digit_after_21
+canonical	Козодой большой 22	16200	22	true	digit_after_22
+canonical	Козодой большой 25	16200	25	true	digit_after_25
+canonical	Козодой большой 100	16200	100	true	digit_after_100
+canonical	Козодой большой 123	16200	123	true	digit_after_123
+canonical	Козодой большой 1000	16200	1000	true	digit_after_1000
+canonical	Козодой большой 1500	16200	1500	true	digit_after_1500
+canonical	один Козодой большой	16200	1	true	word_before_1
+canonical	два Козодой большой	16200	2	true	word_before_2
+canonical	пять Козодой большой	16200	5	true	word_before_5
+canonical	двадцать пять Козодой большой	16200	25	true	word_before_25
+canonical	сто Козодой большой	16200	100	true	word_before_100
+canonical	тысяча Козодой большой	16200	1000	true	word_before_1000
+morphology	большой козодой 2	16200	2	true	reversed_2w
+canonical_nocount	Козодой буланый	16400		false	no_count
+canonical	Козодой буланый 1	16400	1	true	digit_after_1
+canonical	Козодой буланый 2	16400	2	true	digit_after_2
+canonical	Козодой буланый 3	16400	3	true	digit_after_3
+canonical	Козодой буланый 5	16400	5	true	digit_after_5
+canonical	Козодой буланый 11	16400	11	true	digit_after_11
+canonical	Козодой буланый 21	16400	21	true	digit_after_21
+canonical	Козодой буланый 22	16400	22	true	digit_after_22
+canonical	Козодой буланый 25	16400	25	true	digit_after_25
+canonical	Козодой буланый 100	16400	100	true	digit_after_100
+canonical	Козодой буланый 123	16400	123	true	digit_after_123
+canonical	Козодой буланый 1000	16400	1000	true	digit_after_1000
+canonical	Козодой буланый 1500	16400	1500	true	digit_after_1500
+canonical	один Козодой буланый	16400	1	true	word_before_1
+canonical	два Козодой буланый	16400	2	true	word_before_2
+canonical	пять Козодой буланый	16400	5	true	word_before_5
+canonical	двадцать пять Козодой буланый	16400	25	true	word_before_25
+canonical	сто Козодой буланый	16400	100	true	word_before_100
+canonical	тысяча Козодой буланый	16400	1000	true	word_before_1000
+morphology	буланый козодой 2	16400	2	true	reversed_2w
+canonical_nocount	Козодой	16300		false	no_count
+canonical	Козодой 1	16300	1	true	digit_after_1
+canonical	Козодой 2	16300	2	true	digit_after_2
+canonical	Козодой 3	16300	3	true	digit_after_3
+canonical	Козодой 5	16300	5	true	digit_after_5
+canonical	Козодой 11	16300	11	true	digit_after_11
+canonical	Козодой 21	16300	21	true	digit_after_21
+canonical	Козодой 22	16300	22	true	digit_after_22
+canonical	Козодой 25	16300	25	true	digit_after_25
+canonical	Козодой 100	16300	100	true	digit_after_100
+canonical	Козодой 123	16300	123	true	digit_after_123
+canonical	Козодой 1000	16300	1000	true	digit_after_1000
+canonical	Козодой 1500	16300	1500	true	digit_after_1500
+canonical	один Козодой	16300	1	true	word_before_1
+canonical	два Козодой	16300	2	true	word_before_2
+canonical	пять Козодой	16300	5	true	word_before_5
+canonical	двадцать пять Козодой	16300	25	true	word_before_25
+canonical	сто Козодой	16300	100	true	word_before_100
+canonical	тысяча Козодой	16300	1000	true	word_before_1000
+canonical_nocount	Кукушкообразные	14000		false	no_count
+canonical	Кукушкообразные 1	14000	1	true	digit_after_1
+canonical	Кукушкообразные 2	14000	2	true	digit_after_2
+canonical	Кукушкообразные 3	14000	3	true	digit_after_3
+canonical	Кукушкообразные 5	14000	5	true	digit_after_5
+canonical	Кукушкообразные 11	14000	11	true	digit_after_11
+canonical	Кукушкообразные 21	14000	21	true	digit_after_21
+canonical	Кукушкообразные 22	14000	22	true	digit_after_22
+canonical	Кукушкообразные 25	14000	25	true	digit_after_25
+canonical	Кукушкообразные 100	14000	100	true	digit_after_100
+canonical	Кукушкообразные 123	14000	123	true	digit_after_123
+canonical	Кукушкообразные 1000	14000	1000	true	digit_after_1000
+canonical	Кукушкообразные 1500	14000	1500	true	digit_after_1500
+canonical	один Кукушкообразные	14000	1	true	word_before_1
+canonical	два Кукушкообразные	14000	2	true	word_before_2
+canonical	пять Кукушкообразные	14000	5	true	word_before_5
+canonical	двадцать пять Кукушкообразные	14000	25	true	word_before_25
+canonical	сто Кукушкообразные	14000	100	true	word_before_100
+canonical	тысяча Кукушкообразные	14000	1000	true	word_before_1000
+canonical_nocount	Кукушковые	14100		false	no_count
+canonical	Кукушковые 1	14100	1	true	digit_after_1
+canonical	Кукушковые 2	14100	2	true	digit_after_2
+canonical	Кукушковые 3	14100	3	true	digit_after_3
+canonical	Кукушковые 5	14100	5	true	digit_after_5
+canonical	Кукушковые 11	14100	11	true	digit_after_11
+canonical	Кукушковые 21	14100	21	true	digit_after_21
+canonical	Кукушковые 22	14100	22	true	digit_after_22
+canonical	Кукушковые 25	14100	25	true	digit_after_25
+canonical	Кукушковые 100	14100	100	true	digit_after_100
+canonical	Кукушковые 123	14100	123	true	digit_after_123
+canonical	Кукушковые 1000	14100	1000	true	digit_after_1000
+canonical	Кукушковые 1500	14100	1500	true	digit_after_1500
+canonical	один Кукушковые	14100	1	true	word_before_1
+canonical	два Кукушковые	14100	2	true	word_before_2
+canonical	пять Кукушковые	14100	5	true	word_before_5
+canonical	двадцать пять Кукушковые	14100	25	true	word_before_25
+canonical	сто Кукушковые	14100	100	true	word_before_100
+canonical	тысяча Кукушковые	14100	1000	true	word_before_1000
+canonical_nocount	Кукушка глухая	14500		false	no_count
+canonical	Кукушка глухая 1	14500	1	true	digit_after_1
+canonical	Кукушка глухая 2	14500	2	true	digit_after_2
+canonical	Кукушка глухая 3	14500	3	true	digit_after_3
+canonical	Кукушка глухая 5	14500	5	true	digit_after_5
+canonical	Кукушка глухая 11	14500	11	true	digit_after_11
+canonical	Кукушка глухая 21	14500	21	true	digit_after_21
+canonical	Кукушка глухая 22	14500	22	true	digit_after_22
+canonical	Кукушка глухая 25	14500	25	true	digit_after_25
+canonical	Кукушка глухая 100	14500	100	true	digit_after_100
+canonical	Кукушка глухая 123	14500	123	true	digit_after_123
+canonical	Кукушка глухая 1000	14500	1000	true	digit_after_1000
+canonical	Кукушка глухая 1500	14500	1500	true	digit_after_1500
+canonical	один Кукушка глухая	14500	1	true	word_before_1
+canonical	два Кукушка глухая	14500	2	true	word_before_2
+canonical	пять Кукушка глухая	14500	5	true	word_before_5
+canonical	двадцать пять Кукушка глухая	14500	25	true	word_before_25
+canonical	сто Кукушка глухая	14500	100	true	word_before_100
+canonical	тысяча Кукушка глухая	14500	1000	true	word_before_1000
+morphology	глухая кукушка 2	14500	2	true	reversed_2w
+canonical_nocount	Кукушка индийская	14300		false	no_count
+canonical	Кукушка индийская 1	14300	1	true	digit_after_1
+canonical	Кукушка индийская 2	14300	2	true	digit_after_2
+canonical	Кукушка индийская 3	14300	3	true	digit_after_3
+canonical	Кукушка индийская 5	14300	5	true	digit_after_5
+canonical	Кукушка индийская 11	14300	11	true	digit_after_11
+canonical	Кукушка индийская 21	14300	21	true	digit_after_21
+canonical	Кукушка индийская 22	14300	22	true	digit_after_22
+canonical	Кукушка индийская 25	14300	25	true	digit_after_25
+canonical	Кукушка индийская 100	14300	100	true	digit_after_100
+canonical	Кукушка индийская 123	14300	123	true	digit_after_123
+canonical	Кукушка индийская 1000	14300	1000	true	digit_after_1000
+canonical	Кукушка индийская 1500	14300	1500	true	digit_after_1500
+canonical	один Кукушка индийская	14300	1	true	word_before_1
+canonical	два Кукушка индийская	14300	2	true	word_before_2
+canonical	пять Кукушка индийская	14300	5	true	word_before_5
+canonical	двадцать пять Кукушка индийская	14300	25	true	word_before_25
+canonical	сто Кукушка индийская	14300	100	true	word_before_100
+canonical	тысяча Кукушка индийская	14300	1000	true	word_before_1000
+morphology	индийская кукушка 2	14300	2	true	reversed_2w
+canonical_nocount	Кукушка малая	14600		false	no_count
+canonical	Кукушка малая 1	14600	1	true	digit_after_1
+canonical	Кукушка малая 2	14600	2	true	digit_after_2
+canonical	Кукушка малая 3	14600	3	true	digit_after_3
+canonical	Кукушка малая 5	14600	5	true	digit_after_5
+canonical	Кукушка малая 11	14600	11	true	digit_after_11
+canonical	Кукушка малая 21	14600	21	true	digit_after_21
+canonical	Кукушка малая 22	14600	22	true	digit_after_22
+canonical	Кукушка малая 25	14600	25	true	digit_after_25
+canonical	Кукушка малая 100	14600	100	true	digit_after_100
+canonical	Кукушка малая 123	14600	123	true	digit_after_123
+canonical	Кукушка малая 1000	14600	1000	true	digit_after_1000
+canonical	Кукушка малая 1500	14600	1500	true	digit_after_1500
+canonical	один Кукушка малая	14600	1	true	word_before_1
+canonical	два Кукушка малая	14600	2	true	word_before_2
+canonical	пять Кукушка малая	14600	5	true	word_before_5
+canonical	двадцать пять Кукушка малая	14600	25	true	word_before_25
+canonical	сто Кукушка малая	14600	100	true	word_before_100
+canonical	тысяча Кукушка малая	14600	1000	true	word_before_1000
+morphology	малая кукушка 2	14600	2	true	reversed_2w
+canonical_nocount	Кукушка	14400		false	no_count
+canonical	Кукушка 1	14400	1	true	digit_after_1
+canonical	Кукушка 2	14400	2	true	digit_after_2
+canonical	Кукушка 3	14400	3	true	digit_after_3
+canonical	Кукушка 5	14400	5	true	digit_after_5
+canonical	Кукушка 11	14400	11	true	digit_after_11
+canonical	Кукушка 21	14400	21	true	digit_after_21
+canonical	Кукушка 22	14400	22	true	digit_after_22
+canonical	Кукушка 25	14400	25	true	digit_after_25
+canonical	Кукушка 100	14400	100	true	digit_after_100
+canonical	Кукушка 123	14400	123	true	digit_after_123
+canonical	Кукушка 1000	14400	1000	true	digit_after_1000
+canonical	Кукушка 1500	14400	1500	true	digit_after_1500
+canonical	один Кукушка	14400	1	true	word_before_1
+canonical	два Кукушка	14400	2	true	word_before_2
+canonical	пять Кукушка	14400	5	true	word_before_5
+canonical	двадцать пять Кукушка	14400	25	true	word_before_25
+canonical	сто Кукушка	14400	100	true	word_before_100
+canonical	тысяча Кукушка	14400	1000	true	word_before_1000
+canonical_nocount	Кукушка хохлатая	14110		false	no_count
+canonical	Кукушка хохлатая 1	14110	1	true	digit_after_1
+canonical	Кукушка хохлатая 2	14110	2	true	digit_after_2
+canonical	Кукушка хохлатая 3	14110	3	true	digit_after_3
+canonical	Кукушка хохлатая 5	14110	5	true	digit_after_5
+canonical	Кукушка хохлатая 11	14110	11	true	digit_after_11
+canonical	Кукушка хохлатая 21	14110	21	true	digit_after_21
+canonical	Кукушка хохлатая 22	14110	22	true	digit_after_22
+canonical	Кукушка хохлатая 25	14110	25	true	digit_after_25
+canonical	Кукушка хохлатая 100	14110	100	true	digit_after_100
+canonical	Кукушка хохлатая 123	14110	123	true	digit_after_123
+canonical	Кукушка хохлатая 1000	14110	1000	true	digit_after_1000
+canonical	Кукушка хохлатая 1500	14110	1500	true	digit_after_1500
+canonical	один Кукушка хохлатая	14110	1	true	word_before_1
+canonical	два Кукушка хохлатая	14110	2	true	word_before_2
+canonical	пять Кукушка хохлатая	14110	5	true	word_before_5
+canonical	двадцать пять Кукушка хохлатая	14110	25	true	word_before_25
+canonical	сто Кукушка хохлатая	14110	100	true	word_before_100
+canonical	тысяча Кукушка хохлатая	14110	1000	true	word_before_1000
+morphology	хохлатая кукушка 2	14110	2	true	reversed_2w
+canonical_nocount	Кукушка ширококрылая	14200		false	no_count
+canonical	Кукушка ширококрылая 1	14200	1	true	digit_after_1
+canonical	Кукушка ширококрылая 2	14200	2	true	digit_after_2
+canonical	Кукушка ширококрылая 3	14200	3	true	digit_after_3
+canonical	Кукушка ширококрылая 5	14200	5	true	digit_after_5
+canonical	Кукушка ширококрылая 11	14200	11	true	digit_after_11
+canonical	Кукушка ширококрылая 21	14200	21	true	digit_after_21
+canonical	Кукушка ширококрылая 22	14200	22	true	digit_after_22
+canonical	Кукушка ширококрылая 25	14200	25	true	digit_after_25
+canonical	Кукушка ширококрылая 100	14200	100	true	digit_after_100
+canonical	Кукушка ширококрылая 123	14200	123	true	digit_after_123
+canonical	Кукушка ширококрылая 1000	14200	1000	true	digit_after_1000
+canonical	Кукушка ширококрылая 1500	14200	1500	true	digit_after_1500
+canonical	один Кукушка ширококрылая	14200	1	true	word_before_1
+canonical	два Кукушка ширококрылая	14200	2	true	word_before_2
+canonical	пять Кукушка ширококрылая	14200	5	true	word_before_5
+canonical	двадцать пять Кукушка ширококрылая	14200	25	true	word_before_25
+canonical	сто Кукушка ширококрылая	14200	100	true	word_before_100
+canonical	тысяча Кукушка ширококрылая	14200	1000	true	word_before_1000
+morphology	ширококрылая кукушка 2	14200	2	true	reversed_2w
+canonical_nocount	Курообразные	1000		false	no_count
+canonical	Курообразные 1	1000	1	true	digit_after_1
+canonical	Курообразные 2	1000	2	true	digit_after_2
+canonical	Курообразные 3	1000	3	true	digit_after_3
+canonical	Курообразные 5	1000	5	true	digit_after_5
+canonical	Курообразные 11	1000	11	true	digit_after_11
+canonical	Курообразные 21	1000	21	true	digit_after_21
+canonical	Курообразные 22	1000	22	true	digit_after_22
+canonical	Курообразные 25	1000	25	true	digit_after_25
+canonical	Курообразные 100	1000	100	true	digit_after_100
+canonical	Курообразные 123	1000	123	true	digit_after_123
+canonical	Курообразные 1000	1000	1000	true	digit_after_1000
+canonical	Курообразные 1500	1000	1500	true	digit_after_1500
+canonical	один Курообразные	1000	1	true	word_before_1
+canonical	два Курообразные	1000	2	true	word_before_2
+canonical	пять Курообразные	1000	5	true	word_before_5
+canonical	двадцать пять Курообразные	1000	25	true	word_before_25
+canonical	сто Курообразные	1000	100	true	word_before_100
+canonical	тысяча Курообразные	1000	1000	true	word_before_1000
+canonical_nocount	Тетеревиные	1010		false	no_count
+canonical	Тетеревиные 1	1010	1	true	digit_after_1
+canonical	Тетеревиные 2	1010	2	true	digit_after_2
+canonical	Тетеревиные 3	1010	3	true	digit_after_3
+canonical	Тетеревиные 5	1010	5	true	digit_after_5
+canonical	Тетеревиные 11	1010	11	true	digit_after_11
+canonical	Тетеревиные 21	1010	21	true	digit_after_21
+canonical	Тетеревиные 22	1010	22	true	digit_after_22
+canonical	Тетеревиные 25	1010	25	true	digit_after_25
+canonical	Тетеревиные 100	1010	100	true	digit_after_100
+canonical	Тетеревиные 123	1010	123	true	digit_after_123
+canonical	Тетеревиные 1000	1010	1000	true	digit_after_1000
+canonical	Тетеревиные 1500	1010	1500	true	digit_after_1500
+canonical	один Тетеревиные	1010	1	true	word_before_1
+canonical	два Тетеревиные	1010	2	true	word_before_2
+canonical	пять Тетеревиные	1010	5	true	word_before_5
+canonical	двадцать пять Тетеревиные	1010	25	true	word_before_25
+canonical	сто Тетеревиные	1010	100	true	word_before_100
+canonical	тысяча Тетеревиные	1010	1000	true	word_before_1000
+canonical_nocount	Глухарь каменный	1050		false	no_count
+canonical	Глухарь каменный 1	1050	1	true	digit_after_1
+canonical	Глухарь каменный 2	1050	2	true	digit_after_2
+canonical	Глухарь каменный 3	1050	3	true	digit_after_3
+canonical	Глухарь каменный 5	1050	5	true	digit_after_5
+canonical	Глухарь каменный 11	1050	11	true	digit_after_11
+canonical	Глухарь каменный 21	1050	21	true	digit_after_21
+canonical	Глухарь каменный 22	1050	22	true	digit_after_22
+canonical	Глухарь каменный 25	1050	25	true	digit_after_25
+canonical	Глухарь каменный 100	1050	100	true	digit_after_100
+canonical	Глухарь каменный 123	1050	123	true	digit_after_123
+canonical	Глухарь каменный 1000	1050	1000	true	digit_after_1000
+canonical	Глухарь каменный 1500	1050	1500	true	digit_after_1500
+canonical	один Глухарь каменный	1050	1	true	word_before_1
+canonical	два Глухарь каменный	1050	2	true	word_before_2
+canonical	пять Глухарь каменный	1050	5	true	word_before_5
+canonical	двадцать пять Глухарь каменный	1050	25	true	word_before_25
+canonical	сто Глухарь каменный	1050	100	true	word_before_100
+canonical	тысяча Глухарь каменный	1050	1000	true	word_before_1000
+morphology	каменный глухарь 2	1050	2	true	reversed_2w
+canonical_nocount	Глухарь	1040		false	no_count
+canonical	Глухарь 1	1040	1	true	digit_after_1
+canonical	Глухарь 2	1040	2	true	digit_after_2
+canonical	Глухарь 3	1040	3	true	digit_after_3
+canonical	Глухарь 5	1040	5	true	digit_after_5
+canonical	Глухарь 11	1040	11	true	digit_after_11
+canonical	Глухарь 21	1040	21	true	digit_after_21
+canonical	Глухарь 22	1040	22	true	digit_after_22
+canonical	Глухарь 25	1040	25	true	digit_after_25
+canonical	Глухарь 100	1040	100	true	digit_after_100
+canonical	Глухарь 123	1040	123	true	digit_after_123
+canonical	Глухарь 1000	1040	1000	true	digit_after_1000
+canonical	Глухарь 1500	1040	1500	true	digit_after_1500
+canonical	один Глухарь	1040	1	true	word_before_1
+canonical	два Глухарь	1040	2	true	word_before_2
+canonical	пять Глухарь	1040	5	true	word_before_5
+canonical	двадцать пять Глухарь	1040	25	true	word_before_25
+canonical	сто Глухарь	1040	100	true	word_before_100
+canonical	тысяча Глухарь	1040	1000	true	word_before_1000
+canonical_nocount	Дикуша	1030		false	no_count
+canonical	Дикуша 1	1030	1	true	digit_after_1
+canonical	Дикуша 2	1030	2	true	digit_after_2
+canonical	Дикуша 3	1030	3	true	digit_after_3
+canonical	Дикуша 5	1030	5	true	digit_after_5
+canonical	Дикуша 11	1030	11	true	digit_after_11
+canonical	Дикуша 21	1030	21	true	digit_after_21
+canonical	Дикуша 22	1030	22	true	digit_after_22
+canonical	Дикуша 25	1030	25	true	digit_after_25
+canonical	Дикуша 100	1030	100	true	digit_after_100
+canonical	Дикуша 123	1030	123	true	digit_after_123
+canonical	Дикуша 1000	1030	1000	true	digit_after_1000
+canonical	Дикуша 1500	1030	1500	true	digit_after_1500
+canonical	один Дикуша	1030	1	true	word_before_1
+canonical	два Дикуша	1030	2	true	word_before_2
+canonical	пять Дикуша	1030	5	true	word_before_5
+canonical	двадцать пять Дикуша	1030	25	true	word_before_25
+canonical	сто Дикуша	1030	100	true	word_before_100
+canonical	тысяча Дикуша	1030	1000	true	word_before_1000
+canonical_nocount	Куропатка белая	1090		false	no_count
+canonical	Куропатка белая 1	1090	1	true	digit_after_1
+canonical	Куропатка белая 2	1090	2	true	digit_after_2
+canonical	Куропатка белая 3	1090	3	true	digit_after_3
+canonical	Куропатка белая 5	1090	5	true	digit_after_5
+canonical	Куропатка белая 11	1090	11	true	digit_after_11
+canonical	Куропатка белая 21	1090	21	true	digit_after_21
+canonical	Куропатка белая 22	1090	22	true	digit_after_22
+canonical	Куропатка белая 25	1090	25	true	digit_after_25
+canonical	Куропатка белая 100	1090	100	true	digit_after_100
+canonical	Куропатка белая 123	1090	123	true	digit_after_123
+canonical	Куропатка белая 1000	1090	1000	true	digit_after_1000
+canonical	Куропатка белая 1500	1090	1500	true	digit_after_1500
+canonical	один Куропатка белая	1090	1	true	word_before_1
+canonical	два Куропатка белая	1090	2	true	word_before_2
+canonical	пять Куропатка белая	1090	5	true	word_before_5
+canonical	двадцать пять Куропатка белая	1090	25	true	word_before_25
+canonical	сто Куропатка белая	1090	100	true	word_before_100
+canonical	тысяча Куропатка белая	1090	1000	true	word_before_1000
+morphology	белая куропатка 2	1090	2	true	reversed_2w
+canonical_nocount	Куропатка тундряная	1080		false	no_count
+canonical	Куропатка тундряная 1	1080	1	true	digit_after_1
+canonical	Куропатка тундряная 2	1080	2	true	digit_after_2
+canonical	Куропатка тундряная 3	1080	3	true	digit_after_3
+canonical	Куропатка тундряная 5	1080	5	true	digit_after_5
+canonical	Куропатка тундряная 11	1080	11	true	digit_after_11
+canonical	Куропатка тундряная 21	1080	21	true	digit_after_21
+canonical	Куропатка тундряная 22	1080	22	true	digit_after_22
+canonical	Куропатка тундряная 25	1080	25	true	digit_after_25
+canonical	Куропатка тундряная 100	1080	100	true	digit_after_100
+canonical	Куропатка тундряная 123	1080	123	true	digit_after_123
+canonical	Куропатка тундряная 1000	1080	1000	true	digit_after_1000
+canonical	Куропатка тундряная 1500	1080	1500	true	digit_after_1500
+canonical	один Куропатка тундряная	1080	1	true	word_before_1
+canonical	два Куропатка тундряная	1080	2	true	word_before_2
+canonical	пять Куропатка тундряная	1080	5	true	word_before_5
+canonical	двадцать пять Куропатка тундряная	1080	25	true	word_before_25
+canonical	сто Куропатка тундряная	1080	100	true	word_before_100
+canonical	тысяча Куропатка тундряная	1080	1000	true	word_before_1000
+morphology	тундряная куропатка 2	1080	2	true	reversed_2w
+canonical_nocount	Рябчик	1020		false	no_count
+canonical	Рябчик 1	1020	1	true	digit_after_1
+canonical	Рябчик 2	1020	2	true	digit_after_2
+canonical	Рябчик 3	1020	3	true	digit_after_3
+canonical	Рябчик 5	1020	5	true	digit_after_5
+canonical	Рябчик 11	1020	11	true	digit_after_11
+canonical	Рябчик 21	1020	21	true	digit_after_21
+canonical	Рябчик 22	1020	22	true	digit_after_22
+canonical	Рябчик 25	1020	25	true	digit_after_25
+canonical	Рябчик 100	1020	100	true	digit_after_100
+canonical	Рябчик 123	1020	123	true	digit_after_123
+canonical	Рябчик 1000	1020	1000	true	digit_after_1000
+canonical	Рябчик 1500	1020	1500	true	digit_after_1500
+canonical	один Рябчик	1020	1	true	word_before_1
+canonical	два Рябчик	1020	2	true	word_before_2
+canonical	пять Рябчик	1020	5	true	word_before_5
+canonical	двадцать пять Рябчик	1020	25	true	word_before_25
+canonical	сто Рябчик	1020	100	true	word_before_100
+canonical	тысяча Рябчик	1020	1000	true	word_before_1000
+canonical_nocount	Тетерев кавказский	1070		false	no_count
+canonical	Тетерев кавказский 1	1070	1	true	digit_after_1
+canonical	Тетерев кавказский 2	1070	2	true	digit_after_2
+canonical	Тетерев кавказский 3	1070	3	true	digit_after_3
+canonical	Тетерев кавказский 5	1070	5	true	digit_after_5
+canonical	Тетерев кавказский 11	1070	11	true	digit_after_11
+canonical	Тетерев кавказский 21	1070	21	true	digit_after_21
+canonical	Тетерев кавказский 22	1070	22	true	digit_after_22
+canonical	Тетерев кавказский 25	1070	25	true	digit_after_25
+canonical	Тетерев кавказский 100	1070	100	true	digit_after_100
+canonical	Тетерев кавказский 123	1070	123	true	digit_after_123
+canonical	Тетерев кавказский 1000	1070	1000	true	digit_after_1000
+canonical	Тетерев кавказский 1500	1070	1500	true	digit_after_1500
+canonical	один Тетерев кавказский	1070	1	true	word_before_1
+canonical	два Тетерев кавказский	1070	2	true	word_before_2
+canonical	пять Тетерев кавказский	1070	5	true	word_before_5
+canonical	двадцать пять Тетерев кавказский	1070	25	true	word_before_25
+canonical	сто Тетерев кавказский	1070	100	true	word_before_100
+canonical	тысяча Тетерев кавказский	1070	1000	true	word_before_1000
+morphology	кавказский тетерев 2	1070	2	true	reversed_2w
+canonical_nocount	Тетерев обыкновенный	1060		false	no_count
+canonical	Тетерев обыкновенный 1	1060	1	true	digit_after_1
+canonical	Тетерев обыкновенный 2	1060	2	true	digit_after_2
+canonical	Тетерев обыкновенный 3	1060	3	true	digit_after_3
+canonical	Тетерев обыкновенный 5	1060	5	true	digit_after_5
+canonical	Тетерев обыкновенный 11	1060	11	true	digit_after_11
+canonical	Тетерев обыкновенный 21	1060	21	true	digit_after_21
+canonical	Тетерев обыкновенный 22	1060	22	true	digit_after_22
+canonical	Тетерев обыкновенный 25	1060	25	true	digit_after_25
+canonical	Тетерев обыкновенный 100	1060	100	true	digit_after_100
+canonical	Тетерев обыкновенный 123	1060	123	true	digit_after_123
+canonical	Тетерев обыкновенный 1000	1060	1000	true	digit_after_1000
+canonical	Тетерев обыкновенный 1500	1060	1500	true	digit_after_1500
+canonical	один Тетерев обыкновенный	1060	1	true	word_before_1
+canonical	два Тетерев обыкновенный	1060	2	true	word_before_2
+canonical	пять Тетерев обыкновенный	1060	5	true	word_before_5
+canonical	двадцать пять Тетерев обыкновенный	1060	25	true	word_before_25
+canonical	сто Тетерев обыкновенный	1060	100	true	word_before_100
+canonical	тысяча Тетерев обыкновенный	1060	1000	true	word_before_1000
+morphology	обыкновенный тетерев 2	1060	2	true	reversed_2w
+canonical_nocount	Фазановые	1100		false	no_count
+canonical	Фазановые 1	1100	1	true	digit_after_1
+canonical	Фазановые 2	1100	2	true	digit_after_2
+canonical	Фазановые 3	1100	3	true	digit_after_3
+canonical	Фазановые 5	1100	5	true	digit_after_5
+canonical	Фазановые 11	1100	11	true	digit_after_11
+canonical	Фазановые 21	1100	21	true	digit_after_21
+canonical	Фазановые 22	1100	22	true	digit_after_22
+canonical	Фазановые 25	1100	25	true	digit_after_25
+canonical	Фазановые 100	1100	100	true	digit_after_100
+canonical	Фазановые 123	1100	123	true	digit_after_123
+canonical	Фазановые 1000	1100	1000	true	digit_after_1000
+canonical	Фазановые 1500	1100	1500	true	digit_after_1500
+canonical	один Фазановые	1100	1	true	word_before_1
+canonical	два Фазановые	1100	2	true	word_before_2
+canonical	пять Фазановые	1100	5	true	word_before_5
+canonical	двадцать пять Фазановые	1100	25	true	word_before_25
+canonical	сто Фазановые	1100	100	true	word_before_100
+canonical	тысяча Фазановые	1100	1000	true	word_before_1000
+canonical_nocount	Кеклик	1160		false	no_count
+canonical	Кеклик 1	1160	1	true	digit_after_1
+canonical	Кеклик 2	1160	2	true	digit_after_2
+canonical	Кеклик 3	1160	3	true	digit_after_3
+canonical	Кеклик 5	1160	5	true	digit_after_5
+canonical	Кеклик 11	1160	11	true	digit_after_11
+canonical	Кеклик 21	1160	21	true	digit_after_21
+canonical	Кеклик 22	1160	22	true	digit_after_22
+canonical	Кеклик 25	1160	25	true	digit_after_25
+canonical	Кеклик 100	1160	100	true	digit_after_100
+canonical	Кеклик 123	1160	123	true	digit_after_123
+canonical	Кеклик 1000	1160	1000	true	digit_after_1000
+canonical	Кеклик 1500	1160	1500	true	digit_after_1500
+canonical	один Кеклик	1160	1	true	word_before_1
+canonical	два Кеклик	1160	2	true	word_before_2
+canonical	пять Кеклик	1160	5	true	word_before_5
+canonical	двадцать пять Кеклик	1160	25	true	word_before_25
+canonical	сто Кеклик	1160	100	true	word_before_100
+canonical	тысяча Кеклик	1160	1000	true	word_before_1000
+canonical_nocount	Куропатка бородатая	1200		false	no_count
+canonical	Куропатка бородатая 1	1200	1	true	digit_after_1
+canonical	Куропатка бородатая 2	1200	2	true	digit_after_2
+canonical	Куропатка бородатая 3	1200	3	true	digit_after_3
+canonical	Куропатка бородатая 5	1200	5	true	digit_after_5
+canonical	Куропатка бородатая 11	1200	11	true	digit_after_11
+canonical	Куропатка бородатая 21	1200	21	true	digit_after_21
+canonical	Куропатка бородатая 22	1200	22	true	digit_after_22
+canonical	Куропатка бородатая 25	1200	25	true	digit_after_25
+canonical	Куропатка бородатая 100	1200	100	true	digit_after_100
+canonical	Куропатка бородатая 123	1200	123	true	digit_after_123
+canonical	Куропатка бородатая 1000	1200	1000	true	digit_after_1000
+canonical	Куропатка бородатая 1500	1200	1500	true	digit_after_1500
+canonical	один Куропатка бородатая	1200	1	true	word_before_1
+canonical	два Куропатка бородатая	1200	2	true	word_before_2
+canonical	пять Куропатка бородатая	1200	5	true	word_before_5
+canonical	двадцать пять Куропатка бородатая	1200	25	true	word_before_25
+canonical	сто Куропатка бородатая	1200	100	true	word_before_100
+canonical	тысяча Куропатка бородатая	1200	1000	true	word_before_1000
+morphology	бородатая куропатка 2	1200	2	true	reversed_2w
+canonical_nocount	Куропатка пустынная	1170		false	no_count
+canonical	Куропатка пустынная 1	1170	1	true	digit_after_1
+canonical	Куропатка пустынная 2	1170	2	true	digit_after_2
+canonical	Куропатка пустынная 3	1170	3	true	digit_after_3
+canonical	Куропатка пустынная 5	1170	5	true	digit_after_5
+canonical	Куропатка пустынная 11	1170	11	true	digit_after_11
+canonical	Куропатка пустынная 21	1170	21	true	digit_after_21
+canonical	Куропатка пустынная 22	1170	22	true	digit_after_22
+canonical	Куропатка пустынная 25	1170	25	true	digit_after_25
+canonical	Куропатка пустынная 100	1170	100	true	digit_after_100
+canonical	Куропатка пустынная 123	1170	123	true	digit_after_123
+canonical	Куропатка пустынная 1000	1170	1000	true	digit_after_1000
+canonical	Куропатка пустынная 1500	1170	1500	true	digit_after_1500
+canonical	один Куропатка пустынная	1170	1	true	word_before_1
+canonical	два Куропатка пустынная	1170	2	true	word_before_2
+canonical	пять Куропатка пустынная	1170	5	true	word_before_5
+canonical	двадцать пять Куропатка пустынная	1170	25	true	word_before_25
+canonical	сто Куропатка пустынная	1170	100	true	word_before_100
+canonical	тысяча Куропатка пустынная	1170	1000	true	word_before_1000
+morphology	пустынная куропатка 2	1170	2	true	reversed_2w
+canonical_nocount	Куропатка серая	1190		false	no_count
+canonical	Куропатка серая 1	1190	1	true	digit_after_1
+canonical	Куропатка серая 2	1190	2	true	digit_after_2
+canonical	Куропатка серая 3	1190	3	true	digit_after_3
+canonical	Куропатка серая 5	1190	5	true	digit_after_5
+canonical	Куропатка серая 11	1190	11	true	digit_after_11
+canonical	Куропатка серая 21	1190	21	true	digit_after_21
+canonical	Куропатка серая 22	1190	22	true	digit_after_22
+canonical	Куропатка серая 25	1190	25	true	digit_after_25
+canonical	Куропатка серая 100	1190	100	true	digit_after_100
+canonical	Куропатка серая 123	1190	123	true	digit_after_123
+canonical	Куропатка серая 1000	1190	1000	true	digit_after_1000
+canonical	Куропатка серая 1500	1190	1500	true	digit_after_1500
+canonical	один Куропатка серая	1190	1	true	word_before_1
+canonical	два Куропатка серая	1190	2	true	word_before_2
+canonical	пять Куропатка серая	1190	5	true	word_before_5
+canonical	двадцать пять Куропатка серая	1190	25	true	word_before_25
+canonical	сто Куропатка серая	1190	100	true	word_before_100
+canonical	тысяча Куропатка серая	1190	1000	true	word_before_1000
+morphology	серая куропатка 2	1190	2	true	reversed_2w
+canonical_nocount	Перепел немой	1220		false	no_count
+canonical	Перепел немой 1	1220	1	true	digit_after_1
+canonical	Перепел немой 2	1220	2	true	digit_after_2
+canonical	Перепел немой 3	1220	3	true	digit_after_3
+canonical	Перепел немой 5	1220	5	true	digit_after_5
+canonical	Перепел немой 11	1220	11	true	digit_after_11
+canonical	Перепел немой 21	1220	21	true	digit_after_21
+canonical	Перепел немой 22	1220	22	true	digit_after_22
+canonical	Перепел немой 25	1220	25	true	digit_after_25
+canonical	Перепел немой 100	1220	100	true	digit_after_100
+canonical	Перепел немой 123	1220	123	true	digit_after_123
+canonical	Перепел немой 1000	1220	1000	true	digit_after_1000
+canonical	Перепел немой 1500	1220	1500	true	digit_after_1500
+canonical	один Перепел немой	1220	1	true	word_before_1
+canonical	два Перепел немой	1220	2	true	word_before_2
+canonical	пять Перепел немой	1220	5	true	word_before_5
+canonical	двадцать пять Перепел немой	1220	25	true	word_before_25
+canonical	сто Перепел немой	1220	100	true	word_before_100
+canonical	тысяча Перепел немой	1220	1000	true	word_before_1000
+morphology	немой перепел 2	1220	2	true	reversed_2w
+canonical_nocount	Перепел обыкновенный	1210		false	no_count
+canonical	Перепел обыкновенный 1	1210	1	true	digit_after_1
+canonical	Перепел обыкновенный 2	1210	2	true	digit_after_2
+canonical	Перепел обыкновенный 3	1210	3	true	digit_after_3
+canonical	Перепел обыкновенный 5	1210	5	true	digit_after_5
+canonical	Перепел обыкновенный 11	1210	11	true	digit_after_11
+canonical	Перепел обыкновенный 21	1210	21	true	digit_after_21
+canonical	Перепел обыкновенный 22	1210	22	true	digit_after_22
+canonical	Перепел обыкновенный 25	1210	25	true	digit_after_25
+canonical	Перепел обыкновенный 100	1210	100	true	digit_after_100
+canonical	Перепел обыкновенный 123	1210	123	true	digit_after_123
+canonical	Перепел обыкновенный 1000	1210	1000	true	digit_after_1000
+canonical	Перепел обыкновенный 1500	1210	1500	true	digit_after_1500
+canonical	один Перепел обыкновенный	1210	1	true	word_before_1
+canonical	два Перепел обыкновенный	1210	2	true	word_before_2
+canonical	пять Перепел обыкновенный	1210	5	true	word_before_5
+canonical	двадцать пять Перепел обыкновенный	1210	25	true	word_before_25
+canonical	сто Перепел обыкновенный	1210	100	true	word_before_100
+canonical	тысяча Перепел обыкновенный	1210	1000	true	word_before_1000
+morphology	обыкновенный перепел 2	1210	2	true	reversed_2w
+canonical_nocount	Турач	1180		false	no_count
+canonical	Турач 1	1180	1	true	digit_after_1
+canonical	Турач 2	1180	2	true	digit_after_2
+canonical	Турач 3	1180	3	true	digit_after_3
+canonical	Турач 5	1180	5	true	digit_after_5
+canonical	Турач 11	1180	11	true	digit_after_11
+canonical	Турач 21	1180	21	true	digit_after_21
+canonical	Турач 22	1180	22	true	digit_after_22
+canonical	Турач 25	1180	25	true	digit_after_25
+canonical	Турач 100	1180	100	true	digit_after_100
+canonical	Турач 123	1180	123	true	digit_after_123
+canonical	Турач 1000	1180	1000	true	digit_after_1000
+canonical	Турач 1500	1180	1500	true	digit_after_1500
+canonical	один Турач	1180	1	true	word_before_1
+canonical	два Турач	1180	2	true	word_before_2
+canonical	пять Турач	1180	5	true	word_before_5
+canonical	двадцать пять Турач	1180	25	true	word_before_25
+canonical	сто Турач	1180	100	true	word_before_100
+canonical	тысяча Турач	1180	1000	true	word_before_1000
+canonical_nocount	Улар алтайский	1150		false	no_count
+canonical	Улар алтайский 1	1150	1	true	digit_after_1
+canonical	Улар алтайский 2	1150	2	true	digit_after_2
+canonical	Улар алтайский 3	1150	3	true	digit_after_3
+canonical	Улар алтайский 5	1150	5	true	digit_after_5
+canonical	Улар алтайский 11	1150	11	true	digit_after_11
+canonical	Улар алтайский 21	1150	21	true	digit_after_21
+canonical	Улар алтайский 22	1150	22	true	digit_after_22
+canonical	Улар алтайский 25	1150	25	true	digit_after_25
+canonical	Улар алтайский 100	1150	100	true	digit_after_100
+canonical	Улар алтайский 123	1150	123	true	digit_after_123
+canonical	Улар алтайский 1000	1150	1000	true	digit_after_1000
+canonical	Улар алтайский 1500	1150	1500	true	digit_after_1500
+canonical	один Улар алтайский	1150	1	true	word_before_1
+canonical	два Улар алтайский	1150	2	true	word_before_2
+canonical	пять Улар алтайский	1150	5	true	word_before_5
+canonical	двадцать пять Улар алтайский	1150	25	true	word_before_25
+canonical	сто Улар алтайский	1150	100	true	word_before_100
+canonical	тысяча Улар алтайский	1150	1000	true	word_before_1000
+morphology	алтайский улар 2	1150	2	true	reversed_2w
+canonical_nocount	Улар кавказский	1110		false	no_count
+canonical	Улар кавказский 1	1110	1	true	digit_after_1
+canonical	Улар кавказский 2	1110	2	true	digit_after_2
+canonical	Улар кавказский 3	1110	3	true	digit_after_3
+canonical	Улар кавказский 5	1110	5	true	digit_after_5
+canonical	Улар кавказский 11	1110	11	true	digit_after_11
+canonical	Улар кавказский 21	1110	21	true	digit_after_21
+canonical	Улар кавказский 22	1110	22	true	digit_after_22
+canonical	Улар кавказский 25	1110	25	true	digit_after_25
+canonical	Улар кавказский 100	1110	100	true	digit_after_100
+canonical	Улар кавказский 123	1110	123	true	digit_after_123
+canonical	Улар кавказский 1000	1110	1000	true	digit_after_1000
+canonical	Улар кавказский 1500	1110	1500	true	digit_after_1500
+canonical	один Улар кавказский	1110	1	true	word_before_1
+canonical	два Улар кавказский	1110	2	true	word_before_2
+canonical	пять Улар кавказский	1110	5	true	word_before_5
+canonical	двадцать пять Улар кавказский	1110	25	true	word_before_25
+canonical	сто Улар кавказский	1110	100	true	word_before_100
+canonical	тысяча Улар кавказский	1110	1000	true	word_before_1000
+morphology	кавказский улар 2	1110	2	true	reversed_2w
+canonical_nocount	Улар каспийский	1120		false	no_count
+canonical	Улар каспийский 1	1120	1	true	digit_after_1
+canonical	Улар каспийский 2	1120	2	true	digit_after_2
+canonical	Улар каспийский 3	1120	3	true	digit_after_3
+canonical	Улар каспийский 5	1120	5	true	digit_after_5
+canonical	Улар каспийский 11	1120	11	true	digit_after_11
+canonical	Улар каспийский 21	1120	21	true	digit_after_21
+canonical	Улар каспийский 22	1120	22	true	digit_after_22
+canonical	Улар каспийский 25	1120	25	true	digit_after_25
+canonical	Улар каспийский 100	1120	100	true	digit_after_100
+canonical	Улар каспийский 123	1120	123	true	digit_after_123
+canonical	Улар каспийский 1000	1120	1000	true	digit_after_1000
+canonical	Улар каспийский 1500	1120	1500	true	digit_after_1500
+canonical	один Улар каспийский	1120	1	true	word_before_1
+canonical	два Улар каспийский	1120	2	true	word_before_2
+canonical	пять Улар каспийский	1120	5	true	word_before_5
+canonical	двадцать пять Улар каспийский	1120	25	true	word_before_25
+canonical	сто Улар каспийский	1120	100	true	word_before_100
+canonical	тысяча Улар каспийский	1120	1000	true	word_before_1000
+morphology	каспийский улар 2	1120	2	true	reversed_2w
+canonical_nocount	Улар гималайский	1130		false	no_count
+canonical	Улар гималайский 1	1130	1	true	digit_after_1
+canonical	Улар гималайский 2	1130	2	true	digit_after_2
+canonical	Улар гималайский 3	1130	3	true	digit_after_3
+canonical	Улар гималайский 5	1130	5	true	digit_after_5
+canonical	Улар гималайский 11	1130	11	true	digit_after_11
+canonical	Улар гималайский 21	1130	21	true	digit_after_21
+canonical	Улар гималайский 22	1130	22	true	digit_after_22
+canonical	Улар гималайский 25	1130	25	true	digit_after_25
+canonical	Улар гималайский 100	1130	100	true	digit_after_100
+canonical	Улар гималайский 123	1130	123	true	digit_after_123
+canonical	Улар гималайский 1000	1130	1000	true	digit_after_1000
+canonical	Улар гималайский 1500	1130	1500	true	digit_after_1500
+canonical	один Улар гималайский	1130	1	true	word_before_1
+canonical	два Улар гималайский	1130	2	true	word_before_2
+canonical	пять Улар гималайский	1130	5	true	word_before_5
+canonical	двадцать пять Улар гималайский	1130	25	true	word_before_25
+canonical	сто Улар гималайский	1130	100	true	word_before_100
+canonical	тысяча Улар гималайский	1130	1000	true	word_before_1000
+morphology	гималайский улар 2	1130	2	true	reversed_2w
+canonical_nocount	Улар тибетский	1140		false	no_count
+canonical	Улар тибетский 1	1140	1	true	digit_after_1
+canonical	Улар тибетский 2	1140	2	true	digit_after_2
+canonical	Улар тибетский 3	1140	3	true	digit_after_3
+canonical	Улар тибетский 5	1140	5	true	digit_after_5
+canonical	Улар тибетский 11	1140	11	true	digit_after_11
+canonical	Улар тибетский 21	1140	21	true	digit_after_21
+canonical	Улар тибетский 22	1140	22	true	digit_after_22
+canonical	Улар тибетский 25	1140	25	true	digit_after_25
+canonical	Улар тибетский 100	1140	100	true	digit_after_100
+canonical	Улар тибетский 123	1140	123	true	digit_after_123
+canonical	Улар тибетский 1000	1140	1000	true	digit_after_1000
+canonical	Улар тибетский 1500	1140	1500	true	digit_after_1500
+canonical	один Улар тибетский	1140	1	true	word_before_1
+canonical	два Улар тибетский	1140	2	true	word_before_2
+canonical	пять Улар тибетский	1140	5	true	word_before_5
+canonical	двадцать пять Улар тибетский	1140	25	true	word_before_25
+canonical	сто Улар тибетский	1140	100	true	word_before_100
+canonical	тысяча Улар тибетский	1140	1000	true	word_before_1000
+morphology	тибетский улар 2	1140	2	true	reversed_2w
+canonical_nocount	Фазан обыкновенный	1230		false	no_count
+canonical	Фазан обыкновенный 1	1230	1	true	digit_after_1
+canonical	Фазан обыкновенный 2	1230	2	true	digit_after_2
+canonical	Фазан обыкновенный 3	1230	3	true	digit_after_3
+canonical	Фазан обыкновенный 5	1230	5	true	digit_after_5
+canonical	Фазан обыкновенный 11	1230	11	true	digit_after_11
+canonical	Фазан обыкновенный 21	1230	21	true	digit_after_21
+canonical	Фазан обыкновенный 22	1230	22	true	digit_after_22
+canonical	Фазан обыкновенный 25	1230	25	true	digit_after_25
+canonical	Фазан обыкновенный 100	1230	100	true	digit_after_100
+canonical	Фазан обыкновенный 123	1230	123	true	digit_after_123
+canonical	Фазан обыкновенный 1000	1230	1000	true	digit_after_1000
+canonical	Фазан обыкновенный 1500	1230	1500	true	digit_after_1500
+canonical	один Фазан обыкновенный	1230	1	true	word_before_1
+canonical	два Фазан обыкновенный	1230	2	true	word_before_2
+canonical	пять Фазан обыкновенный	1230	5	true	word_before_5
+canonical	двадцать пять Фазан обыкновенный	1230	25	true	word_before_25
+canonical	сто Фазан обыкновенный	1230	100	true	word_before_100
+canonical	тысяча Фазан обыкновенный	1230	1000	true	word_before_1000
+morphology	обыкновенный фазан 2	1230	2	true	reversed_2w
+canonical_nocount	Гусеобразные	2000		false	no_count
+canonical	Гусеобразные 1	2000	1	true	digit_after_1
+canonical	Гусеобразные 2	2000	2	true	digit_after_2
+canonical	Гусеобразные 3	2000	3	true	digit_after_3
+canonical	Гусеобразные 5	2000	5	true	digit_after_5
+canonical	Гусеобразные 11	2000	11	true	digit_after_11
+canonical	Гусеобразные 21	2000	21	true	digit_after_21
+canonical	Гусеобразные 22	2000	22	true	digit_after_22
+canonical	Гусеобразные 25	2000	25	true	digit_after_25
+canonical	Гусеобразные 100	2000	100	true	digit_after_100
+canonical	Гусеобразные 123	2000	123	true	digit_after_123
+canonical	Гусеобразные 1000	2000	1000	true	digit_after_1000
+canonical	Гусеобразные 1500	2000	1500	true	digit_after_1500
+canonical	один Гусеобразные	2000	1	true	word_before_1
+canonical	два Гусеобразные	2000	2	true	word_before_2
+canonical	пять Гусеобразные	2000	5	true	word_before_5
+canonical	двадцать пять Гусеобразные	2000	25	true	word_before_25
+canonical	сто Гусеобразные	2000	100	true	word_before_100
+canonical	тысяча Гусеобразные	2000	1000	true	word_before_1000
+canonical_nocount	Утиные	2010		false	no_count
+canonical	Утиные 1	2010	1	true	digit_after_1
+canonical	Утиные 2	2010	2	true	digit_after_2
+canonical	Утиные 3	2010	3	true	digit_after_3
+canonical	Утиные 5	2010	5	true	digit_after_5
+canonical	Утиные 11	2010	11	true	digit_after_11
+canonical	Утиные 21	2010	21	true	digit_after_21
+canonical	Утиные 22	2010	22	true	digit_after_22
+canonical	Утиные 25	2010	25	true	digit_after_25
+canonical	Утиные 100	2010	100	true	digit_after_100
+canonical	Утиные 123	2010	123	true	digit_after_123
+canonical	Утиные 1000	2010	1000	true	digit_after_1000
+canonical	Утиные 1500	2010	1500	true	digit_after_1500
+canonical	один Утиные	2010	1	true	word_before_1
+canonical	два Утиные	2010	2	true	word_before_2
+canonical	пять Утиные	2010	5	true	word_before_5
+canonical	двадцать пять Утиные	2010	25	true	word_before_25
+canonical	сто Утиные	2010	100	true	word_before_100
+canonical	тысяча Утиные	2010	1000	true	word_before_1000
+canonical_nocount	Гага	2530		false	no_count
+canonical	Гага 1	2530	1	true	digit_after_1
+canonical	Гага 2	2530	2	true	digit_after_2
+canonical	Гага 3	2530	3	true	digit_after_3
+canonical	Гага 5	2530	5	true	digit_after_5
+canonical	Гага 11	2530	11	true	digit_after_11
+canonical	Гага 21	2530	21	true	digit_after_21
+canonical	Гага 22	2530	22	true	digit_after_22
+canonical	Гага 25	2530	25	true	digit_after_25
+canonical	Гага 100	2530	100	true	digit_after_100
+canonical	Гага 123	2530	123	true	digit_after_123
+canonical	Гага 1000	2530	1000	true	digit_after_1000
+canonical	Гага 1500	2530	1500	true	digit_after_1500
+canonical	один Гага	2530	1	true	word_before_1
+canonical	два Гага	2530	2	true	word_before_2
+canonical	пять Гага	2530	5	true	word_before_5
+canonical	двадцать пять Гага	2530	25	true	word_before_25
+canonical	сто Гага	2530	100	true	word_before_100
+canonical	тысяча Гага	2530	1000	true	word_before_1000
+canonical_nocount	Гага очковая	2550		false	no_count
+canonical	Гага очковая 1	2550	1	true	digit_after_1
+canonical	Гага очковая 2	2550	2	true	digit_after_2
+canonical	Гага очковая 3	2550	3	true	digit_after_3
+canonical	Гага очковая 5	2550	5	true	digit_after_5
+canonical	Гага очковая 11	2550	11	true	digit_after_11
+canonical	Гага очковая 21	2550	21	true	digit_after_21
+canonical	Гага очковая 22	2550	22	true	digit_after_22
+canonical	Гага очковая 25	2550	25	true	digit_after_25
+canonical	Гага очковая 100	2550	100	true	digit_after_100
+canonical	Гага очковая 123	2550	123	true	digit_after_123
+canonical	Гага очковая 1000	2550	1000	true	digit_after_1000
+canonical	Гага очковая 1500	2550	1500	true	digit_after_1500
+canonical	один Гага очковая	2550	1	true	word_before_1
+canonical	два Гага очковая	2550	2	true	word_before_2
+canonical	пять Гага очковая	2550	5	true	word_before_5
+canonical	двадцать пять Гага очковая	2550	25	true	word_before_25
+canonical	сто Гага очковая	2550	100	true	word_before_100
+canonical	тысяча Гага очковая	2550	1000	true	word_before_1000
+morphology	очковая гага 2	2550	2	true	reversed_2w
+canonical_nocount	Гага сибирская	2520		false	no_count
+canonical	Гага сибирская 1	2520	1	true	digit_after_1
+canonical	Гага сибирская 2	2520	2	true	digit_after_2
+canonical	Гага сибирская 3	2520	3	true	digit_after_3
+canonical	Гага сибирская 5	2520	5	true	digit_after_5
+canonical	Гага сибирская 11	2520	11	true	digit_after_11
+canonical	Гага сибирская 21	2520	21	true	digit_after_21
+canonical	Гага сибирская 22	2520	22	true	digit_after_22
+canonical	Гага сибирская 25	2520	25	true	digit_after_25
+canonical	Гага сибирская 100	2520	100	true	digit_after_100
+canonical	Гага сибирская 123	2520	123	true	digit_after_123
+canonical	Гага сибирская 1000	2520	1000	true	digit_after_1000
+canonical	Гага сибирская 1500	2520	1500	true	digit_after_1500
+canonical	один Гага сибирская	2520	1	true	word_before_1
+canonical	два Гага сибирская	2520	2	true	word_before_2
+canonical	пять Гага сибирская	2520	5	true	word_before_5
+canonical	двадцать пять Гага сибирская	2520	25	true	word_before_25
+canonical	сто Гага сибирская	2520	100	true	word_before_100
+canonical	тысяча Гага сибирская	2520	1000	true	word_before_1000
+morphology	сибирская гага 2	2520	2	true	reversed_2w
+canonical_nocount	Гага-гребенушка	2540		false	no_count
+canonical	Гага-гребенушка 1	2540	1	true	digit_after_1
+canonical	Гага-гребенушка 2	2540	2	true	digit_after_2
+canonical	Гага-гребенушка 3	2540	3	true	digit_after_3
+canonical	Гага-гребенушка 5	2540	5	true	digit_after_5
+canonical	Гага-гребенушка 11	2540	11	true	digit_after_11
+canonical	Гага-гребенушка 21	2540	21	true	digit_after_21
+canonical	Гага-гребенушка 22	2540	22	true	digit_after_22
+canonical	Гага-гребенушка 25	2540	25	true	digit_after_25
+canonical	Гага-гребенушка 100	2540	100	true	digit_after_100
+canonical	Гага-гребенушка 123	2540	123	true	digit_after_123
+canonical	Гага-гребенушка 1000	2540	1000	true	digit_after_1000
+canonical	Гага-гребенушка 1500	2540	1500	true	digit_after_1500
+canonical	один Гага-гребенушка	2540	1	true	word_before_1
+canonical	два Гага-гребенушка	2540	2	true	word_before_2
+canonical	пять Гага-гребенушка	2540	5	true	word_before_5
+canonical	двадцать пять Гага-гребенушка	2540	25	true	word_before_25
+canonical	сто Гага-гребенушка	2540	100	true	word_before_100
+canonical	тысяча Гага-гребенушка	2540	1000	true	word_before_1000
+morphology	гребенушка гага 2	2540	2	true	reversed_2w
+morphology	Гага гребенушка 3	2540	3	true	hyphen_space
+canonical_nocount	Гоголь исландский	2650		false	no_count
+canonical	Гоголь исландский 1	2650	1	true	digit_after_1
+canonical	Гоголь исландский 2	2650	2	true	digit_after_2
+canonical	Гоголь исландский 3	2650	3	true	digit_after_3
+canonical	Гоголь исландский 5	2650	5	true	digit_after_5
+canonical	Гоголь исландский 11	2650	11	true	digit_after_11
+canonical	Гоголь исландский 21	2650	21	true	digit_after_21
+canonical	Гоголь исландский 22	2650	22	true	digit_after_22
+canonical	Гоголь исландский 25	2650	25	true	digit_after_25
+canonical	Гоголь исландский 100	2650	100	true	digit_after_100
+canonical	Гоголь исландский 123	2650	123	true	digit_after_123
+canonical	Гоголь исландский 1000	2650	1000	true	digit_after_1000
+canonical	Гоголь исландский 1500	2650	1500	true	digit_after_1500
+canonical	один Гоголь исландский	2650	1	true	word_before_1
+canonical	два Гоголь исландский	2650	2	true	word_before_2
+canonical	пять Гоголь исландский	2650	5	true	word_before_5
+canonical	двадцать пять Гоголь исландский	2650	25	true	word_before_25
+canonical	сто Гоголь исландский	2650	100	true	word_before_100
+canonical	тысяча Гоголь исландский	2650	1000	true	word_before_1000
+morphology	исландский гоголь 2	2650	2	true	reversed_2w
+canonical_nocount	Гоголь-головастик	2630		false	no_count
+canonical	Гоголь-головастик 1	2630	1	true	digit_after_1
+canonical	Гоголь-головастик 2	2630	2	true	digit_after_2
+canonical	Гоголь-головастик 3	2630	3	true	digit_after_3
+canonical	Гоголь-головастик 5	2630	5	true	digit_after_5
+canonical	Гоголь-головастик 11	2630	11	true	digit_after_11
+canonical	Гоголь-головастик 21	2630	21	true	digit_after_21
+canonical	Гоголь-головастик 22	2630	22	true	digit_after_22
+canonical	Гоголь-головастик 25	2630	25	true	digit_after_25
+canonical	Гоголь-головастик 100	2630	100	true	digit_after_100
+canonical	Гоголь-головастик 123	2630	123	true	digit_after_123
+canonical	Гоголь-головастик 1000	2630	1000	true	digit_after_1000
+canonical	Гоголь-головастик 1500	2630	1500	true	digit_after_1500
+canonical	один Гоголь-головастик	2630	1	true	word_before_1
+canonical	два Гоголь-головастик	2630	2	true	word_before_2
+canonical	пять Гоголь-головастик	2630	5	true	word_before_5
+canonical	двадцать пять Гоголь-головастик	2630	25	true	word_before_25
+canonical	сто Гоголь-головастик	2630	100	true	word_before_100
+canonical	тысяча Гоголь-головастик	2630	1000	true	word_before_1000
+morphology	головастик гоголь 2	2630	2	true	reversed_2w
+morphology	Гоголь головастик 3	2630	3	true	hyphen_space
+canonical_nocount	Гоголь	2640		false	no_count
+canonical	Гоголь 1	2640	1	true	digit_after_1
+canonical	Гоголь 2	2640	2	true	digit_after_2
+canonical	Гоголь 3	2640	3	true	digit_after_3
+canonical	Гоголь 5	2640	5	true	digit_after_5
+canonical	Гоголь 11	2640	11	true	digit_after_11
+canonical	Гоголь 21	2640	21	true	digit_after_21
+canonical	Гоголь 22	2640	22	true	digit_after_22
+canonical	Гоголь 25	2640	25	true	digit_after_25
+canonical	Гоголь 100	2640	100	true	digit_after_100
+canonical	Гоголь 123	2640	123	true	digit_after_123
+canonical	Гоголь 1000	2640	1000	true	digit_after_1000
+canonical	Гоголь 1500	2640	1500	true	digit_after_1500
+canonical	один Гоголь	2640	1	true	word_before_1
+canonical	два Гоголь	2640	2	true	word_before_2
+canonical	пять Гоголь	2640	5	true	word_before_5
+canonical	двадцать пять Гоголь	2640	25	true	word_before_25
+canonical	сто Гоголь	2640	100	true	word_before_100
+canonical	тысяча Гоголь	2640	1000	true	word_before_1000
+canonical_nocount	Гуменник	2080		false	no_count
+canonical	Гуменник 1	2080	1	true	digit_after_1
+canonical	Гуменник 2	2080	2	true	digit_after_2
+canonical	Гуменник 3	2080	3	true	digit_after_3
+canonical	Гуменник 5	2080	5	true	digit_after_5
+canonical	Гуменник 11	2080	11	true	digit_after_11
+canonical	Гуменник 21	2080	21	true	digit_after_21
+canonical	Гуменник 22	2080	22	true	digit_after_22
+canonical	Гуменник 25	2080	25	true	digit_after_25
+canonical	Гуменник 100	2080	100	true	digit_after_100
+canonical	Гуменник 123	2080	123	true	digit_after_123
+canonical	Гуменник 1000	2080	1000	true	digit_after_1000
+canonical	Гуменник 1500	2080	1500	true	digit_after_1500
+canonical	один Гуменник	2080	1	true	word_before_1
+canonical	два Гуменник	2080	2	true	word_before_2
+canonical	пять Гуменник	2080	5	true	word_before_5
+canonical	двадцать пять Гуменник	2080	25	true	word_before_25
+canonical	сто Гуменник	2080	100	true	word_before_100
+canonical	тысяча Гуменник	2080	1000	true	word_before_1000
+canonical_nocount	Гусь белолобый	2100		false	no_count
+canonical	Гусь белолобый 1	2100	1	true	digit_after_1
+canonical	Гусь белолобый 2	2100	2	true	digit_after_2
+canonical	Гусь белолобый 3	2100	3	true	digit_after_3
+canonical	Гусь белолобый 5	2100	5	true	digit_after_5
+canonical	Гусь белолобый 11	2100	11	true	digit_after_11
+canonical	Гусь белолобый 21	2100	21	true	digit_after_21
+canonical	Гусь белолобый 22	2100	22	true	digit_after_22
+canonical	Гусь белолобый 25	2100	25	true	digit_after_25
+canonical	Гусь белолобый 100	2100	100	true	digit_after_100
+canonical	Гусь белолобый 123	2100	123	true	digit_after_123
+canonical	Гусь белолобый 1000	2100	1000	true	digit_after_1000
+canonical	Гусь белолобый 1500	2100	1500	true	digit_after_1500
+canonical	один Гусь белолобый	2100	1	true	word_before_1
+canonical	два Гусь белолобый	2100	2	true	word_before_2
+canonical	пять Гусь белолобый	2100	5	true	word_before_5
+canonical	двадцать пять Гусь белолобый	2100	25	true	word_before_25
+canonical	сто Гусь белолобый	2100	100	true	word_before_100
+canonical	тысяча Гусь белолобый	2100	1000	true	word_before_1000
+morphology	белолобый гусь 2	2100	2	true	reversed_2w
+canonical_nocount	Гусь белый	2140		false	no_count
+canonical	Гусь белый 1	2140	1	true	digit_after_1
+canonical	Гусь белый 2	2140	2	true	digit_after_2
+canonical	Гусь белый 3	2140	3	true	digit_after_3
+canonical	Гусь белый 5	2140	5	true	digit_after_5
+canonical	Гусь белый 11	2140	11	true	digit_after_11
+canonical	Гусь белый 21	2140	21	true	digit_after_21
+canonical	Гусь белый 22	2140	22	true	digit_after_22
+canonical	Гусь белый 25	2140	25	true	digit_after_25
+canonical	Гусь белый 100	2140	100	true	digit_after_100
+canonical	Гусь белый 123	2140	123	true	digit_after_123
+canonical	Гусь белый 1000	2140	1000	true	digit_after_1000
+canonical	Гусь белый 1500	2140	1500	true	digit_after_1500
+canonical	один Гусь белый	2140	1	true	word_before_1
+canonical	два Гусь белый	2140	2	true	word_before_2
+canonical	пять Гусь белый	2140	5	true	word_before_5
+canonical	двадцать пять Гусь белый	2140	25	true	word_before_25
+canonical	сто Гусь белый	2140	100	true	word_before_100
+canonical	тысяча Гусь белый	2140	1000	true	word_before_1000
+morphology	белый гусь 2	2140	2	true	reversed_2w
+canonical_nocount	Гусь горный	2130		false	no_count
+canonical	Гусь горный 1	2130	1	true	digit_after_1
+canonical	Гусь горный 2	2130	2	true	digit_after_2
+canonical	Гусь горный 3	2130	3	true	digit_after_3
+canonical	Гусь горный 5	2130	5	true	digit_after_5
+canonical	Гусь горный 11	2130	11	true	digit_after_11
+canonical	Гусь горный 21	2130	21	true	digit_after_21
+canonical	Гусь горный 22	2130	22	true	digit_after_22
+canonical	Гусь горный 25	2130	25	true	digit_after_25
+canonical	Гусь горный 100	2130	100	true	digit_after_100
+canonical	Гусь горный 123	2130	123	true	digit_after_123
+canonical	Гусь горный 1000	2130	1000	true	digit_after_1000
+canonical	Гусь горный 1500	2130	1500	true	digit_after_1500
+canonical	один Гусь горный	2130	1	true	word_before_1
+canonical	два Гусь горный	2130	2	true	word_before_2
+canonical	пять Гусь горный	2130	5	true	word_before_5
+canonical	двадцать пять Гусь горный	2130	25	true	word_before_25
+canonical	сто Гусь горный	2130	100	true	word_before_100
+canonical	тысяча Гусь горный	2130	1000	true	word_before_1000
+morphology	горный гусь 2	2130	2	true	reversed_2w
+canonical_nocount	Гусь Росса	2150		false	no_count
+canonical	Гусь Росса 1	2150	1	true	digit_after_1
+canonical	Гусь Росса 2	2150	2	true	digit_after_2
+canonical	Гусь Росса 3	2150	3	true	digit_after_3
+canonical	Гусь Росса 5	2150	5	true	digit_after_5
+canonical	Гусь Росса 11	2150	11	true	digit_after_11
+canonical	Гусь Росса 21	2150	21	true	digit_after_21
+canonical	Гусь Росса 22	2150	22	true	digit_after_22
+canonical	Гусь Росса 25	2150	25	true	digit_after_25
+canonical	Гусь Росса 100	2150	100	true	digit_after_100
+canonical	Гусь Росса 123	2150	123	true	digit_after_123
+canonical	Гусь Росса 1000	2150	1000	true	digit_after_1000
+canonical	Гусь Росса 1500	2150	1500	true	digit_after_1500
+canonical	один Гусь Росса	2150	1	true	word_before_1
+canonical	два Гусь Росса	2150	2	true	word_before_2
+canonical	пять Гусь Росса	2150	5	true	word_before_5
+canonical	двадцать пять Гусь Росса	2150	25	true	word_before_25
+canonical	сто Гусь Росса	2150	100	true	word_before_100
+canonical	тысяча Гусь Росса	2150	1000	true	word_before_1000
+morphology	росса гусь 2	2150	2	true	reversed_2w
+canonical_nocount	Гусь серый	2120		false	no_count
+canonical	Гусь серый 1	2120	1	true	digit_after_1
+canonical	Гусь серый 2	2120	2	true	digit_after_2
+canonical	Гусь серый 3	2120	3	true	digit_after_3
+canonical	Гусь серый 5	2120	5	true	digit_after_5
+canonical	Гусь серый 11	2120	11	true	digit_after_11
+canonical	Гусь серый 21	2120	21	true	digit_after_21
+canonical	Гусь серый 22	2120	22	true	digit_after_22
+canonical	Гусь серый 25	2120	25	true	digit_after_25
+canonical	Гусь серый 100	2120	100	true	digit_after_100
+canonical	Гусь серый 123	2120	123	true	digit_after_123
+canonical	Гусь серый 1000	2120	1000	true	digit_after_1000
+canonical	Гусь серый 1500	2120	1500	true	digit_after_1500
+canonical	один Гусь серый	2120	1	true	word_before_1
+canonical	два Гусь серый	2120	2	true	word_before_2
+canonical	пять Гусь серый	2120	5	true	word_before_5
+canonical	двадцать пять Гусь серый	2120	25	true	word_before_25
+canonical	сто Гусь серый	2120	100	true	word_before_100
+canonical	тысяча Гусь серый	2120	1000	true	word_before_1000
+morphology	серый гусь 2	2120	2	true	reversed_2w
+canonical_nocount	Белошей	2160		false	no_count
+canonical	Белошей 1	2160	1	true	digit_after_1
+canonical	Белошей 2	2160	2	true	digit_after_2
+canonical	Белошей 3	2160	3	true	digit_after_3
+canonical	Белошей 5	2160	5	true	digit_after_5
+canonical	Белошей 11	2160	11	true	digit_after_11
+canonical	Белошей 21	2160	21	true	digit_after_21
+canonical	Белошей 22	2160	22	true	digit_after_22
+canonical	Белошей 25	2160	25	true	digit_after_25
+canonical	Белошей 100	2160	100	true	digit_after_100
+canonical	Белошей 123	2160	123	true	digit_after_123
+canonical	Белошей 1000	2160	1000	true	digit_after_1000
+canonical	Белошей 1500	2160	1500	true	digit_after_1500
+canonical	один Белошей	2160	1	true	word_before_1
+canonical	два Белошей	2160	2	true	word_before_2
+canonical	пять Белошей	2160	5	true	word_before_5
+canonical	двадцать пять Белошей	2160	25	true	word_before_25
+canonical	сто Белошей	2160	100	true	word_before_100
+canonical	тысяча Белошей	2160	1000	true	word_before_1000
+canonical_nocount	Казарка белощекая	2190		false	no_count
+canonical	Казарка белощекая 1	2190	1	true	digit_after_1
+canonical	Казарка белощекая 2	2190	2	true	digit_after_2
+canonical	Казарка белощекая 3	2190	3	true	digit_after_3
+canonical	Казарка белощекая 5	2190	5	true	digit_after_5
+canonical	Казарка белощекая 11	2190	11	true	digit_after_11
+canonical	Казарка белощекая 21	2190	21	true	digit_after_21
+canonical	Казарка белощекая 22	2190	22	true	digit_after_22
+canonical	Казарка белощекая 25	2190	25	true	digit_after_25
+canonical	Казарка белощекая 100	2190	100	true	digit_after_100
+canonical	Казарка белощекая 123	2190	123	true	digit_after_123
+canonical	Казарка белощекая 1000	2190	1000	true	digit_after_1000
+canonical	Казарка белощекая 1500	2190	1500	true	digit_after_1500
+canonical	один Казарка белощекая	2190	1	true	word_before_1
+canonical	два Казарка белощекая	2190	2	true	word_before_2
+canonical	пять Казарка белощекая	2190	5	true	word_before_5
+canonical	двадцать пять Казарка белощекая	2190	25	true	word_before_25
+canonical	сто Казарка белощекая	2190	100	true	word_before_100
+canonical	тысяча Казарка белощекая	2190	1000	true	word_before_1000
+morphology	белощекая казарка 2	2190	2	true	reversed_2w
+canonical_nocount	Казарка канадская	2170		false	no_count

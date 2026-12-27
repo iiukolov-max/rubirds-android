@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import coil.compose.AsyncImage
 import ru.rubirds.app.BuildConfig
 import ru.rubirds.app.data.local.*
@@ -515,6 +516,7 @@ fun SettingsScreen(
     regions: List<RegionEntity>,
     offlineMaps: List<OfflineMapRegionEntity>,
     catalogError: String?,
+    voiceDiagnostics: List<ru.rubirds.app.voice.VoiceDiagnosticEntry> = emptyList(),
     speciesCount: Int,
     cacheSizeBytes: () -> Long,
     onBackHome: () -> Unit,
@@ -687,6 +689,106 @@ fun SettingsScreen(
                     ) {
                         Text("Офлайн-карты областей")
                         Icon(Icons.Default.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Divider(color = BirdBrand.DividerGray, thickness = 0.75.dp)
+                    val ctx = androidx.compose.ui.platform.LocalContext.current
+                    val scope = rememberCoroutineScope()
+                    val modelState by ru.rubirds.app.voice.VoiceModelManager.state.collectAsState()
+                    val voicePrefs = remember(ctx) {
+                        ctx.getSharedPreferences("rubirds_voice_prefs", android.content.Context.MODE_PRIVATE)
+                    }
+                    LaunchedEffect(Unit) {
+                        ru.rubirds.app.voice.VoiceModelManager.refreshState(ctx)
+                    }
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text("Офлайн-модель голосового ввода")
+                                Text(
+                                    when (val ms = modelState) {
+                                        is ru.rubirds.app.voice.VoiceModelDownloadState.Installed ->
+                                            "Установлена (${ms.sizeBytes / (1024 * 1024)} МБ)"
+                                        is ru.rubirds.app.voice.VoiceModelDownloadState.Downloading ->
+                                            "Загрузка: ${ms.percent}%"
+                                        ru.rubirds.app.voice.VoiceModelDownloadState.Verifying ->
+                                            "Проверка SHA-256…"
+                                        ru.rubirds.app.voice.VoiceModelDownloadState.Unpacking ->
+                                            "Распаковка…"
+                                        is ru.rubirds.app.voice.VoiceModelDownloadState.Error ->
+                                            ms.message
+                                        ru.rubirds.app.voice.VoiceModelDownloadState.NotInstalled ->
+                                            "Не загружена (~44 МБ)"
+                                    },
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = if (modelState is ru.rubirds.app.voice.VoiceModelDownloadState.Error)
+                                        MaterialTheme.colorScheme.error
+                                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            when (modelState) {
+                                is ru.rubirds.app.voice.VoiceModelDownloadState.Installed -> {
+                                    TextButton(onClick = {
+                                        scope.launch { ru.rubirds.app.voice.VoiceModelManager.deleteModel(ctx) }
+                                    }) { Text("Удалить") }
+                                }
+                                is ru.rubirds.app.voice.VoiceModelDownloadState.Downloading,
+                                ru.rubirds.app.voice.VoiceModelDownloadState.Verifying,
+                                ru.rubirds.app.voice.VoiceModelDownloadState.Unpacking -> {
+                                    CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
+                                }
+                                else -> {
+                                    TextButton(onClick = {
+                                        scope.launch { ru.rubirds.app.voice.VoiceModelManager.downloadAndInstall(ctx) }
+                                    }) { Text("Скачать") }
+                                }
+                            }
+                        }
+                        if (ru.rubirds.app.BuildConfig.DEBUG && ru.rubirds.app.voice.TinyAsrSpeechRecognitionEngine(ctx).isAvailable()) {
+                            var engine by remember { mutableStateOf(voicePrefs.getString("asr_engine", "vosk")) }
+                            Text("Движок голосового ввода")
+                            Row {
+                                listOf("vosk" to "Vosk", "tinyasr" to "TinyASR").forEach { (key, label) ->
+                                    TextButton(onClick = {
+                                        engine = key
+                                        voicePrefs.edit().putString("asr_engine", key).apply()
+                                    }) { Text(if (engine == key) "✓ " + label else label) }
+                                }
+                            }
+                        }
+                        if (modelState is ru.rubirds.app.voice.VoiceModelDownloadState.Downloading) {
+                            LinearProgressIndicator(
+                                progress = (modelState as ru.rubirds.app.voice.VoiceModelDownloadState.Downloading).percent / 100f,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                    Divider(color = BirdBrand.DividerGray, thickness = 0.75.dp)
+                    if (ru.rubirds.app.BuildConfig.DEBUG) {
+                        val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+                        TextButton(enabled = voiceDiagnostics.isNotEmpty(), onClick = {
+                            val report = voiceDiagnostics.asReversed().joinToString("\n\n") { entry ->
+                                listOf(
+                                    entry.timestampMs.toString() + " · сессия " + entry.sessionId + " · " + entry.engine,
+                                    "Финал: " + entry.rawTranscript,
+                                    "Гипотезы: " + entry.hypotheses.joinToString { it.text + " [" + it.confidence + "]" },
+                                    "Выбрано: " + entry.chosenHypothesis,
+                                    "Нормализация: " + ru.rubirds.app.voice.VoiceTextNormalizer.normalize(entry.chosenHypothesis),
+                                    entry.itemsSummary.joinToString("\n"),
+                                    "Пропущено: " + entry.unrecognized.joinToString(),
+                                    "Разбор: " + entry.elapsedMs + " мс",
+                                ).joinToString("\n")
+                            }
+                            clipboard.setText(androidx.compose.ui.text.AnnotatedString(report))
+                        }) { Text("Копировать журнал голосового ввода (" + voiceDiagnostics.size + ")") }
                     }
                 }
             }

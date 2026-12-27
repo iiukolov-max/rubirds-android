@@ -27,8 +27,32 @@ import ru.rubirds.app.security.AppThemeMode
 import ru.rubirds.app.security.TargetPriority
 import ru.rubirds.app.util.GeoUtils
 import ru.rubirds.app.util.LatLon
+import ru.rubirds.app.voice.AndroidSpeechEngine
+import ru.rubirds.app.voice.AndroidVoiceTtsManager
 import ru.rubirds.app.voice.BirdVoiceMatcher
+import ru.rubirds.app.voice.DuplicateResolution
+import ru.rubirds.app.voice.SpeechEngineState
+import ru.rubirds.app.voice.SpeechHypothesis
+import ru.rubirds.app.voice.VoiceCardObs
+import ru.rubirds.app.voice.VoiceCommand
+import ru.rubirds.app.voice.VoiceCommandExecutor
+import ru.rubirds.app.voice.VoiceCommandParser
+import ru.rubirds.app.voice.VoiceConfidenceTier
+import ru.rubirds.app.voice.VoiceCount
+import ru.rubirds.app.voice.VoiceCountKind
+import ru.rubirds.app.voice.VoiceDiagnosticEntry
+import ru.rubirds.app.voice.VoiceDialogState
+import ru.rubirds.app.voice.VoiceDictionaryIndex
+import ru.rubirds.app.voice.VoiceDraftStore
 import ru.rubirds.app.voice.VoiceEngineState
+import ru.rubirds.app.voice.VoiceObservationBackend
+import ru.rubirds.app.voice.VoiceObservationParser
+import ru.rubirds.app.voice.VoiceOperationJournal
+import ru.rubirds.app.voice.VoiceOperationRecord
+import ru.rubirds.app.voice.VoiceOperationType
+import ru.rubirds.app.voice.VoiceParsedItem
+import ru.rubirds.app.voice.VoiceResourceLoader
+import ru.rubirds.app.voice.VoiceSaveResult
 import ru.rubirds.app.voice.VoiceMatchResult
 import java.util.Locale
 
@@ -330,9 +354,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }.flowOn(kotlinx.coroutines.Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val seen = combine(allCards, personalSpecies, statsUi, listCatalog, prefs.map { it.hybridKeys to it.introduced }.distinctUntilChanged()) { cards, personal, stats, catalog, rules ->
         val (excluded, introduced) = rules
+        val regionList = regions.value
         val year = java.time.LocalDate.now().year.toString()
         val local = cards.filterNot { it.card.deletionMark }.flatMap { card ->
-            val regional = introduced[speciesKey(card.card.regionCode)].orEmpty()
+            val regional = introducedKeysForRegionChain(card.card.regionCode, regionList, introduced)
             card.observations.filterNot { speciesKey(it.taxonCode) in regional }.map { it.taxonCode to card.card.dateIso.startsWith(year) }
         }
         seenHistory(stats, personal, local, catalog.map { it.code }, excluded)
@@ -772,6 +797,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun leaveChecklist() {
+        stopVoiceFlow()
         val bundle = activeCard.value ?: return
         val c = bundle.card
         val trackingThis = liveTrack.value.isRecording && liveTrack.value.activeCardId == c.localId
@@ -892,6 +918,98 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return resolved
     }
 
+    /**
+     * Confirmed suspend write used by voice flows (Android Speech, Vosk, manual draft commit,
+     * voice clarification). Returns [VoiceSaveResult] ONLY after the DB write actually succeeds or fails.
+     * Existing manual UI callers continue using [addOrIncrementSpecies].
+     */
+    suspend fun addOrIncrementSpeciesConfirmed(
+        cardId: String,
+        taxon: TaxonEntity,
+        delta: Int = 1,
+        explicitLat: Double? = null,
+        explicitLon: Double? = null,
+        allowRetrospectiveEdit: Boolean = false,
+        allowGps: Boolean = true,
+        coordinateSource: ru.rubirds.app.data.repository.CoordinateSource =
+            if (allowGps && !allowRetrospectiveEdit) ru.rubirds.app.data.repository.CoordinateSource.LIVE_GPS
+            else ru.rubirds.app.data.repository.CoordinateSource.UNKNOWN,
+        copiedFromObsId: String? = null,
+    ): VoiceSaveResult {
+        val activeC = activeCard.value?.takeIf { it.card.localId == cardId }?.card
+        if (!allowRetrospectiveEdit && activeC != null && !ru.rubirds.app.data.repository.isCardForToday(activeC.dateIso)) {
+            enforceDayBoundaryIfNeeded()
+            val msg = "Начался новый день. Создайте новую карточку."
+            _syncMessage.value = msg
+            return VoiceSaveResult.Failure(msg)
+        }
+        val cardObs = activeCard.value?.takeIf { it.card.localId == cardId }?.observations.orEmpty()
+        val alreadyInCard = cardObs.any { it.taxonCode == taxon.code }
+        val history = seen.value
+        val introducedForCard = introducedKeysForRegionChain(activeC?.regionCode, regions.value, prefs.value.introduced)
+        val isIntroducedHere = speciesKey(taxon.code) in introducedForCard
+        val isLifeLifer = !isIntroducedHere && history.isLifer(taxon.code)
+        val cardYear = activeC?.dateIso?.let { ru.rubirds.app.data.repository.parseCardCalendarDay(it)?.year }
+        val currentYear = java.time.LocalDate.now().year
+        val isYearNew = !isIntroducedHere && history.complete &&
+            cardYear == currentYear &&
+            speciesKey(taxon.code) !in history.year
+
+        return try {
+            val addRes = repo.addObservation(
+                cardLocalId = cardId,
+                taxon = taxon,
+                delta = delta,
+                lat = explicitLat,
+                lon = explicitLon,
+                allowRetrospectiveEdit = allowRetrospectiveEdit,
+                coordinateSource = coordinateSource,
+                copiedFromObsId = copiedFromObsId,
+                voiceInput = !allowRetrospectiveEdit,
+            )
+            when (addRes) {
+                is ru.rubirds.app.data.repository.AddObservationResult.Added -> {
+                    val created = addRes.obs
+                    if (!alreadyInCard && (isLifeLifer || isYearNew)) {
+                        _liferBanner.value = when {
+                            isLifeLifer -> "Новый лайфер: ${taxon.ru}!"
+                            else -> "Новый вид года: ${taxon.ru}!"
+                        }
+                    }
+                    if (prefs.value.voiceBeepFeedback) {
+                        triggerVoiceFeedback(!alreadyInCard && isLifeLifer)
+                    }
+                    val canUseLiveGps = allowGps && !allowRetrospectiveEdit &&
+                        activeC != null && ru.rubirds.app.data.repository.CardPolicy.isActiveFieldCard(activeC)
+                    if (canUseLiveGps && (explicitLat == null || explicitLon == null)) {
+                        viewModelScope.launch {
+                            val ll = pointLocation(warn = false) ?: return@launch
+                            if (repo.attachLocation(created, ll.lat, ll.lon)) {
+                                resolveRegion(cardId, ll, checkCrossing = true)
+                            }
+                        }
+                    }
+                    VoiceSaveResult.Success(
+                        localObsId = created.localObsId,
+                        taxonCode = created.taxonCode,
+                        taxonRu = created.ruName,
+                        previousCount = 0,
+                        newCount = created.count,
+                        type = VoiceOperationType.ADD_NEW,
+                        isLifer = !alreadyInCard && isLifeLifer,
+                        isYearNew = !alreadyInCard && isYearNew,
+                    )
+                }
+                is ru.rubirds.app.data.repository.AddObservationResult.Denied -> {
+                    _syncMessage.value = addRes.reason
+                    VoiceSaveResult.Failure(addRes.reason)
+                }
+            }
+        } catch (e: Exception) {
+            VoiceSaveResult.Failure(e.localizedMessage ?: "Ошибка записи наблюдения")
+        }
+    }
+
     fun addOrIncrementSpecies(
         taxon: TaxonEntity,
         delta: Int = 1,
@@ -916,11 +1034,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         pointWrites += viewModelScope.launch {
             val alreadyInCard = activeCard.value?.observations?.any { it.taxonCode == taxon.code } == true
             val history = seen.value
-            val isLifeLifer = history.isLifer(taxon.code)
+            val introducedForCard = introducedKeysForRegionChain(activeC?.regionCode, regions.value, prefs.value.introduced)
+            val isIntroducedHere = speciesKey(taxon.code) in introducedForCard
+            val isLifeLifer = !isIntroducedHere && history.isLifer(taxon.code)
             // R11: determine year from card date; disable "Новый вид года" for cards of previous years
             val cardYear = activeC?.dateIso?.let { ru.rubirds.app.data.repository.parseCardCalendarDay(it)?.year }
             val currentYear = java.time.LocalDate.now().year
-            val isYearNew = history.complete &&
+            val isYearNew = !isIntroducedHere && history.complete &&
                 cardYear == currentYear &&
                 speciesKey(taxon.code) !in history.year
 
@@ -1301,7 +1421,446 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
     val voiceNotice = MutableStateFlow("")
     val voicePending = MutableStateFlow(false)
-    private var speaker: android.speech.tts.TextToSpeech? = null
+    val speechEngine = AndroidSpeechEngine(getApplication())
+    private val offlineMic = ru.rubirds.app.voice.OfflineMicrophone()
+    private val tinyAsr = ru.rubirds.app.voice.TinyAsrSpeechRecognitionEngine(getApplication())
+    private val offlineVosk = ru.rubirds.app.voice.VoskSpeechRecognitionEngine(getApplication())
+    private var smartVoiceJob: kotlinx.coroutines.Job? = null
+    private var spoken: kotlinx.coroutines.CompletableDeferred<Unit>? = null
+    val smartVoiceActive = MutableStateFlow(false)
+    val canCorrectVoice = MutableStateFlow(false)
+    private val smartVoiceError = MutableStateFlow("")
+    val speechState: StateFlow<SpeechEngineState> =
+        combine(offlineMic.state, smartVoiceActive, smartVoiceError) { mic, active, error ->
+            when {
+                error.isNotBlank() -> SpeechEngineState.Error(error)
+                !active -> SpeechEngineState.Idle
+                mic is SpeechEngineState.Idle -> SpeechEngineState.Processing
+                else -> mic
+            }
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, SpeechEngineState.Idle)
+
+    val voiceDraftStore = VoiceDraftStore()
+
+    val voiceOpJournal = VoiceOperationJournal(maxEntries = 100)
+
+    /** Active-card view of pending voice drafts (filtering never destroys other cards' drafts). */
+    val voiceDraftItems: StateFlow<List<VoiceParsedItem>> =
+        combine(voiceDraftStore.draftsByCard, _activeCardId) { byCard, activeId ->
+            if (activeId.isNullOrBlank()) emptyList() else byCard[activeId].orEmpty()
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    /** Active-card view of unrecognized voice fragments (bound per card). */
+    val voiceUnrecognized: StateFlow<List<String>> =
+        combine(voiceDraftStore.unrecognizedByCard, _activeCardId) { byCard, activeId ->
+            if (activeId.isNullOrBlank()) emptyList() else byCard[activeId].orEmpty()
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    val voiceLastTranscript = MutableStateFlow("")
+    val voiceDiagnostics = MutableStateFlow<List<VoiceDiagnosticEntry>>(emptyList())
+    private val voiceItemSeq = java.util.concurrent.atomic.AtomicLong(1L)
+    private var smartVoiceSessionId = 0
+    private var cachedVoiceCatalogKey: Long = 0L
+    private var cachedVoiceIndex: VoiceDictionaryIndex? = null
+    private var cachedVoiceParser: VoiceObservationParser? = null
+
+    private val voiceTtsManager: AndroidVoiceTtsManager by lazy {
+        AndroidVoiceTtsManager(
+            context = getApplication(),
+            scope = viewModelScope,
+            onPauseRecognition = {
+                speechEngine.stop()
+                voiceEngine.stopListening()
+            },
+            onResumeRecognition = resume@{ token ->
+                if (token == smartVoiceSessionId && smartVoiceActive.value) {
+                    spoken?.complete(Unit)
+                    return@resume
+                }
+                val id = _activeCardId.value
+                if (token == voiceSession && id != null && voiceEngine.state.value !is VoiceEngineState.Listening) {
+                    if (voiceExecutor.dialogState.value != VoiceDialogState.PAUSED &&
+                        voiceExecutor.dialogState.value != VoiceDialogState.STOPPED
+                    ) {
+                        startVoiceFlow(constrained)
+                    }
+                }
+            },
+        )
+    }
+
+    private val voiceBackend = object : VoiceObservationBackend {
+        override suspend fun getCardObservations(cardLocalId: String): List<VoiceCardObs> =
+            repo.voiceObservations(cardLocalId).map {
+                VoiceCardObs(it.localObsId, it.taxonCode, it.ruName, it.count, it.sortOrder, it.latName)
+            }
+
+        override suspend fun replaceSpeciesConfirmed(
+            cardLocalId: String, obs: VoiceCardObs, taxon: TaxonEntity,
+        ): VoiceSaveResult {
+            val row = repo.replaceVoiceSpecies(cardLocalId, obs.localObsId, obs.taxonCode, obs.count, taxon)
+                ?: return VoiceSaveResult.Failure("Не удалось заменить вид")
+            return VoiceSaveResult.Success(row.localObsId, row.taxonCode, row.ruName, row.count, row.count,
+                VoiceOperationType.REPLACE_SPECIES)
+        }
+
+        override suspend fun addOrIncrementConfirmed(
+            cardLocalId: String,
+            taxon: TaxonEntity,
+            delta: Int,
+        ): VoiceSaveResult = addOrIncrementSpeciesConfirmed(cardLocalId, taxon, delta)
+
+        override suspend fun replaceCountConfirmed(
+            cardLocalId: String,
+            obs: VoiceCardObs,
+            newCount: Int,
+        ): VoiceSaveResult {
+            val res = repo.replaceObservationCountConfirmed(cardLocalId, obs.localObsId, newCount)
+                ?: return VoiceSaveResult.Failure("Не удалось обновить количество")
+            return VoiceSaveResult.Success(
+                localObsId = res.first.localObsId,
+                taxonCode = res.first.taxonCode,
+                taxonRu = res.first.ruName,
+                previousCount = res.second,
+                newCount = res.first.count,
+                type = VoiceOperationType.REPLACE,
+            )
+        }
+
+        override suspend fun undoRecordConfirmed(record: VoiceOperationRecord): Boolean =
+            repo.undoVoiceRecord(
+                cardId = record.cardLocalId,
+                localObsId = record.localObsId,
+                taxonCode = record.taxonCode,
+                previousCount = record.previousCount,
+                expectedNewCount = record.newCount,
+                previousTaxonCode = record.previousTaxonCode,
+                previousTaxonRu = record.previousTaxonRu,
+                previousTaxonLat = record.previousTaxonLat,
+            )
+
+        override fun requestFreshPointFix(cardLocalId: String) {
+            viewModelScope.launch {
+                val ll = pointLocation(warn = false) ?: return@launch
+                resolveRegion(cardLocalId, ll, checkCrossing = true)
+            }
+        }
+    }
+
+    val voiceExecutor: VoiceCommandExecutor by lazy {
+        VoiceCommandExecutor(
+            backend = voiceBackend,
+            draftStore = voiceDraftStore,
+            journal = voiceOpJournal,
+            ttsSpeaker = voiceTtsManager,
+            onPauseEngine = {
+                speechEngine.stop()
+                voiceEngine.stopListening()
+            },
+            onResumeEngine = {
+                if (!smartVoiceActive.value) startVoiceFlow(constrained)
+            },
+            onStopEngine = {
+                stopVoiceFlow()
+            },
+            automatic = true,
+            onOutcome = { engine, hyps, report, outcome ->
+                recordVoiceDiagnostic(engine, hyps, report, outcome)
+            },
+        )
+    }
+
+    val voiceDialogState: StateFlow<VoiceDialogState> get() = voiceExecutor.dialogState
+
+    private fun computeCatalogContentKey(
+        catalog: List<TaxonEntity>,
+        aliases: Map<String, List<String>>,
+        errors: Map<String, String>,
+    ): Long {
+        // Generator version + phonetic version + full catalog/alias/error content hash
+        var hash = 1125899906842597L xor 0x2026122702L
+        for (sp in catalog) {
+            hash = 31L * hash + sp.code.hashCode()
+            hash = 31L * hash + sp.ru.hashCode()
+            hash = 31L * hash + sp.ruNorm.hashCode()
+        }
+        for ((k, v) in aliases) {
+            hash = 31L * hash + k.hashCode()
+            hash = 31L * hash + v.hashCode()
+        }
+        for ((k, v) in errors) {
+            hash = 31L * hash + k.hashCode()
+            hash = 31L * hash + v.hashCode()
+        }
+        return hash xor (catalog.size.toLong() shl 32)
+    }
+
+    private fun ensureVoiceParser(catalog: List<TaxonEntity>): Pair<VoiceDictionaryIndex, VoiceObservationParser> {
+        val app = getApplication<Application>()
+        val aliases = VoiceResourceLoader.loadAliases(app)
+        val errors = VoiceResourceLoader.loadRecognitionErrors(app)
+        val key = computeCatalogContentKey(catalog, aliases, errors)
+        val existingIdx = cachedVoiceIndex
+        val existingParser = cachedVoiceParser
+        if (existingIdx != null && existingParser != null && cachedVoiceCatalogKey == key) {
+            return existingIdx to existingParser
+        }
+        val idx = VoiceDictionaryIndex(catalog, aliases, errors)
+        val parser = VoiceObservationParser(idx)
+        cachedVoiceCatalogKey = key
+        cachedVoiceIndex = idx
+        cachedVoiceParser = parser
+        return idx to parser
+    }
+
+    private fun recordVoiceDiagnostic(
+        engine: String,
+        hypotheses: List<SpeechHypothesis>,
+        report: ru.rubirds.app.voice.VoiceParseReport?,
+        outcome: String,
+    ) {
+        if (!ru.rubirds.app.BuildConfig.DEBUG) return
+        val entry = VoiceDiagnosticEntry(
+            timestampMs = System.currentTimeMillis(),
+            sessionId = smartVoiceSessionId,
+            engine = engine,
+            rawTranscript = hypotheses.firstOrNull()?.text.orEmpty(),
+            hypotheses = hypotheses,
+            chosenHypothesis = report?.chosenHypothesis.orEmpty(),
+            itemsSummary = report?.items.orEmpty().map { item ->
+                item.speciesFragment + " -> " + (item.matchedTaxon?.ru ?: "нет") +
+                    " · " + item.count.displayLabel() + " · " + item.matchLevel +
+                    " · " + item.candidates.joinToString { it.taxon.ru + "=" + "%.1f".format(it.score) }
+            } + outcome,
+            unrecognized = report?.unrecognizedFragments.orEmpty(),
+            elapsedMs = report?.elapsedMs ?: 0L,
+        )
+        voiceDiagnostics.value = (listOf(entry) + voiceDiagnostics.value).take(100)
+    }
+
+    private fun currentVoiceParser(index: VoiceDictionaryIndex) = VoiceObservationParser(
+        index, automatic = true, regionalFrequency = regionChecklistCodes.value.associate { it.taxonCode to it.frequency },
+    )
+
+    fun startSmartVoice(offline: Boolean) {
+        val id = _activeCardId.value ?: return
+        val card = activeCard.value?.card ?: return
+        if (!ru.rubirds.app.data.repository.CardPolicy.isActiveFieldCard(card)) return
+        val catalog = species.value
+        if (catalog.isEmpty()) {
+            voiceNotice.value = "Сначала загрузите справочник видов"
+            return
+        }
+        val previous = smartVoiceJob
+        stopVoiceFlow()
+        val chosen = getApplication<Application>().getSharedPreferences("rubirds_voice_prefs", Context.MODE_PRIVATE)
+            .getString("asr_engine", "vosk")
+        val engine = if (chosen == "tinyasr") tinyAsr else offlineVosk
+        smartVoiceActive.value = true
+        val sessionId = ++smartVoiceSessionId
+        fun valid(token: Int) = token == smartVoiceSessionId && smartVoiceActive.value && _activeCardId.value == id
+        smartVoiceJob = viewModelScope.launch {
+            try {
+                previous?.join()
+                val (index, _) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { ensureVoiceParser(catalog) }
+                var round = 0L
+                while (valid(sessionId)) {
+                    voiceExecutor.markListening()
+                    val heard = offlineMic.listen(engine)
+                    if (!valid(sessionId)) break
+                    val final = heard.finalHypotheses
+                    voiceLastTranscript.value = final.firstOrNull()?.text.orEmpty()
+                    val completion = kotlinx.coroutines.CompletableDeferred<Unit>()
+                    spoken = completion
+                    val result = voiceExecutor.processUtterance(
+                        cardLocalId = id,
+                        engineName = engine.modelVersion,
+                        hypotheses = final,
+                        parser = currentVoiceParser(index),
+                        catalog = catalog,
+                        regionalCodes = regionChecklistCodes.value.map { it.taxonCode }.toSet(),
+                        seasonalPriorityCodes = seasonalScores.value.filterValues { it >= 2.0 }.keys,
+                        recentCodes = personalSpecies.value.sortedByDescending { it.lastDate }.take(40).map { it.taxonCode }.toSet(),
+                        learned = dictionary.all.mapValues { it.value.toString() },
+                        sessionToken = sessionId,
+                        isSessionValid = ::valid,
+                        handsFreeSpeak = true,
+                        deliveryKey = "$sessionId:" + (++round),
+                    )
+                    if (!valid(sessionId)) break
+                    voiceNotice.value = result.notice
+                    canCorrectVoice.value = voiceOpJournal.latestRecordForCard(id) != null
+                    if (result.state == VoiceDialogState.PAUSED || result.state == VoiceDialogState.STOPPED) break
+                    if (result.state == VoiceDialogState.SPEAKING) completion.await()
+                    spoken = null
+                    kotlinx.coroutines.delay(120)
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (e: Exception) {
+                if (valid(sessionId)) smartVoiceError.value = e.localizedMessage ?: "Голосовой ввод недоступен."
+                recordVoiceDiagnostic(engine.modelVersion, emptyList(), null, "Ошибка: " + e.javaClass.simpleName)
+            } catch (e: LinkageError) {
+                if (valid(sessionId)) smartVoiceError.value = "Не удалось запустить TinyASR на этом устройстве."
+                recordVoiceDiagnostic(engine.modelVersion, emptyList(), null, "Нативная библиотека недоступна")
+            } finally {
+                if (sessionId == smartVoiceSessionId) {
+                    smartVoiceActive.value = false
+                    spoken = null
+                }
+            }
+        }
+    }
+
+    fun finishSmartVoice() = stopVoiceFlow()
+    fun cancelSmartVoice() = stopVoiceFlow()
+
+    fun correctLastVoiceSpecies(taxon: TaxonEntity) {
+        val cardId = _activeCardId.value ?: return
+        val previous = voiceOpJournal.latestRecordForCard(cardId) ?: return
+        stopVoiceFlow()
+        viewModelScope.launch {
+            val row = voiceBackend.getCardObservations(cardId).firstOrNull {
+                it.localObsId == previous.localObsId && it.taxonCode == previous.taxonCode && it.count == previous.newCount
+            } ?: return@launch
+            val result = voiceBackend.replaceSpeciesConfirmed(cardId, row, taxon)
+            if (result is VoiceSaveResult.Success) {
+                val id = java.util.UUID.randomUUID().toString()
+                voiceOpJournal.record(VoiceOperationRecord(id, id, cardId, smartVoiceSessionId, result.taxonCode,
+                    result.taxonRu, row.count, result.newCount, VoiceOperationType.REPLACE_SPECIES, row.localObsId,
+                    previousTaxonCode = row.taxonCode, previousTaxonRu = row.ruName, previousTaxonLat = row.latName))
+                voiceNotice.value = result.taxonRu + " × " + result.newCount
+            }
+        }
+    }
+
+    fun dismissVoiceDraft() {
+        stopVoiceFlow()
+        val id = _activeCardId.value
+        if (!id.isNullOrBlank()) {
+            voiceDraftStore.clearCard(id)
+        }
+        voiceLastTranscript.value = ""
+    }
+
+    fun updateVoiceDraftCount(itemId: String, delta: Int) {
+        val id = _activeCardId.value ?: return
+        voiceDraftStore.updateCount(id, itemId, delta)
+    }
+
+    fun setVoiceDraftCount(itemId: String, value: Int) {
+        val id = _activeCardId.value ?: return
+        voiceDraftStore.setCount(id, itemId, value)
+    }
+
+    fun replaceVoiceDraftTaxon(itemId: String, taxon: TaxonEntity) {
+        val id = _activeCardId.value ?: return
+        val existingCounts = activeCard.value
+            ?.takeIf { it.card.localId == id }
+            ?.observations
+            ?.groupBy { it.taxonCode }
+            ?.mapValues { (_, list) -> list.sumOf { it.count } }
+            .orEmpty()
+        val item = voiceDraftStore.findItem(id, itemId)
+        if (item != null) {
+            val phrase = item.speciesFragment.trim().lowercase()
+            val idx = cachedVoiceIndex
+            val isAmbiguousWord = idx != null && !phrase.contains(' ') && idx.isAmbiguousSingleWord(phrase)
+            if (phrase.length in 3..100 && !isAmbiguousWord && species.value.none { it.ruNorm == phrase }) {
+                dictionary.edit().putString(phrase, taxon.code).apply()
+            }
+        }
+        voiceDraftStore.replaceTaxon(id, itemId, taxon, existingCounts[taxon.code])
+    }
+
+    fun removeVoiceDraftItem(itemId: String) {
+        val id = _activeCardId.value ?: return
+        voiceDraftStore.removeItem(id, itemId)
+    }
+
+    fun setVoiceDraftDuplicateResolution(itemId: String, resolution: DuplicateResolution) {
+        val id = _activeCardId.value ?: return
+        voiceDraftStore.setDuplicateResolution(id, itemId, resolution)
+    }
+
+    fun commitVoiceDraft() {
+        val activeId = _activeCardId.value ?: return
+        val claimed = voiceDraftStore.claimReadyForSave(activeId)
+        if (claimed.isEmpty()) return
+        val batchId = "commit_${System.currentTimeMillis()}"
+        viewModelScope.launch {
+            var savedCount = 0
+            var failedCount = 0
+            for (item in claimed) {
+                val taxon = item.matchedTaxon
+                val count = item.count.value
+                if (taxon == null || count == null) {
+                    voiceDraftStore.restoreAfterFailure(activeId, item.id, "Неполные данные наблюдения")
+                    failedCount++
+                    continue
+                }
+                // Re-verify card ID at write time so items are never saved to the wrong card
+                val targetCardId = item.cardLocalId.ifBlank { activeId }
+                if (targetCardId != _activeCardId.value) {
+                    voiceDraftStore.restoreAfterFailure(targetCardId, item.id, "Активная карточка изменилась")
+                    failedCount++
+                    continue
+                }
+                val existingObs = activeCard.value
+                    ?.takeIf { it.card.localId == targetCardId }
+                    ?.observations
+                    ?.firstOrNull { it.taxonCode == taxon.code }
+
+                val saveRes = if (existingObs != null && item.duplicateResolution == DuplicateResolution.REPLACE) {
+                    val rep = repo.replaceObservationCountConfirmed(targetCardId, existingObs.localObsId, count)
+                    if (rep != null) {
+                        VoiceSaveResult.Success(
+                            localObsId = rep.first.localObsId,
+                            taxonCode = rep.first.taxonCode,
+                            taxonRu = rep.first.ruName,
+                            previousCount = rep.second,
+                            newCount = rep.first.count,
+                            type = VoiceOperationType.REPLACE,
+                        )
+                    } else {
+                        VoiceSaveResult.Failure("Не удалось заменить количество")
+                    }
+                } else {
+                    addOrIncrementSpeciesConfirmed(targetCardId, taxon, count)
+                }
+
+                when (saveRes) {
+                    is VoiceSaveResult.Success -> {
+                        voiceDraftStore.confirmSaved(targetCardId, item.id)
+                        voiceOpJournal.record(
+                            VoiceOperationRecord(
+                                operationId = "op_${voiceItemSeq.getAndIncrement()}",
+                                batchId = batchId,
+                                cardLocalId = targetCardId,
+                                sessionId = smartVoiceSessionId,
+                                taxonCode = saveRes.taxonCode,
+                                taxonRu = saveRes.taxonRu,
+                                previousCount = saveRes.previousCount,
+                                newCount = saveRes.newCount,
+                                type = saveRes.type,
+                                localObsId = saveRes.localObsId,
+                            )
+                        )
+                        savedCount++
+                    }
+                    is VoiceSaveResult.Failure -> {
+                        voiceDraftStore.restoreAfterFailure(targetCardId, item.id, saveRes.reason)
+                        failedCount++
+                    }
+                }
+            }
+            voiceNotice.value = when {
+                savedCount > 0 && failedCount == 0 -> "Сохранено наблюдений: $savedCount"
+                savedCount > 0 -> "Сохранено: $savedCount, ошибок: $failedCount"
+                else -> "Не удалось сохранить наблюдения. Повторите попытку."
+            }
+        }
+    }
     private var constrained = true
 
     private fun clearPending() {
@@ -1326,20 +1885,37 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun chooseVoiceTaxon(taxon: TaxonEntity) {
         val (phrase, count) = pendingVoice ?: return
         val replaceLast = autoReplacePending
-        val id = _activeCardId.value
+        val id = _activeCardId.value ?: return
         val last = undoVoice?.takeIf { it.first.cardLocalId == id }
         clearPending()
         if (phrase.length in 3..100 && species.value.none { it.ruNorm == phrase }) {
             dictionary.edit().putString(phrase, taxon.code).apply()
         }
-        if (replaceLast && id != null && last != null) {
-            viewModelScope.launch {
+        viewModelScope.launch {
+            if (replaceLast && last != null) {
                 repo.voiceChange(id, last.first, 0)
                 undoVoice = null
-                addOrIncrementSpecies(taxon, count, fromVoice = true)
             }
-        } else {
-            addOrIncrementSpecies(taxon, count, fromVoice = true)
+            val saveRes = addOrIncrementSpeciesConfirmed(id, taxon, count)
+            if (saveRes is VoiceSaveResult.Success) {
+                voiceOpJournal.record(
+                    VoiceOperationRecord(
+                        operationId = "op_${voiceItemSeq.getAndIncrement()}",
+                        batchId = "pick_${System.currentTimeMillis()}",
+                        cardLocalId = id,
+                        sessionId = voiceSession,
+                        taxonCode = saveRes.taxonCode,
+                        taxonRu = saveRes.taxonRu,
+                        previousCount = saveRes.previousCount,
+                        newCount = saveRes.newCount,
+                        type = saveRes.type,
+                        localObsId = saveRes.localObsId,
+                    )
+                )
+                voiceNotice.value = "${saveRes.taxonRu} × ${saveRes.newCount}"
+            } else if (saveRes is VoiceSaveResult.Failure) {
+                voiceNotice.value = "Ошибка сохранения: ${saveRes.reason}"
+            }
         }
     }
 
@@ -1356,14 +1932,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
         constrained = useDictionary
         val token = ++voiceSession
-        speaker?.shutdown()
-        speaker = null
+        voiceTtsManager.stop()
         voiceEngine.stopListening()
         clearPending()
+        voiceExecutor.markListening()
         viewModelScope.launch {
             if (!voiceEngine.ensureModelLoaded() || token != voiceSession) return@launch
+            val (idx, _) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                ensureVoiceParser(species.value)
+            }
             val grammar = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                if (useDictionary) BirdVoiceMatcher.grammar(species.value,dictionary.all.keys) else emptyList()
+                if (useDictionary) {
+                    idx.buildVoskGrammar(
+                        personalPhrases = dictionary.all.keys,
+                        includeCommands = true,
+                        includeNumbers = true,
+                    )
+                } else emptyList()
             }
             if (token != voiceSession || id != _activeCardId.value) return@launch
             voiceEngine.startListening(grammar) { phrase ->
@@ -1373,54 +1958,35 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun stopVoiceFlow() {
+        smartVoiceSessionId++
+        speechEngine.stop()
+        smartVoiceActive.value = false
+        smartVoiceError.value = ""
+        smartVoiceJob?.cancel()
+        spoken?.cancel()
+        spoken = null
         voiceSession++
         voiceEngine.stopListening()
-        speaker?.stop()
-        speaker?.shutdown()
-        speaker = null
+        voiceTtsManager.stop()
+        voiceExecutor.markStopped()
         clearPending()
         voiceNotice.value = ""
     }
 
     private fun repeatLast(id: String) {
-        val row = activeCard.value?.takeIf { it.card.localId == id }?.observations?.maxByOrNull { it.sortOrder }
-        if (row == null) {
-            voiceNotice.value = "В карточке пока нет встреч"
-            return
-        }
-        val text = row.ruName + ", " + row.count
-        voiceNotice.value = text
-        val token = ++voiceSession
-        voiceEngine.stopListening()
-        fun resumeMic() {
-            viewModelScope.launch {
-                if (token != voiceSession || id != _activeCardId.value) return@launch
-                speaker?.shutdown()
-                speaker = null
-                startVoiceFlow(constrained)
-            }
-        }
-        speaker = android.speech.tts.TextToSpeech(getApplication<Application>()) { status ->
-            if (token != voiceSession) return@TextToSpeech
-            val tts = speaker
-            val offline = if (status == android.speech.tts.TextToSpeech.SUCCESS)
-                tts?.voices?.firstOrNull { it.locale.language == "ru" && !it.isNetworkConnectionRequired }
-                else null
-            if (offline == null || tts == null || tts.setVoice(offline) < 0) {
-                voiceNotice.value = text + " · Нет русского офлайн-голоса"
-                resumeMic()
-            } else {
-                tts.setOnUtteranceProgressListener(object : android.speech.tts.UtteranceProgressListener() {
-                    override fun onStart(id: String?) {}
-                    override fun onDone(id: String?) = resumeMic()
-                    override fun onError(id: String?) = resumeMic()
-                })
-                if (tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "last") < 0) resumeMic()
-            }
-        }
+        val token = voiceSession
         viewModelScope.launch {
-            kotlinx.coroutines.delay(10000)
-            if (token == voiceSession) resumeMic()
+            val (_, parser) = ensureVoiceParser(species.value)
+            val res = voiceExecutor.executeCommand(
+                command = VoiceCommand.RepeatLast,
+                cardLocalId = id,
+                parser = parser,
+                catalog = species.value,
+                sessionToken = token,
+                isSessionValid = { t -> t == voiceSession && _activeCardId.value == id },
+                handsFreeSpeak = true,
+            )
+            voiceNotice.value = res.notice
         }
     }
 
@@ -1430,77 +1996,33 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         phraseJob = viewModelScope.launch {
             previous?.join()
             if (voiceSession != token || _activeCardId.value != id) return@launch
-            val text = ru.rubirds.app.util.TextNormalize.norm(raw)
-            if (raw.contains("[unk]")) {
-                clearPending()
-                voiceNotice.value = "Не разобрал. Повторите или выключите словарь"
-                return@launch
-            }
-            val undo = text in listOf("отмени", "отменить", "отмени последнее")
-            if (undo && pendingVoice != null && !autoReplacePending) {
-                clearPending()
-                voiceNotice.value = "Выбор отменён"
-                return@launch
-            }
             clearPending()
-            if (text == "повтори" || text == "повторить") {
-                repeatLast(id)
-                return@launch
-            }
-            val extra = BirdVoiceMatcher.increment(text)
-            if (extra != null || undo) {
-                val last = undoVoice?.takeIf { it.first.cardLocalId == id }
-                if (undo && last == null) {
-                    voiceNotice.value = "Нет голосового действия для отмены"
-                    return@launch
-                }
-                val result = repo.voiceChange(id, if (undo) last?.first else null, extra ?: -last!!.second)
-                if (result == null) voiceNotice.value = "Последняя точка отсутствует или изменена"
-                else if (undo) {
-                    undoVoice = null
-                    _liferBanner.value = null
-                    voiceNotice.value = "Отменено · " + result.ruName
-                } else {
-                    undoVoice = result to extra!!
-                    voiceNotice.value = result.ruName + " × " + result.count
-                }
-                return@launch
-            }
-            if (text == "новая точка") {
-                val row = activeCard.value?.takeIf { it.card.localId == id }?.observations?.maxByOrNull { it.sortOrder }
-                val taxon = species.value.firstOrNull { it.code == row?.taxonCode }
-                if (taxon != null) addOrIncrementSpecies(taxon, fromVoice = true)
-                else voiceNotice.value = "Сначала назовите вид"
-                return@launch
-            }
-            val (count, phrase) = BirdVoiceMatcher.extractCountAndSpeciesPhrase(text)
-            if (count < 1 || phrase.length < 3 || text.startsWith("еще ") || text in BirdVoiceMatcher.commands) {
-                voiceNotice.value = "Повторите название и количество"
-                return@launch
+            val catalog = species.value
+            val (_, parser) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                ensureVoiceParser(catalog)
             }
             val priority = seasonalScores.value.filterValues { it >= 2.0 }.keys
-            val matches = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                BirdVoiceMatcher.findBestMatches(text, species.value, priority,
-                    learned = dictionary.all.mapValues { it.value.toString() },
-                    regional = regionChecklistCodes.value.map { it.taxonCode }.toSet())
-            }
-            if (voiceSession != token || _activeCardId.value != id) return@launch
-            val picked = BirdVoiceMatcher.handsFreePick(matches)
-            if (picked != null) {
-                addOrIncrementSpecies(picked.taxon, count, fromVoice = true)
-                val alts = matches.drop(1)
-                if (alts.isNotEmpty() && picked.score < 100.0) {
-                    pendingVoice = phrase to count
-                    autoReplacePending = true
-                    voicePending.value = true
-                    _voiceSuggestions.value = alts
-                }
-            } else {
-                pendingVoice = phrase to count
-                autoReplacePending = false
-                voicePending.value = matches.isNotEmpty()
-                voiceNotice.value = "Не разобрал: «$phrase» · продолжайте диктовать"
-                _voiceSuggestions.value = matches
+            val regionalCodes = regionChecklistCodes.value.map { it.taxonCode }.toSet()
+            val recentCodes = personalSpecies.value.sortedByDescending { it.lastDate }.take(40).map { it.taxonCode }.toSet()
+            val learned = dictionary.all.mapValues { it.value.toString() }
+
+            val result = voiceExecutor.processUtterance(
+                cardLocalId = id,
+                engineName = "VoskOffline",
+                hypotheses = listOf(SpeechHypothesis(raw)),
+                parser = parser,
+                catalog = catalog,
+                regionalCodes = regionalCodes,
+                seasonalPriorityCodes = priority,
+                recentCodes = recentCodes,
+                learned = learned,
+                sessionToken = token,
+                isSessionValid = { t -> t == voiceSession && _activeCardId.value == id },
+                handsFreeSpeak = true,
+                deliveryKey = "vosk_${token}_${System.currentTimeMillis() / 300}_${raw.hashCode()}",
+            )
+            if (result.notice.isNotBlank()) {
+                voiceNotice.value = result.notice
             }
         }
     }
@@ -1807,6 +2329,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (cur.loading || cur.loadingMore || !cur.hasMore) return
         val offset = cur.items.size
         nearbyObsJob?.cancel()
+        val gen = ++nearbyObsGen
         nearbyObsJob = viewModelScope.launch {
             _nearbyObsUi.value = cur.copy(loadingMore = true, error = "")
             val res = repo.fetchNearbyObservations(
@@ -1815,7 +2338,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 south = q.south, north = q.north, west = q.west, east = q.east,
                 sort = cur.sort, limit = 30, offset = offset,
             )
-            if (coroutineContext[kotlinx.coroutines.Job]?.isActive != true) return@launch
+            if (!shouldAcceptResponse(gen, nearbyObsGen)) return@launch
             res.onSuccess { page ->
                 val merged = (cur.items + page.items).distinctBy { it.id }
                 _nearbyObsUi.value = _nearbyObsUi.value.copy(
@@ -1909,18 +2432,49 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     override fun onCleared() {
+        cancelSmartVoice()
         stopVoiceFlow()
         midnightJob?.cancel()
         if (timeReceiverRegistered) {
             runCatching { getApplication<Application>().unregisterReceiver(timeChangeReceiver) }
             timeReceiverRegistered = false
         }
+        val listening = smartVoiceJob
+        if (listening != null && !listening.isCompleted) {
+            listening.invokeOnCompletion { tinyAsr.close(); offlineVosk.close() }
+        } else {
+            tinyAsr.close()
+            offlineVosk.close()
+        }
         voiceEngine.release()
+        speechEngine.release()
+        voiceTtsManager.shutdown()
         super.onCleared()
     }
 }
 
 internal fun speciesKey(code: String): String = code.filterNot { it.isWhitespace() }.trimStart('0')
+
+/**
+ * Collects normalized keys of species marked as introduced in [regionCode]
+ * or any of its parent regions (including the root country, e.g. Russia).
+ */
+internal fun introducedKeysForRegionChain(
+    regionCode: String?,
+    regions: List<RegionEntity>,
+    introducedMap: Map<String, Set<String>>,
+): Set<String> {
+    if (regionCode.isNullOrBlank() || introducedMap.isEmpty()) return emptySet()
+    val out = mutableSetOf<String>()
+    val byCode = regions.associateBy { it.code }
+    val visited = mutableSetOf<String>()
+    var cur: String? = regionCode
+    while (!cur.isNullOrBlank() && visited.add(cur)) {
+        out += introducedMap[speciesKey(cur)].orEmpty()
+        cur = byCode[cur]?.parentCode
+    }
+    return out
+}
 
 data class SeenHistory(
     val life: Set<String> = emptySet(),

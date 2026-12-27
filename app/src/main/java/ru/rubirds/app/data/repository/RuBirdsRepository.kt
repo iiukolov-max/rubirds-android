@@ -410,7 +410,7 @@ class RuBirdsRepository(
                         ru.rubirds.app.data.remote.WriteFailureKind.AMBIGUOUS_RECONCILE -> {
                             cardDao.acceptUpload(card, card.copy(
                                 syncState = CardSyncState.NEEDS_RECONCILIATION.name,
-                                lastError = "Требуется сверка: ответ сервера потерян. Нажмите «Проверить отправку».",
+                                lastError = uncertainWriteMessage(status, parseApiError(rawErr), err),
                             ))
                         }
                         ru.rubirds.app.data.remote.WriteFailureKind.PRE_SEND_RETRY -> {
@@ -699,7 +699,7 @@ class RuBirdsRepository(
                         ru.rubirds.app.data.remote.WriteFailureKind.AMBIGUOUS_RECONCILE -> {
                             cardDao.acceptUpload(uploadCard, uploadCard.copy(
                                 syncState = CardSyncState.NEEDS_RECONCILIATION.name,
-                                lastError = "Требуется сверка: ответ сервера потерян. Нажмите «Проверить отправку».",
+                                lastError = uncertainWriteMessage(status, parseApiError(rawErr), err),
                             ))
                         }
                         ru.rubirds.app.data.remote.WriteFailureKind.PRE_SEND_RETRY -> {
@@ -1165,7 +1165,16 @@ class RuBirdsRepository(
             }
         }
         journalProgress.value = "Обмен карточками…"
-        val uploaded = runCatching { syncPendingUploads() }.getOrElse { 0 }
+        val uploaded = try {
+            syncPendingUploads()
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (err: Exception) {
+            firstError = firstError ?: err
+            ru.rubirds.app.data.remote.NetworkErrorMapper.logDiagnostic("RuBirdsSync", "syncPendingUploads", err)
+            notes += "отправка: " + ru.rubirds.app.data.remote.NetworkErrorMapper.toUserMessage(err)
+            0
+        }
         if (uploaded > 0) {
             anyNetworkOk = true
             notes += "выгружено: $uploaded"
@@ -1263,15 +1272,19 @@ class RuBirdsRepository(
         try {
             val supportsTargeted = runCatching {
                 val meResp = api.getMe()
-                meResp.isSuccessful && meResp.body()?.targetedCardLookup == true
+                meResp.isSuccessful && meResp.body()?.let { it.ok && it.targetedCardLookup } == true
             }.getOrDefault(false)
 
-            if (supportsTargeted && (current.serverId.isNotBlank() || current.externalId.isNotBlank())) {
+            // Older clients could keep a longer ID locally. Lookup and retry must use the same
+            // key that 1C persists and prepareUpload sends. Never invent a key during reconciliation.
+            val lookupKey = current.externalId.takeIf { it.isNotBlank() }
+                ?.let { CardExternalId.forUpload(it, hasServerId = false) }
+            if (supportsTargeted && (current.serverId.isNotBlank() || lookupKey != null)) {
                 val resp = withContext(Dispatchers.IO) {
                     runCatching {
                         api.getObservations(
                             id = current.serverId.ifBlank { null },
-                            externalId = if (current.serverId.isBlank()) current.externalId.ifBlank { null } else null,
+                            externalId = if (current.serverId.isBlank()) lookupKey else null,
                         )
                     }
                 }.getOrElse { err ->
@@ -1286,8 +1299,8 @@ class RuBirdsRepository(
                         val sc = resp.items.singleOrNull()
                             ?: return@withLock Result.failure(IllegalStateException("Некорректный адресный ответ сервера."))
                         val identityOk = (current.serverId.isNotBlank() && current.serverId == sc.id) ||
-                            (current.serverId.isBlank() && current.externalId.isNotBlank() && current.externalId == sc.externalId)
-                        if (!identityOk) {
+                            (current.serverId.isBlank() && lookupKey != null && lookupKey == sc.externalId)
+                        if (!identityOk || sc.id.isBlank() || sc.version.isBlank()) {
                             return@withLock Result.failure(IllegalStateException("Идентификатор серверной карточки не совпадает. Автоматическое объединение запрещено."))
                         }
                         val wrapped = runCatching {
@@ -1299,19 +1312,35 @@ class RuBirdsRepository(
                             return@withLock Result.failure(IllegalStateException("Сессия пользователя изменена во время сверки."))
                         }
                         if (wrapped.isNotBlank() && wrapped.toByteArray().size < 850_000) {
-                            cardDao.upsertCard(
-                                current.copy(
+                            val stored = updateReconciledCard(current, expectedOwner, expectedToken) {
+                                it.copy(
+                                    externalId = if (it.serverId.isBlank()) requireNotNull(lookupKey) else it.externalId,
                                     conflictJson = wrapped,
                                     lastError = "Серверная версия получена. Нажмите «Сравнить версии» для явного выбора.",
                                 )
-                            )
-                            Result.success("Серверная версия получена. Нажмите «Сравнить версии» в журнале.")
+                            }
+                            stored.map { "Серверная версия получена. Нажмите «Сравнить версии» в журнале." }
                         } else {
                             Result.success("Серверная версия найдена (№ ${sc.number}, строк: ${sc.observations.orEmpty().size}), но слишком велика для локального кэша. Сверьте на сайте.")
                         }
                     }
                     "NOT_FOUND" -> {
-                        Result.success("Карточка не найдена на сервере. Локальные данные сохранены — можно повторить проверку позже.")
+                        if (resp.total != 0 || resp.items.isNotEmpty()) {
+                            return@withLock Result.failure(IllegalStateException("Сервер вернул противоречивый результат сверки. Локальные данные сохранены."))
+                        }
+                        if (lookupKey == null || current.serverId.isNotBlank() || current.number.isNotBlank() ||
+                            current.serverVersion.isNotBlank() || current.deletionMark || current.conflictJson.isNotBlank()
+                        ) {
+                            return@withLock Result.success("Серверная карточка не найдена. Локальные данные сохранены. Сверьте её в 1С.")
+                        }
+                        updateReconciledCard(current, expectedOwner, expectedToken) {
+                            it.copy(
+                                externalId = lookupKey,
+                                syncState = CardSyncState.FINISHED.name,
+                                lifecycle = CardLifecycle.COMPLETED.name,
+                                lastError = "",
+                            )
+                        }.map { "Карточка не найдена на сервере. Нажмите «Отправить» в журнале." }
                     }
                     "AMBIGUOUS" -> {
                         Result.failure(IllegalStateException("На сервере найдено несколько карточек с таким ключом. Сверьте в 1С."))
@@ -1339,6 +1368,26 @@ class RuBirdsRepository(
     }
 
     // -------------------------------------------------------------------------
+    private suspend fun updateReconciledCard(
+        snapshot: CardEntity,
+        owner: String,
+        token: Long,
+        transform: (CardEntity) -> CardEntity,
+    ): Result<Unit> = db.withTransaction {
+        if (!isSameActiveSession(owner, token) ||
+            cardDao.getCardWithDetails(snapshot.localId)?.card != snapshot ||
+            editSessionDao.hasAnySessionForCard(snapshot.localId)
+        ) {
+            return@withTransaction Result.failure(IllegalStateException("Карточка или сессия изменилась. Выполните сверку заново."))
+        }
+        val updated = transform(snapshot)
+        if (updated.serverId.isBlank() && cardDao.externalIdTaken(updated.externalId, snapshot.localId)) {
+            return@withTransaction Result.failure(IllegalStateException("Локальные карточки имеют одинаковый ключ. Сверьте их в 1С."))
+        }
+        cardDao.upsertCard(updated)
+        Result.success(Unit)
+    }
+
     // Stage 4 (4.0.51): Isolated working copy for editing completed cards
     // -------------------------------------------------------------------------
 
@@ -1947,6 +1996,85 @@ class RuBirdsRepository(
         last.copy(count = last.count + delta)
     }
 
+    /**
+     * Safely replaces the count of a specific observation row inside a transaction.
+     * Returns confirmed previous/new counts or null if disallowed / row missing.
+     */
+    suspend fun voiceObservations(cardId: String): List<ObservationEntity> =
+        cardDao.getCardWithDetails(cardId)?.observations.orEmpty()
+
+    suspend fun replaceVoiceSpecies(
+        cardId: String,
+        localObsId: String,
+        expectedTaxon: String,
+        expectedCount: Int,
+        taxon: TaxonEntity,
+    ): ObservationEntity? = db.withTransaction {
+        if (!taxon.isSpecies || taxon.isFolder) return@withTransaction null
+        val bundle = cardDao.getCardWithDetails(cardId) ?: return@withTransaction null
+        if (!CardPolicy.check(bundle.card, CardOperation.VOICE_INPUT, LocalDate.now()).isAllowed) return@withTransaction null
+        val row = bundle.observations.firstOrNull {
+            it.localObsId == localObsId && it.taxonCode == expectedTaxon && it.count == expectedCount
+        } ?: return@withTransaction null
+        val updated = row.copy(taxonCode = taxon.code, ruName = taxon.ru, latName = taxon.lat)
+        cardDao.upsertObservation(updated)
+        touchCardModified(bundle.card)
+        updated
+    }
+
+    suspend fun replaceObservationCountConfirmed(
+        cardId: String,
+        localObsId: String,
+        newCount: Int,
+        today: LocalDate = LocalDate.now(),
+    ): Pair<ObservationEntity, Int>? = db.withTransaction {
+        if (newCount !in 1..Int.MAX_VALUE) return@withTransaction null
+        val bundle = cardDao.getCardWithDetails(cardId) ?: return@withTransaction null
+        if (!CardPolicy.check(bundle.card, CardOperation.VOICE_INPUT, today).isAllowed) return@withTransaction null
+        val row = bundle.observations.firstOrNull { it.localObsId == localObsId } ?: return@withTransaction null
+        val prev = row.count
+        val updated = row.copy(count = newCount)
+        cardDao.upsertObservation(updated)
+        touchCardModified(bundle.card)
+        updated to prev
+    }
+
+    /**
+     * Safely undoes a single [VoiceOperationRecord] inside a transaction.
+     * Protects unrelated manual edits: if the observation's current count no longer matches [expectedNewCount],
+     * the undo is skipped and returns false.
+     */
+    suspend fun undoVoiceRecord(
+        cardId: String,
+        localObsId: String,
+        taxonCode: String,
+        previousCount: Int,
+        expectedNewCount: Int,
+        today: LocalDate = LocalDate.now(),
+        previousTaxonCode: String = "",
+        previousTaxonRu: String = "",
+        previousTaxonLat: String = "",
+    ): Boolean = db.withTransaction {
+        val bundle = cardDao.getCardWithDetails(cardId) ?: return@withTransaction false
+        if (!CardPolicy.check(bundle.card, CardOperation.VOICE_INPUT, today).isAllowed) return@withTransaction false
+        val row = (if (localObsId.isNotEmpty()) bundle.observations.firstOrNull { it.localObsId == localObsId }
+            else bundle.observations.lastOrNull { it.taxonCode == taxonCode })
+            ?: return@withTransaction false
+        if (row.taxonCode != taxonCode || row.count != expectedNewCount) return@withTransaction false
+        if (previousTaxonCode.isNotBlank()) {
+            cardDao.upsertObservation(row.copy(taxonCode = previousTaxonCode, ruName = previousTaxonRu, latName = previousTaxonLat))
+        } else if (previousCount <= 0) {
+            if (!CardPolicy.check(bundle.card, CardOperation.DELETE_OBSERVATION, today, bundle.observations.size).isAllowed) {
+                return@withTransaction false
+            }
+            cardDao.deleteObservation(row.localObsId)
+        } else {
+            cardDao.upsertObservation(row.copy(count = previousCount))
+        }
+        touchCardModified(bundle.card)
+        true
+    }
+
     suspend fun incrementPoint(
         obs: ObservationEntity,
         today: LocalDate = LocalDate.now(),
@@ -1973,9 +2101,13 @@ class RuBirdsRepository(
         allowRetrospectiveEdit: Boolean = false,
         coordinateSource: CoordinateSource = CoordinateSource.UNKNOWN,
         copiedFromObsId: String? = null,
+        voiceInput: Boolean = false,
     ): AddObservationResult = db.withTransaction {
         val bundle = cardDao.getCardWithDetails(cardLocalId)
             ?: return@withTransaction AddObservationResult.Denied("Карточка не найдена.")
+        if (voiceInput && !CardPolicy.check(bundle.card, CardOperation.VOICE_INPUT, today).isAllowed) {
+            return@withTransaction AddObservationResult.Denied("Голосовая карточка закрыта.")
+        }
         val isCompleted = CardPolicy.isCompletedCard(bundle.card, today)
         val op = if (isCompleted || allowRetrospectiveEdit) {
             CardOperation.RETROSPECTIVE_ADD_SPECIES
@@ -2427,6 +2559,24 @@ class RuBirdsRepository(
     suspend fun fetchSpeciesInfo(taxonCode: String): Result<SpeciesInfoDataDto> = withContext(Dispatchers.IO) {
         runCatching { api.getSpeciesInfo(taxonCode.filterNot { it.isWhitespace() }).also { check(it.ok) { "Сервер отклонил запрос" } }.data }
     }
+}
+
+private val onecWriteErrorId = Regex(
+    "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+)
+
+internal fun uncertainWriteMessage(status: Int?, error: ApiErrorDto?, failure: Throwable): String {
+    val detail = when {
+        status == 500 && error?.errorCode == "SAVE_ERROR" -> {
+            val incident = onecWriteErrorId.find(error.error)?.value
+            "1С сообщила об ошибке записи" + (incident?.let { " (код $it)" } ?: " (HTTP 500)")
+        }
+        status != null -> "Сервер вернул HTTP $status"
+        failure is java.net.SocketTimeoutException -> "Истекло время ожидания подтверждения"
+        failure is java.io.EOFException || failure is java.net.ProtocolException -> "Получен неполный ответ сервера"
+        else -> "Подтверждение записи не получено"
+    }
+    return "$detail. Карточка сохранена на телефоне. Нажмите «Проверить отправку»."
 }
 
 internal fun parseConflict(card: CardEntity, raw: String): ServerCardDto? = runCatching {

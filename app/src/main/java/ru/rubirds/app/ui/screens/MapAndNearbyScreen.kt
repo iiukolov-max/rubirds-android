@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -24,6 +25,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -32,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import coil.compose.AsyncImage
+import ru.rubirds.app.BuildConfig
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.BoundingBox
@@ -60,7 +64,7 @@ import ru.rubirds.app.util.LatLon
 import ru.rubirds.app.util.TextNormalize
 import java.util.Locale
 
-private enum class NearbyDrawerMode { COLLAPSED, SPECIES, HOTSPOTS, DETAIL }
+private enum class NearbyDrawerMode { COLLAPSED, SPECIES, HOTSPOTS, DETAIL, CLUSTER }
 
 @Composable
 fun MapAndNearbyScreen(
@@ -101,16 +105,69 @@ fun MapAndNearbyScreen(
     val activeRegionName = localRegionName.ifBlank {
         regions.firstOrNull { it.code == localRegionCode }?.name ?: regionName
     }
-    var drawerMode by remember { mutableStateOf(NearbyDrawerMode.COLLAPSED) }
-    var drawerReturnMode by remember { mutableStateOf(NearbyDrawerMode.SPECIES) }
+    var drawerMode by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(NearbyDrawerMode.COLLAPSED) }
+    var sheetHeightState by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SheetHeightState.COLLAPSED) }
+    var drawerReturnMode by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(NearbyDrawerMode.SPECIES) }
     var detailCenterLatLon by remember { mutableStateOf<LatLon?>(null) }
-    androidx.activity.compose.BackHandler(enabled = drawerMode != NearbyDrawerMode.COLLAPSED) {
-        if (drawerMode == NearbyDrawerMode.DETAIL) {
-            onClearNearbyObs()
-            detailCenterLatLon = null
-            drawerMode = drawerReturnMode
-        } else {
+    var selectedCluster by remember { mutableStateOf<SelectedClusterInfo?>(null) }
+    var clusterSheetLevel by remember { mutableStateOf<ClusterSheetLevel>(ClusterSheetLevel.SpeciesList) }
+    var clusterAutoSkipped by remember { mutableStateOf(false) }
+    var clusterBaseItems by remember { mutableStateOf<List<NearbyObservationItemDto>>(emptyList()) }
+    var clusterBaseTotal by remember { mutableStateOf(0) }
+    var clusterBaseHasMore by remember { mutableStateOf(false) }
+    var clusterIsSpeciesSubquery by remember { mutableStateOf(false) }
+    var lastZoomedClusterKey by remember { mutableStateOf<String?>(null) }
+    var lastZoomedClusterCount by remember { mutableStateOf(0) }
+    var savedMapLat by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Double?>(null) }
+    var savedMapLon by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Double?>(null) }
+    var savedMapZoom by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Double?>(null) }
+    val clusterSpeciesListState = rememberLazyListState()
+    val clusterObsListState = rememberLazyListState()
+    val nearbySpeciesListState = rememberLazyListState()
+
+    fun closeClusterSheet() {
+        selectedCluster = null
+        clusterSheetLevel = ClusterSheetLevel.SpeciesList
+        clusterAutoSkipped = false
+        clusterBaseItems = emptyList()
+        clusterBaseTotal = 0
+        clusterBaseHasMore = false
+        clusterIsSpeciesSubquery = false
+        detailCenterLatLon = null
+        onClearNearbyObs()
+        drawerMode = NearbyDrawerMode.COLLAPSED
+        sheetHeightState = SheetHeightState.COLLAPSED
+    }
+
+    // Prevent stale CLUSTER drawerMode after Activity recreation when selectedCluster is null
+    LaunchedEffect(drawerMode, selectedCluster) {
+        if (drawerMode == NearbyDrawerMode.CLUSTER && selectedCluster == null) {
             drawerMode = NearbyDrawerMode.COLLAPSED
+            sheetHeightState = SheetHeightState.COLLAPSED
+        }
+    }
+
+    androidx.activity.compose.BackHandler(enabled = drawerMode != NearbyDrawerMode.COLLAPSED || selectedCluster != null) {
+        when (drawerMode) {
+            NearbyDrawerMode.CLUSTER -> {
+                val prev = navigateClusterSheetBack(clusterSheetLevel)
+                if (prev != null) {
+                    clusterSheetLevel = prev
+                } else {
+                    closeClusterSheet()
+                }
+            }
+            NearbyDrawerMode.DETAIL -> {
+                onClearNearbyObs()
+                detailCenterLatLon = null
+                selectedCluster = null
+                drawerMode = drawerReturnMode
+                sheetHeightState = if (drawerReturnMode == NearbyDrawerMode.COLLAPSED) SheetHeightState.COLLAPSED else SheetHeightState.HALF
+            }
+            else -> {
+                drawerMode = NearbyDrawerMode.COLLAPSED
+                sheetHeightState = SheetHeightState.COLLAPSED
+            }
         }
     }
     var selectedCode by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
@@ -183,7 +240,7 @@ fun MapAndNearbyScreen(
     val effectiveCenterLat = nearbyState.effectiveCenterLat
     val effectiveCenterLon = nearbyState.effectiveCenterLon
 
-    var initialLocationApplied by remember { mutableStateOf(false) }
+    var initialLocationApplied by remember { mutableStateOf(savedMapLat != null && savedMapLon != null) }
     LaunchedEffect(mapViewRef, effectiveCenterLat, effectiveCenterLon) {
         val map = mapViewRef ?: return@LaunchedEffect
         val lat = effectiveCenterLat ?: return@LaunchedEffect
@@ -240,12 +297,17 @@ fun MapAndNearbyScreen(
         }
     }
 
-    DisposableEffect(mapViewRef, selectedCode, period, goal, mapState.onlyMine, activeRegionName, drawerMode, effectiveCenterLat, effectiveCenterLon, nearbyState.radiusKm) {
+    DisposableEffect(mapViewRef, selectedCode, period, goal, mapState.onlyMine, activeRegionName, effectiveCenterLat, effectiveCenterLon, nearbyState.radiusKm) {
         val map = mapViewRef
         val refresh = Runnable {
             map?.boundingBox?.let { bb ->
-                if (map.width > 0 && bb.latNorth > bb.latSouth)
+                if (map.width > 0 && bb.latNorth > bb.latSouth) {
+                    val center = map.mapCenter
+                    savedMapLat = center.latitude
+                    savedMapLon = center.longitude
+                    savedMapZoom = map.zoomLevelDouble
                     onLoadMapBbox(bb.latSouth, bb.latNorth, bb.lonWest, bb.lonEast, selectedCode, from, goal?.name, period == -1, activeRegionName)
+                }
             }
         }
         fun schedule(): Boolean {
@@ -260,6 +322,73 @@ fun MapAndNearbyScreen(
         map?.addMapListener(listener)
         schedule()
         onDispose { map?.removeMapListener(listener); map?.removeCallbacks(refresh) }
+    }
+
+    // Keep cluster species groups in sync with loaded cluster observations & active filters
+    val clusterSpeciesGroups = remember(clusterBaseItems, species, hybridKeys, selectedCode) {
+        buildClusterSpeciesGroups(
+            observations = clusterBaseItems,
+            catalogSpecies = species,
+            hybridKeys = hybridKeys,
+            selectedTaxonCode = selectedCode,
+        )
+    }
+    LaunchedEffect(nearbyObsState.items, nearbyObsState.total, nearbyObsState.hasMore, nearbyObsState.loading, nearbyObsState.error, drawerMode, clusterSheetLevel, clusterIsSpeciesSubquery) {
+        if (drawerMode != NearbyDrawerMode.CLUSTER || clusterIsSpeciesSubquery) return@LaunchedEffect
+        if (clusterSheetLevel == ClusterSheetLevel.SpeciesList || clusterSheetLevel == ClusterSheetLevel.AllObservations) {
+            if (!nearbyObsState.loading && nearbyObsState.error.isBlank()) {
+                clusterBaseItems = nearbyObsState.items
+                clusterBaseTotal = nearbyObsState.total
+                clusterBaseHasMore = nearbyObsState.hasMore
+                val groups = buildClusterSpeciesGroups(nearbyObsState.items, species, hybridKeys, selectedCode)
+                if (groups.isEmpty() && nearbyObsState.total == 0) {
+                    closeClusterSheet()
+                } else if (!clusterAutoSkipped && clusterSheetLevel == ClusterSheetLevel.SpeciesList && groups.size == 1 && !nearbyObsState.hasMore) {
+                    clusterAutoSkipped = true
+                    clusterSheetLevel = initialClusterSheetLevel(groups)
+                }
+            }
+        }
+    }
+
+    fun loadClusterBaseQuery(cl: SelectedClusterInfo) {
+        val qLat = effectiveCenterLat ?: cl.centerLat
+        val qLon = effectiveCenterLon ?: cl.centerLon
+        val b = cl.bounds
+        clusterIsSpeciesSubquery = false
+        onLoadNearbyObs(
+            "Наблюдения в точке",
+            "",
+            emptyList(),
+            qLat,
+            qLon,
+            nearbyState.radiusKm,
+            nearbyState.days,
+            nearbyState.seasonMode,
+            mapState.onlyMine,
+            selectedCode.ifBlank { null },
+            if (mapState.onlyMine) null else goal?.name,
+            activeRegionName.ifBlank { null },
+            b?.s ?: cl.centerLat,
+            b?.n ?: cl.centerLat,
+            b?.w ?: cl.centerLon,
+            b?.e ?: cl.centerLon,
+        )
+    }
+
+    // Refresh open cluster sheet when filters change so counters and list never go stale
+    var lastClusterFilterSig by remember { mutableStateOf("") }
+    val currentClusterFilterSig = "$period|${nearbyState.radiusKm}|$selectedCode|${goal?.name}|${mapState.onlyMine}|$activeRegionName"
+    LaunchedEffect(currentClusterFilterSig) {
+        val changed = lastClusterFilterSig.isNotEmpty() && lastClusterFilterSig != currentClusterFilterSig
+        lastClusterFilterSig = currentClusterFilterSig
+        if (!changed) return@LaunchedEffect
+        lastZoomedClusterKey = null
+        val cl = selectedCluster ?: return@LaunchedEffect
+        if (drawerMode != NearbyDrawerMode.CLUSTER) return@LaunchedEffect
+        clusterAutoSkipped = false
+        clusterSheetLevel = ClusterSheetLevel.SpeciesList
+        loadClusterBaseQuery(cl)
     }
 
     Column(
@@ -325,7 +454,20 @@ fun MapAndNearbyScreen(
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
                         )
-                        Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp))
+                        if (selectedCode.isNotBlank()) {
+                            IconButton(
+                                onClick = { selectedCode = "" },
+                                modifier = Modifier.size(22.dp),
+                            ) {
+                                Icon(
+                                    Icons.Default.Close,
+                                    contentDescription = "Снять фильтр вида",
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
+                        } else {
+                            Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp))
+                        }
                     }
                 }
 
@@ -345,11 +487,27 @@ fun MapAndNearbyScreen(
         }
         Divider(color = BirdBrand.DividerGray, thickness = 0.75.dp)
 
+        val effectiveSheetHeight = when {
+            drawerMode == NearbyDrawerMode.COLLAPSED -> SheetHeightState.COLLAPSED
+            sheetHeightState == SheetHeightState.COLLAPSED && drawerMode != NearbyDrawerMode.CLUSTER -> SheetHeightState.HALF
+            else -> sheetHeightState
+        }
+        val mapWeight = when (effectiveSheetHeight) {
+            SheetHeightState.COLLAPSED -> 1f
+            SheetHeightState.HALF -> 0.50f
+            SheetHeightState.EXPANDED -> 0.30f
+        }
+        val drawerWeight = when (effectiveSheetHeight) {
+            SheetHeightState.COLLAPSED -> 0f
+            SheetHeightState.HALF -> 0.50f
+            SheetHeightState.EXPANDED -> 0.70f
+        }
+
         // Interactive Map
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(if (drawerMode == NearbyDrawerMode.COLLAPSED) 1f else 0.40f)
+                .weight(mapWeight)
                 .clipToBounds(),
         ) {
             AndroidView(
@@ -362,8 +520,15 @@ fun MapAndNearbyScreen(
                         minZoomLevel = 3.0
                         maxZoomLevel = 19.0
                         setMultiTouchControls(true)
-                        val start = effectiveCenterLat?.let { lat -> effectiveCenterLon?.let { LatLon(lat, it) } } ?: currentGps ?: LatLon(55.7558, 37.6173)
-                        controller.setZoom(12.0)
+                        val startLat = savedMapLat
+                        val startLon = savedMapLon
+                        val start = if (startLat != null && startLon != null) {
+                            LatLon(startLat, startLon)
+                        } else {
+                            effectiveCenterLat?.let { lat -> effectiveCenterLon?.let { LatLon(lat, it) } }
+                                ?: currentGps ?: LatLon(55.7558, 37.6173)
+                        }
+                        controller.setZoom(savedMapZoom ?: 12.0)
                         controller.setCenter(GeoPoint(start.lat, start.lon))
                         mapViewRef = this
                     }
@@ -396,57 +561,117 @@ fun MapAndNearbyScreen(
 
                     // Task 12: disable taps on stale map points/clusters when filters changed
                     if (filteredMapPoints.isNotEmpty() && mapState.filterTaxonCode == selectedCode && !isNearbySnapshotStale) {
-                        mv.overlays.add(BirdLayer(filteredMapPoints) { hit ->
+                        mv.overlays.add(BirdLayer(filteredMapPoints, selectedClusterKey = selectedCluster?.key) { hit ->
                             val qLat = effectiveCenterLat ?: hit.center.latitude
                             val qLon = effectiveCenterLon ?: hit.center.longitude
                             val b = hit.bounds
-                            val separable = isClusterSeparable(b, hit.count)
-                            // D3: separable cluster zooms ONLY without simultaneously opening detail panel
-                            if (separable && b != null) {
-                                val padLat = ((b.n - b.s) * 0.22).coerceAtLeast(0.002)
-                                val padLon = ((b.e - b.w) * 0.22).coerceAtLeast(0.002)
-                                val targetBox = BoundingBox(
-                                    (b.n + padLat).coerceAtMost(85.0),
-                                    (b.e + padLon).coerceAtMost(180.0),
-                                    (b.s - padLat).coerceAtLeast(-85.0),
-                                    (b.w - padLon).coerceAtLeast(-180.0),
-                                )
-                                mv.zoomToBoundingBox(targetBox, true, (36 * mv.resources.displayMetrics.density).toInt())
-                                return@BirdLayer
-                            }
-                            if (drawerMode != NearbyDrawerMode.DETAIL) {
-                                drawerReturnMode = drawerMode
-                            }
-                            detailCenterLatLon = LatLon(hit.center.latitude, hit.center.longitude)
-                            val dtText = formatRelativeBirdDate(hit.date)
-                            val titleText = if (hit.count == 1 && hit.names.size == 1) {
-                                hit.names.first()
-                            } else {
-                                "Встреч в группе: ${hit.count}"
-                            }
-                            val subText = listOfNotNull(
-                                if (hit.speciesCount > 0) "видов: ${hit.speciesCount}" else null,
-                                dtText.takeIf { it.isNotBlank() }?.let { "последняя: $it" },
-                            ).joinToString(" · ")
-                            onLoadNearbyObs(
-                                titleText,
-                                subText,
-                                hit.names.take(12),
-                                qLat,
-                                qLon,
-                                nearbyState.radiusKm,
-                                nearbyState.days,
-                                nearbyState.seasonMode,
-                                mapState.onlyMine,
-                                selectedCode.ifBlank { null },
-                                goal?.name,
-                                activeRegionName.ifBlank { null },
-                                b?.s ?: hit.center.latitude,
-                                b?.n ?: hit.center.latitude,
-                                b?.w ?: hit.center.longitude,
-                                b?.e ?: hit.center.longitude,
+                            val sameAsLastZoom = (lastZoomedClusterKey == hit.selectionKey && lastZoomedClusterCount == hit.count)
+                            val decision = decideClusterTapAction(
+                                count = hit.count,
+                                bounds = b,
+                                currentZoom = mv.zoomLevelDouble,
+                                maxSplitZoom = CLUSTER_MAX_SPLIT_ZOOM,
+                                subPointCount = hit.subPointCount,
+                                sameClusterAsLastZoomTap = sameAsLastZoom,
                             )
-                            drawerMode = NearbyDrawerMode.DETAIL
+                            when (decision.action) {
+                                ClusterTapActionType.ZOOM_TO_SPLIT -> {
+                                    lastZoomedClusterKey = hit.selectionKey
+                                    lastZoomedClusterCount = hit.count
+                                    val targetZoom = decision.targetZoom ?: (mv.zoomLevelDouble + 1.5).coerceAtMost(CLUSTER_MAX_SPLIT_ZOOM)
+                                    mv.controller.animateTo(hit.center, targetZoom, 380L)
+                                    return@BirdLayer
+                                }
+                                ClusterTapActionType.OPEN_SINGLE -> {
+                                    lastZoomedClusterKey = null
+                                    selectedCluster = SelectedClusterInfo(
+                                        key = hit.selectionKey,
+                                        centerLat = hit.center.latitude,
+                                        centerLon = hit.center.longitude,
+                                        count = hit.count,
+                                        speciesCount = hit.speciesCount,
+                                        lastDate = hit.date,
+                                        names = hit.names,
+                                        bounds = b,
+                                    )
+                                    if (drawerMode != NearbyDrawerMode.DETAIL && drawerMode != NearbyDrawerMode.CLUSTER) {
+                                        drawerReturnMode = drawerMode
+                                    }
+                                    detailCenterLatLon = LatLon(hit.center.latitude, hit.center.longitude)
+                                    mv.controller.animateTo(hit.center)
+                                    val dtText = formatRelativeBirdDate(hit.date)
+                                    val titleText = hit.names.firstOrNull()?.ifBlank { null } ?: "Наблюдение"
+                                    val subText = dtText.takeIf { it.isNotBlank() }?.let { "дата: $it" }.orEmpty()
+                                    onLoadNearbyObs(
+                                        titleText,
+                                        subText,
+                                        emptyList(),
+                                        qLat,
+                                        qLon,
+                                        nearbyState.radiusKm,
+                                        nearbyState.days,
+                                        nearbyState.seasonMode,
+                                        mapState.onlyMine,
+                                        selectedCode.ifBlank { null },
+                                        if (mapState.onlyMine) null else goal?.name,
+                                        activeRegionName.ifBlank { null },
+                                        b?.s ?: hit.center.latitude,
+                                        b?.n ?: hit.center.latitude,
+                                        b?.w ?: hit.center.longitude,
+                                        b?.e ?: hit.center.longitude,
+                                    )
+                                    drawerMode = NearbyDrawerMode.DETAIL
+                                    sheetHeightState = SheetHeightState.HALF
+                                }
+                                ClusterTapActionType.OPEN_CLUSTER_SHEET -> {
+                                    lastZoomedClusterKey = null
+                                    // Repeated tap on the already selected cluster: keep panel without duplicating/reloading
+                                    if (selectedCluster?.key == hit.selectionKey && drawerMode == NearbyDrawerMode.CLUSTER) {
+                                        if (sheetHeightState == SheetHeightState.COLLAPSED) {
+                                            sheetHeightState = SheetHeightState.HALF
+                                        }
+                                        return@BirdLayer
+                                    }
+                                    selectedCluster = SelectedClusterInfo(
+                                        key = hit.selectionKey,
+                                        centerLat = hit.center.latitude,
+                                        centerLon = hit.center.longitude,
+                                        count = hit.count,
+                                        speciesCount = hit.speciesCount,
+                                        lastDate = hit.date,
+                                        names = hit.names,
+                                        bounds = b,
+                                    )
+                                    clusterSheetLevel = ClusterSheetLevel.SpeciesList
+                                    clusterAutoSkipped = false
+                                    clusterBaseItems = emptyList()
+                                    clusterBaseTotal = hit.count
+                                    clusterBaseHasMore = false
+                                    clusterIsSpeciesSubquery = false
+                                    detailCenterLatLon = LatLon(hit.center.latitude, hit.center.longitude)
+                                    mv.controller.animateTo(hit.center)
+                                    onLoadNearbyObs(
+                                        "Наблюдения в точке",
+                                        "",
+                                        emptyList(),
+                                        qLat,
+                                        qLon,
+                                        nearbyState.radiusKm,
+                                        nearbyState.days,
+                                        nearbyState.seasonMode,
+                                        mapState.onlyMine,
+                                        selectedCode.ifBlank { null },
+                                        if (mapState.onlyMine) null else goal?.name,
+                                        activeRegionName.ifBlank { null },
+                                        b?.s ?: hit.center.latitude,
+                                        b?.n ?: hit.center.latitude,
+                                        b?.w ?: hit.center.longitude,
+                                        b?.e ?: hit.center.longitude,
+                                    )
+                                    drawerMode = NearbyDrawerMode.CLUSTER
+                                    sheetHeightState = SheetHeightState.HALF
+                                }
+                            }
                         })
                     }
                     for ((hs, hsRows) in places) {
@@ -491,7 +716,9 @@ fun MapAndNearbyScreen(
                                 null,
                                 null,
                             )
+                            selectedCluster = null
                             drawerMode = NearbyDrawerMode.DETAIL
+                            sheetHeightState = SheetHeightState.HALF
                             true
                         }
                         mv.overlays.add(hm)
@@ -518,7 +745,13 @@ fun MapAndNearbyScreen(
 
                     mv.overlays.add(
                         MapEventsOverlay(object : MapEventsReceiver {
-                            override fun singleTapConfirmedHelper(p: GeoPoint?): Boolean = false
+                            override fun singleTapConfirmedHelper(p: GeoPoint?): Boolean {
+                                if (drawerMode == NearbyDrawerMode.CLUSTER || selectedCluster != null) {
+                                    closeClusterSheet()
+                                    return true
+                                }
+                                return false
+                            }
                             override fun longPressHelper(p: GeoPoint?): Boolean {
                                 if (p != null) {
                                     mv.controller.animateTo(p)
@@ -576,7 +809,9 @@ fun MapAndNearbyScreen(
                         initialLocationApplied = true
                         onRefreshNearby(center.latitude, center.longitude, nearbyState.radiusKm,
                             nearbyState.days, nearbyState.seasonMode, activeRegionName, mapState.onlyMine, true)
+                        selectedCluster = null
                         drawerMode = NearbyDrawerMode.SPECIES
+                        sheetHeightState = SheetHeightState.HALF
                     },
                     colors = ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.surface),
                     shape = RoundedCornerShape(16.dp),
@@ -614,14 +849,14 @@ fun MapAndNearbyScreen(
             }
         }
 
-        // Bottom rounded drawer: Nearby Lifers & Hotspots
+        // Bottom rounded drawer: Cluster / Detail / Nearby Species & Hotspots
         Surface(
             shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
             color = MaterialTheme.colorScheme.surface,
             shadowElevation = 8.dp,
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (drawerMode == NearbyDrawerMode.COLLAPSED) Modifier else Modifier.weight(0.60f)),
+                .then(if (drawerWeight <= 0f) Modifier else Modifier.weight(drawerWeight)),
         ) {
             Column(
                 modifier = Modifier
@@ -629,32 +864,58 @@ fun MapAndNearbyScreen(
                     .navigationBarsPadding()
                     .padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 12.dp),
             ) {
-                // Visual drag handle + swipe up/down gesture so it is obvious the panel can be expanded
+                // Visual drag handle + 3-state vertical swipe (COLLAPSED <-> HALF <-> EXPANDED)
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .pointerInput(drawerMode) {
-                            detectVerticalDragGestures { _, dragAmount ->
-                                if (dragAmount < -14f && drawerMode == NearbyDrawerMode.COLLAPSED) {
-                                    drawerMode = NearbyDrawerMode.SPECIES
-                                } else if (dragAmount > 14f && drawerMode != NearbyDrawerMode.COLLAPSED) {
-                                    if (drawerMode == NearbyDrawerMode.DETAIL) {
-                                        onClearNearbyObs()
-                                        detailCenterLatLon = null
+                        .pointerInput(drawerMode, sheetHeightState) {
+                            var dragAcc = 0f
+                            var steppedInGesture = false
+                            detectVerticalDragGestures(
+                                onDragEnd = { dragAcc = 0f; steppedInGesture = false },
+                                onDragCancel = { dragAcc = 0f; steppedInGesture = false },
+                            ) { _, dragAmount ->
+                                if (steppedInGesture) return@detectVerticalDragGestures
+                                dragAcc += dragAmount
+                                if (dragAcc < -36f) {
+                                    steppedInGesture = true
+                                    dragAcc = 0f
+                                    if (sheetHeightState == SheetHeightState.COLLAPSED && drawerMode == NearbyDrawerMode.COLLAPSED) {
+                                        drawerMode = NearbyDrawerMode.SPECIES
                                     }
-                                    drawerMode = NearbyDrawerMode.COLLAPSED
+                                    sheetHeightState = stepSheetHeightUp(sheetHeightState)
+                                } else if (dragAcc > 36f) {
+                                    steppedInGesture = true
+                                    dragAcc = 0f
+                                    val next = stepSheetHeightDown(sheetHeightState)
+                                    sheetHeightState = next
+                                    if (next == SheetHeightState.COLLAPSED && drawerMode != NearbyDrawerMode.CLUSTER) {
+                                        if (drawerMode == NearbyDrawerMode.DETAIL) {
+                                            onClearNearbyObs()
+                                            detailCenterLatLon = null
+                                            selectedCluster = null
+                                        }
+                                        drawerMode = NearbyDrawerMode.COLLAPSED
+                                    }
                                 }
                             }
                         }
                         .clickable {
-                            if (drawerMode == NearbyDrawerMode.COLLAPSED) {
-                                drawerMode = NearbyDrawerMode.SPECIES
+                            if (sheetHeightState == SheetHeightState.COLLAPSED) {
+                                if (drawerMode == NearbyDrawerMode.COLLAPSED) {
+                                    drawerMode = NearbyDrawerMode.SPECIES
+                                }
+                                sheetHeightState = SheetHeightState.HALF
                             } else {
                                 if (drawerMode == NearbyDrawerMode.DETAIL) {
                                     onClearNearbyObs()
                                     detailCenterLatLon = null
+                                    selectedCluster = null
                                 }
-                                drawerMode = NearbyDrawerMode.COLLAPSED
+                                if (drawerMode != NearbyDrawerMode.CLUSTER) {
+                                    drawerMode = NearbyDrawerMode.COLLAPSED
+                                }
+                                sheetHeightState = SheetHeightState.COLLAPSED
                             }
                         }
                         .padding(top = 2.dp, bottom = 8.dp),
@@ -668,7 +929,319 @@ fun MapAndNearbyScreen(
                             .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)),
                     )
                 }
-                if (drawerMode == NearbyDrawerMode.DETAIL) {
+                val activeCluster = selectedCluster
+                if (drawerMode == NearbyDrawerMode.CLUSTER && activeCluster != null) {
+                    val cl = activeCluster
+                    val level = clusterSheetLevel
+                    val effectiveObsTotal = if (clusterBaseTotal > 0) clusterBaseTotal else cl.count
+                    val effectiveSpeciesTotal = if (clusterSpeciesGroups.isNotEmpty()) {
+                        maxOf(clusterSpeciesGroups.size, if (clusterBaseHasMore) cl.speciesCount else clusterSpeciesGroups.size)
+                    } else cl.speciesCount
+
+                    // Cluster sheet header
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                sheetHeightState = if (sheetHeightState == SheetHeightState.COLLAPSED) {
+                                    SheetHeightState.HALF
+                                } else {
+                                    SheetHeightState.COLLAPSED
+                                }
+                            },
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        val backTarget = navigateClusterSheetBack(level)
+                        if (backTarget != null) {
+                            IconButton(onClick = { clusterSheetLevel = backTarget }) {
+                                Icon(Icons.Default.ArrowBack, contentDescription = "Назад")
+                            }
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            val hdrTitle = when (level) {
+                                ClusterSheetLevel.SpeciesList -> "Наблюдения в точке"
+                                ClusterSheetLevel.AllObservations -> "Все наблюдения в точке"
+                                is ClusterSheetLevel.SpeciesObservations -> level.ruName.ifBlank { "Наблюдения вида" }
+                            }
+                            Text(
+                                hdrTitle,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            val hdrSub = when (level) {
+                                ClusterSheetLevel.SpeciesList, ClusterSheetLevel.AllObservations -> {
+                                    listOfNotNull(
+                                        if (effectiveSpeciesTotal > 0) formatSpeciesCountRussian(effectiveSpeciesTotal) else null,
+                                        if (effectiveObsTotal > 0) formatObservationsCountRussian(effectiveObsTotal) else null,
+                                    ).joinToString(" · ")
+                                }
+                                is ClusterSheetLevel.SpeciesObservations -> {
+                                    val spCnt = if (clusterBaseHasMore && nearbyObsState.total > 0 && !nearbyObsState.loading) {
+                                        nearbyObsState.total
+                                    } else {
+                                        clusterBaseItems.count { speciesKey(it.taxonCode) == speciesKey(level.taxonCode) }
+                                    }
+                                    listOfNotNull(
+                                        level.latName.takeIf { it.isNotBlank() },
+                                        if (spCnt > 0) formatObservationsCountRussian(spCnt) else null,
+                                    ).joinToString(" · ")
+                                }
+                            }
+                            if (hdrSub.isNotBlank()) {
+                                Text(
+                                    hdrSub,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                        IconButton(onClick = { closeClusterSheet() }) {
+                            Icon(Icons.Default.Close, contentDescription = "Закрыть")
+                        }
+                    }
+
+                    if (sheetHeightState != SheetHeightState.COLLAPSED) {
+                        if (nearbyObsState.loading && clusterBaseItems.isEmpty()) {
+                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
+                        } else if (nearbyObsState.error.isNotBlank()) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Text(
+                                    nearbyObsState.error,
+                                    color = MaterialTheme.colorScheme.error,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                TextButton(onClick = {
+                                    val qLat = effectiveCenterLat ?: cl.centerLat
+                                    val qLon = effectiveCenterLon ?: cl.centerLon
+                                    val b = cl.bounds
+                                    onLoadNearbyObs(
+                                        "Наблюдения в точке",
+                                        "",
+                                        emptyList(),
+                                        qLat,
+                                        qLon,
+                                        nearbyState.radiusKm,
+                                        nearbyState.days,
+                                        nearbyState.seasonMode,
+                                        mapState.onlyMine,
+                                        selectedCode.ifBlank { null },
+                                        if (mapState.onlyMine) null else goal?.name,
+                                        activeRegionName.ifBlank { null },
+                                        b?.s ?: cl.centerLat,
+                                        b?.n ?: cl.centerLat,
+                                        b?.w ?: cl.centerLon,
+                                        b?.e ?: cl.centerLon,
+                                    )
+                                }) {
+                                    Text("Повторить")
+                                }
+                            }
+                        }
+
+                        when (level) {
+                            ClusterSheetLevel.SpeciesList -> {
+                                LazyColumn(
+                                    state = clusterSpeciesListState,
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    contentPadding = PaddingValues(vertical = 4.dp),
+                                ) {
+                                    items(clusterSpeciesGroups, key = { speciesKey(it.taxonCode).ifEmpty { it.ruName.trim().lowercase() } }) { grp ->
+                                        ClusterSpeciesGroupRow(
+                                            group = grp,
+                                            onClick = {
+                                                clusterSheetLevel = ClusterSheetLevel.SpeciesObservations(
+                                                    taxonCode = grp.taxonCode,
+                                                    ruName = grp.ruName,
+                                                    latName = grp.latName,
+                                                    skippedSpeciesList = false,
+                                                )
+                                                if (clusterBaseHasMore && grp.taxonCode.isNotBlank()) {
+                                                    val qLat = effectiveCenterLat ?: cl.centerLat
+                                                    val qLon = effectiveCenterLon ?: cl.centerLon
+                                                    val b = cl.bounds
+                                                    clusterIsSpeciesSubquery = true
+                                                    onLoadNearbyObs(
+                                                        grp.ruName,
+                                                        grp.latName,
+                                                        emptyList(),
+                                                        qLat,
+                                                        qLon,
+                                                        nearbyState.radiusKm,
+                                                        nearbyState.days,
+                                                        nearbyState.seasonMode,
+                                                        mapState.onlyMine,
+                                                        grp.taxonCode,
+                                                        if (mapState.onlyMine) null else goal?.name,
+                                                        activeRegionName.ifBlank { null },
+                                                        b?.s ?: cl.centerLat,
+                                                        b?.n ?: cl.centerLat,
+                                                        b?.w ?: cl.centerLon,
+                                                        b?.e ?: cl.centerLon,
+                                                    )
+                                                }
+                                            },
+                                        )
+                                    }
+                                    if (clusterBaseHasMore) {
+                                        item(key = "__load_more_cluster__") {
+                                            Box(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
+                                                if (nearbyObsState.loadingMore) {
+                                                    CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
+                                                } else {
+                                                    TextButton(onClick = {
+                                                        if (clusterIsSpeciesSubquery) loadClusterBaseQuery(cl)
+                                                        else onLoadMoreNearbyObs()
+                                                    }) {
+                                                        Text("Загрузить ещё (${clusterBaseItems.size} из $clusterBaseTotal)")
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if (effectiveObsTotal > 0 && clusterSpeciesGroups.isNotEmpty()) {
+                                        item(key = "__show_all_obs__") {
+                                            OutlinedButton(
+                                                onClick = {
+                                                    clusterSheetLevel = ClusterSheetLevel.AllObservations
+                                                    if (clusterIsSpeciesSubquery) {
+                                                        loadClusterBaseQuery(cl)
+                                                    }
+                                                },
+                                                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                                                shape = RoundedCornerShape(12.dp),
+                                            ) {
+                                                Text("Показать все ${formatObservationsCountRussian(effectiveObsTotal)}")
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            is ClusterSheetLevel.SpeciesObservations -> {
+                                val spItems = remember(clusterBaseItems, nearbyObsState.items, clusterBaseHasMore, level.taxonCode, nearbyObsState.sort) {
+                                    val src = if (clusterBaseHasMore && nearbyObsState.items.isNotEmpty() &&
+                                        nearbyObsState.items.all { speciesKey(it.taxonCode) == speciesKey(level.taxonCode) }
+                                    ) {
+                                        nearbyObsState.items
+                                    } else {
+                                        clusterBaseItems.filter { speciesKey(it.taxonCode) == speciesKey(level.taxonCode) }
+                                    }
+                                    val dedup = src.distinctBy { it.id }
+                                    if (nearbyObsState.sort == "dist") dedup.sortedWith(compareBy<NearbyObservationItemDto> { it.distKm }.thenByDescending { it.date })
+                                    else dedup.sortedByDescending { it.date }
+                                }
+                                if (nearbyObsState.loading) {
+                                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp))
+                                }
+                                LazyColumn(
+                                    state = clusterObsListState,
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    contentPadding = PaddingValues(vertical = 4.dp),
+                                ) {
+                                    items(spItems, key = { it.id }) { obs ->
+                                        NearbyObservationRow(
+                                            obs = obs,
+                                            showSpeciesName = false,
+                                            onShowOnMap = {
+                                                mapViewRef?.controller?.animateTo(GeoPoint(obs.lat, obs.lon), maxOf(mapViewRef?.zoomLevelDouble ?: 15.0, 16.0), 400L)
+                                            },
+                                            onNavigate = {
+                                                val uri = Uri.parse("geo:${obs.lat},${obs.lon}?q=${obs.lat},${obs.lon}(${Uri.encode(obs.ru)})")
+                                                runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                                                    .onFailure {
+                                                        android.widget.Toast.makeText(ctx, "Нет приложения карт для маршрута", android.widget.Toast.LENGTH_SHORT).show()
+                                                    }
+                                            },
+                                            onOpenCard = {
+                                                if (obs.cardUrl.isNotBlank()) {
+                                                    runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(obs.cardUrl))) }
+                                                }
+                                            },
+                                        )
+                                    }
+                                    if (clusterBaseHasMore && nearbyObsState.hasMore) {
+                                        item(key = "__load_more_sp_obs__") {
+                                            Box(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
+                                                if (nearbyObsState.loadingMore) {
+                                                    CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                                                } else {
+                                                    OutlinedButton(onClick = onLoadMoreNearbyObs) {
+                                                        Text("Показать ещё (${spItems.size} из ${nearbyObsState.total})")
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            ClusterSheetLevel.AllObservations -> {
+                                val allClusterObs = remember(clusterBaseItems, hybridKeys, selectedCode) {
+                                    val filteredList = if (selectedCode.isNotBlank()) {
+                                        clusterBaseItems
+                                    } else {
+                                        clusterBaseItems.filterNot { isExcludedTaxonCode(it.taxonCode, hybridKeys) }
+                                    }
+                                    filteredList.distinctBy { it.id }.sortedByDescending { it.date }
+                                }
+                                LazyColumn(
+                                    state = clusterObsListState,
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    contentPadding = PaddingValues(vertical = 4.dp),
+                                ) {
+                                    items(allClusterObs, key = { it.id }) { obs ->
+                                        NearbyObservationRow(
+                                            obs = obs,
+                                            showSpeciesName = true,
+                                            onShowOnMap = {
+                                                mapViewRef?.controller?.animateTo(GeoPoint(obs.lat, obs.lon), maxOf(mapViewRef?.zoomLevelDouble ?: 15.0, 16.0), 400L)
+                                            },
+                                            onNavigate = {
+                                                val uri = Uri.parse("geo:${obs.lat},${obs.lon}?q=${obs.lat},${obs.lon}(${Uri.encode(obs.ru)})")
+                                                runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                                                    .onFailure {
+                                                        android.widget.Toast.makeText(ctx, "Нет приложения карт для маршрута", android.widget.Toast.LENGTH_SHORT).show()
+                                                    }
+                                            },
+                                            onOpenCard = {
+                                                if (obs.cardUrl.isNotBlank()) {
+                                                    runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(obs.cardUrl))) }
+                                                }
+                                            },
+                                        )
+                                    }
+                                    if (clusterBaseHasMore) {
+                                        item(key = "__load_more_all_obs__") {
+                                            Box(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
+                                                if (nearbyObsState.loadingMore) {
+                                                    CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                                                } else {
+                                                    OutlinedButton(onClick = {
+                                                        if (clusterIsSpeciesSubquery) loadClusterBaseQuery(cl)
+                                                        else onLoadMoreNearbyObs()
+                                                    }) {
+                                                        Text("Показать ещё (${allClusterObs.size} из $clusterBaseTotal)")
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else if (drawerMode == NearbyDrawerMode.DETAIL) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -677,7 +1250,9 @@ fun MapAndNearbyScreen(
                         IconButton(onClick = {
                             onClearNearbyObs()
                             detailCenterLatLon = null
+                            selectedCluster = null
                             drawerMode = drawerReturnMode
+                            sheetHeightState = if (drawerReturnMode == NearbyDrawerMode.COLLAPSED) SheetHeightState.COLLAPSED else SheetHeightState.HALF
                         }) {
                             Icon(Icons.Default.ArrowBack, contentDescription = "Назад")
                         }
@@ -706,17 +1281,12 @@ fun MapAndNearbyScreen(
                                 )
                             }
                         }
-                        detailCenterLatLon?.let { pt ->
-                            IconButton(onClick = {
-                                mapViewRef?.controller?.animateTo(GeoPoint(pt.lat, pt.lon), maxOf(mapViewRef?.zoomLevelDouble ?: 14.0, 14.5), 400L)
-                            }) {
-                                Icon(Icons.Default.MyLocation, contentDescription = "Показать на карте", tint = BirdBrand.ActionGreen)
-                            }
-                        }
                         IconButton(onClick = {
                             onClearNearbyObs()
                             detailCenterLatLon = null
+                            selectedCluster = null
                             drawerMode = NearbyDrawerMode.COLLAPSED
+                            sheetHeightState = SheetHeightState.COLLAPSED
                         }) {
                             Icon(Icons.Default.ExpandMore, contentDescription = "Свернуть")
                         }
@@ -788,9 +1358,6 @@ fun MapAndNearbyScreen(
                                 onShowOnMap = {
                                     mapViewRef?.controller?.animateTo(GeoPoint(obs.lat, obs.lon), maxOf(mapViewRef?.zoomLevelDouble ?: 15.0, 15.5), 400L)
                                 },
-                                onCopyCoords = {
-                                    ru.rubirds.app.util.ClipboardUtils.copyCoordinates(ctx, obs.lat, obs.lon)
-                                },
                                 onNavigate = {
                                     val uri = Uri.parse("geo:${obs.lat},${obs.lon}?q=${obs.lat},${obs.lon}(${Uri.encode(obs.ru)})")
                                     runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
@@ -823,17 +1390,37 @@ fun MapAndNearbyScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .pointerInput(drawerMode) {
-                            detectVerticalDragGestures { _, dragAmount ->
-                                if (dragAmount < -14f && drawerMode == NearbyDrawerMode.COLLAPSED) {
-                                    drawerMode = NearbyDrawerMode.SPECIES
-                                } else if (dragAmount > 14f && drawerMode != NearbyDrawerMode.COLLAPSED) {
-                                    drawerMode = NearbyDrawerMode.COLLAPSED
+                        .pointerInput(drawerMode, sheetHeightState) {
+                            var dragAcc = 0f
+                            var steppedInGesture = false
+                            detectVerticalDragGestures(
+                                onDragEnd = { dragAcc = 0f; steppedInGesture = false },
+                                onDragCancel = { dragAcc = 0f; steppedInGesture = false },
+                            ) { _, dragAmount ->
+                                if (steppedInGesture) return@detectVerticalDragGestures
+                                dragAcc += dragAmount
+                                if (dragAcc < -36f) {
+                                    steppedInGesture = true
+                                    dragAcc = 0f
+                                    if (drawerMode == NearbyDrawerMode.COLLAPSED) drawerMode = NearbyDrawerMode.SPECIES
+                                    sheetHeightState = stepSheetHeightUp(sheetHeightState)
+                                } else if (dragAcc > 36f) {
+                                    steppedInGesture = true
+                                    dragAcc = 0f
+                                    val next = stepSheetHeightDown(sheetHeightState)
+                                    sheetHeightState = next
+                                    if (next == SheetHeightState.COLLAPSED) drawerMode = NearbyDrawerMode.COLLAPSED
                                 }
                             }
                         }
                         .clickable {
-                            drawerMode = if (drawerMode == NearbyDrawerMode.COLLAPSED) NearbyDrawerMode.SPECIES else NearbyDrawerMode.COLLAPSED
+                            if (drawerMode == NearbyDrawerMode.COLLAPSED || sheetHeightState == SheetHeightState.COLLAPSED) {
+                                drawerMode = NearbyDrawerMode.SPECIES
+                                sheetHeightState = SheetHeightState.HALF
+                            } else {
+                                drawerMode = NearbyDrawerMode.COLLAPSED
+                                sheetHeightState = SheetHeightState.COLLAPSED
+                            }
                         },
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -870,7 +1457,13 @@ fun MapAndNearbyScreen(
                     }
                     Surface(
                         onClick = {
-                            drawerMode = if (drawerMode == NearbyDrawerMode.COLLAPSED) NearbyDrawerMode.SPECIES else NearbyDrawerMode.COLLAPSED
+                            if (drawerMode == NearbyDrawerMode.COLLAPSED || sheetHeightState == SheetHeightState.COLLAPSED) {
+                                drawerMode = NearbyDrawerMode.SPECIES
+                                sheetHeightState = SheetHeightState.HALF
+                            } else {
+                                drawerMode = NearbyDrawerMode.COLLAPSED
+                                sheetHeightState = SheetHeightState.COLLAPSED
+                            }
                         },
                         shape = RoundedCornerShape(18.dp),
                         color = if (drawerMode == NearbyDrawerMode.COLLAPSED) BirdBrand.HeaderYellow else MaterialTheme.colorScheme.surfaceVariant,
@@ -951,6 +1544,7 @@ fun MapAndNearbyScreen(
                     }
 
                     LazyColumn(
+                        state = nearbySpeciesListState,
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                         contentPadding = PaddingValues(vertical = 4.dp),
@@ -1009,6 +1603,7 @@ fun MapAndNearbyScreen(
                                                 null,
                                             )
                                             drawerMode = NearbyDrawerMode.DETAIL
+                                            sheetHeightState = SheetHeightState.HALF
                                         }
                                     },
                                 )
@@ -1048,6 +1643,7 @@ fun MapAndNearbyScreen(
                                             null,
                                         )
                                         drawerMode = NearbyDrawerMode.DETAIL
+                                        sheetHeightState = SheetHeightState.HALF
                                     },
                                     onNavigate = {
                                         val uri = Uri.parse("geo:${hs.lat},${hs.lon}?q=${hs.lat},${hs.lon}(${Uri.encode(hs.title)})")
@@ -1485,28 +2081,45 @@ fun OfflineMapsManagerDialog(
 }
 
 @Composable
-private fun NearbyObservationRow(
-    obs: NearbyObservationItemDto,
-    onShowOnMap: () -> Unit,
-    onCopyCoords: () -> Unit,
-    onNavigate: () -> Unit,
-    onOpenCard: () -> Unit,
+private fun ClusterSpeciesGroupRow(
+    group: ClusterSpeciesGroup,
+    onClick: () -> Unit,
 ) {
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.background,
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onShowOnMap),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            if (!group.thumb.isNullOrBlank()) {
+                AsyncImage(
+                    model = BuildConfig.SITE_BASE_URL + group.thumb,
+                    contentDescription = group.ruName,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(42.dp)
+                        .clip(RoundedCornerShape(10.dp)),
+                )
+            }
             Column(modifier = Modifier.weight(1f)) {
-                Text(obs.ru, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (obs.latName.isNotBlank()) {
+                Text(
+                    group.ruName,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (group.latName.isNotBlank()) {
                     Text(
-                        obs.latName,
+                        group.latName,
                         style = MaterialTheme.typography.labelSmall,
                         fontStyle = FontStyle.Italic,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1514,25 +2127,90 @@ private fun NearbyObservationRow(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                val info = listOfNotNull(
-                    formatRelativeBirdDate(obs.date).takeIf { it.isNotBlank() },
-                    formatDistanceLabel(obs.distKm).takeIf { it.isNotBlank() },
-                    obs.cardNumber.takeIf { it.isNotBlank() }?.let { "№ $it" },
-                ).joinToString(" · ")
-                Text(info, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            if (obs.lat != 0.0 || obs.lon != 0.0) {
-                IconButton(onClick = onCopyCoords) {
-                    Icon(Icons.Default.ContentCopy, contentDescription = "Скопировать координаты", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = BirdBrand.ActionGreen.copy(alpha = 0.12f),
+            ) {
+                Text(
+                    group.observationsCount.toString(),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = BirdBrand.ActionGreen,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                )
             }
-            if (obs.cardUrl.isNotBlank()) {
-                IconButton(onClick = onOpenCard) {
-                    Icon(Icons.Default.OpenInNew, contentDescription = "Открыть карточку", tint = MaterialTheme.colorScheme.primary)
+            Icon(
+                Icons.Default.ChevronRight,
+                contentDescription = "Открыть наблюдения вида",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun NearbyObservationRow(
+    obs: NearbyObservationItemDto,
+    showSpeciesName: Boolean = true,
+    onShowOnMap: () -> Unit,
+    onNavigate: () -> Unit,
+    onOpenCard: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.background,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = if (obs.cardUrl.isNotBlank()) onOpenCard else onShowOnMap),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                if (showSpeciesName) {
+                    Text(obs.ru, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (obs.latName.isNotBlank()) {
+                        Text(
+                            obs.latName,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontStyle = FontStyle.Italic,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    val info = listOfNotNull(
+                        formatRelativeBirdDate(obs.date).takeIf { it.isNotBlank() },
+                        formatDistanceLabel(obs.distKm).takeIf { it.isNotBlank() },
+                        obs.cardNumber.takeIf { it.isNotBlank() }?.let { "№ $it" },
+                    ).joinToString(" · ")
+                    Text(info, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    Text(
+                        formatRelativeBirdDate(obs.date).ifBlank { obs.date },
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    val info = listOfNotNull(
+                        obs.cardNumber.takeIf { it.isNotBlank() }?.let { "Карточка № $it" },
+                        formatDistanceLabel(obs.distKm).takeIf { it.isNotBlank() },
+                    ).joinToString(" · ")
+                    if (info.isNotBlank()) {
+                        Text(info, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
             IconButton(onClick = onNavigate) {
                 Icon(Icons.Default.Directions, contentDescription = "Маршрут", tint = BirdBrand.ActionGreen)
+            }
+            if (obs.cardUrl.isNotBlank()) {
+                IconButton(onClick = onOpenCard) {
+                    Icon(Icons.Default.ChevronRight, contentDescription = "Открыть карточку", tint = MaterialTheme.colorScheme.primary)
+                }
             }
         }
     }
@@ -1545,10 +2223,13 @@ private data class MapHit(
     val date: String,
     val names: List<String>,
     val bounds: SquareBoxDto?,
+    val subPointCount: Int = 1,
+    val selectionKey: String = "",
 )
 
 private class BirdLayer(
     val rows: List<ru.rubirds.app.data.remote.dto.MapClusterPointDto>,
+    val selectedClusterKey: String? = null,
     val onTap: (MapHit) -> Unit,
 ) : org.osmdroid.views.overlay.Overlay() {
     private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
@@ -1611,10 +2292,17 @@ private class BirdLayer(
         }
         groups = clusters
         for (g in groups) {
-            val r = (if (g.count > 1) 17 else 9) * d
+            val gBounds = SquareBoxDto(s = g.minLat, n = g.maxLat, w = g.minLon, e = g.maxLon)
+            val gKey = clusterSelectionKey((g.minLat + g.maxLat) / 2.0, (g.minLon + g.maxLon) / 2.0, gBounds)
+            val isSelected = selectedClusterKey != null && selectedClusterKey == gKey
+            val r = (if (g.count > 1) 17 else 9) * d + (if (isSelected) 3 * d else 0f)
+            if (isSelected) {
+                paint.color = 0x55146c43
+                canvas.drawCircle(g.x, g.y, r + 7 * d, paint)
+            }
             paint.color = android.graphics.Color.WHITE
-            canvas.drawCircle(g.x, g.y, r + 2 * d, paint)
-            paint.color = 0xffb33522.toInt()
+            canvas.drawCircle(g.x, g.y, r + (if (isSelected) 3 else 2) * d, paint)
+            paint.color = if (isSelected) 0xff146c43.toInt() else 0xffb33522.toInt()
             canvas.drawCircle(g.x, g.y, r, paint)
             if (g.count > 1) {
                 val label = when {
@@ -1634,6 +2322,8 @@ private class BirdLayer(
         if (kotlin.math.hypot(g.x - e.x, g.y - e.y) > 24 * map.resources.displayMetrics.density) return false
         val center = map.projection.fromPixels(g.x.toInt(), g.y.toInt())
         val namesList = g.names.filter { it.isNotBlank() }
+        val hitBounds = SquareBoxDto(s = g.minLat, n = g.maxLat, w = g.minLon, e = g.maxLon)
+        val selKey = clusterSelectionKey((g.minLat + g.maxLat) / 2.0, (g.minLon + g.maxLon) / 2.0, hitBounds)
         onTap(
             MapHit(
                 center = GeoPoint(center.latitude, center.longitude),
@@ -1641,7 +2331,9 @@ private class BirdLayer(
                 speciesCount = maxOf(g.speciesCount, namesList.size),
                 date = g.date,
                 names = namesList,
-                bounds = SquareBoxDto(s = g.minLat, n = g.maxLat, w = g.minLon, e = g.maxLon),
+                bounds = hitBounds,
+                subPointCount = g.n,
+                selectionKey = selKey,
             )
         )
         return true
