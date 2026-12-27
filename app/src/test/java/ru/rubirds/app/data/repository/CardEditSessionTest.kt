@@ -158,6 +158,19 @@ class CardEditSessionTest {
     }
 
     @Test
+    fun validateServerCardForRestoreNormalizesLegacyZeroCountTo1() {
+        val zeroObs = listOf(ServerObservationDto(rowIndex = 1, taxonCode = "T1", ru = "Синица", count = 0, gps = "55.75, 37.61"))
+        val card = ServerCardDto(id = "srv-1", date = "2026-12-20T09:00:00", version = "v2", observations = zeroObs, track = emptyList())
+        val res = validateServerCardForRestore(card, "srv-1")
+        assertTrue(res.isSuccess)
+        assertEquals(1, res.getOrThrow().observations.single().count)
+        assertEquals(1, res.getOrThrow().card.observations!!.single().count)
+
+        val negativeCard = card.copy(observations = listOf(zeroObs.single().copy(count = -1)))
+        assertTrue(validateServerCardForRestore(negativeCard, "srv-1").isFailure)
+    }
+
+    @Test
     fun bug06TenConcurrentIncrementsNeverLoseUpdatesUnderMutex() = runBlocking {
         val mutex = Mutex()
         var snap = CardWithObservations(sampleCard(), listOf(sampleObs(count = 3)), emptyList()).toEditableSnapshot()

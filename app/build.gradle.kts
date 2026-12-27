@@ -15,8 +15,8 @@ android {
         applicationId = "ru.rubirds.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 68
-        versionName = "4.0.67"
+        versionCode = 69
+        versionName = "4.0.68"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
@@ -65,7 +65,7 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
-            versionNameSuffix = "-tinyasr-exp.1"
+            versionNameSuffix = "-tinyasr-exp.2"
             ndk.abiFilters += "x86_64"
         }
     }
@@ -103,7 +103,7 @@ android {
 }
 
 androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) { variant ->
-    variant.outputs.forEach { it.versionCode.set(69) }
+    variant.outputs.forEach { it.versionCode.set(70) }
 }
 
 dependencies {

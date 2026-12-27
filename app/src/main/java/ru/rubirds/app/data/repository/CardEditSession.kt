@@ -576,6 +576,12 @@ data class ValidatedServerCardForRestore(
     val trackPoints: List<Pair<ServerTrackPointDto, LatLon>>,
 )
 
+/**
+ * Legacy 1C cards can store 0 adults; 1C posting treats 0 as 1 and MobileAPI serializes it as count=0.
+ * Normalize such rows to 1 on import instead of rejecting the whole card/journal.
+ */
+internal fun normalizeLegacyServerCount(count: Int): Int = if (count == 0) 1 else count
+
 fun validateServerCardForRestore(
     sc: ServerCardDto,
     expectedServerId: String,
@@ -595,7 +601,7 @@ fun validateServerCardForRestore(
         if (o.taxonCode.isBlank() && o.ru.isBlank()) {
             return Result.failure(IllegalStateException("Некорректная строка встречи #${idx + 1}."))
         }
-        if (o.count < 1) {
+        if (o.count < 0) {
             return Result.failure(IllegalStateException("Некорректное количество особей в строке #${idx + 1}."))
         }
     }
@@ -610,7 +616,13 @@ fun validateServerCardForRestore(
         }
         parsedTrack.add(tp to parsed.toLatLon())
     }
-    return Result.success(ValidatedServerCardForRestore(sc, obsList, parsedTrack))
+    val normalizedObs = obsList.map { o ->
+        val normalized = normalizeLegacyServerCount(o.count)
+        if (normalized == o.count) o else o.copy(count = normalized)
+    }
+    return Result.success(
+        ValidatedServerCardForRestore(sc.copy(observations = normalizedObs), normalizedObs, parsedTrack)
+    )
 }
 
 /**

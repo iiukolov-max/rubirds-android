@@ -930,7 +930,7 @@ class RuBirdsRepository(
         val remoteObs = sc.observations ?: return SaveRemoteOutcome.REJECTED_INVALID
         val remoteTrack = sc.track ?: return SaveRemoteOutcome.REJECTED_INVALID
         for (o in remoteObs) {
-            if ((o.taxonCode.isBlank() && o.ru.isBlank()) || o.count < 1) {
+            if ((o.taxonCode.isBlank() && o.ru.isBlank()) || o.count < 0) {
                 return SaveRemoteOutcome.REJECTED_INVALID
             }
         }
@@ -994,7 +994,7 @@ class RuBirdsRepository(
                 taxonCode = o.taxonCode,
                 ruName = o.ru,
                 latName = o.lat,
-                count = o.count,
+                count = normalizeLegacyServerCount(o.count),
                 note = o.note,
                 gps = o.gps,
                 latitude = parsed?.lat,

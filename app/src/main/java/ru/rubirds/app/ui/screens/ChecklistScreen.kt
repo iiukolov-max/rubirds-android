@@ -53,6 +53,25 @@ import java.util.Locale
 
 private enum class ChecklistSubPage { LIST, FINISH }
 
+data class ChecklistVoiceControls(
+    val voiceState: VoiceEngineState,
+    val voiceSuggestions: List<VoiceMatchResult>,
+    val onStartVoice: (Boolean) -> Unit,
+    val voiceNotice: String,
+    val voicePending: Boolean,
+    val onVoiceChoice: (TaxonEntity) -> Unit,
+    val onResetVoice: () -> Unit,
+    val onDismissChoice: () -> Unit,
+    val onStartSmartVoice: (Boolean) -> Unit,
+    val smartVoiceActive: Boolean,
+    val canCorrectVoice: Boolean,
+    val onCorrectLastVoiceSpecies: (TaxonEntity) -> Unit,
+    val onFinishSmartVoice: () -> Unit,
+    val onCancelSmartVoice: () -> Unit,
+    val speechState: ru.rubirds.app.voice.SpeechEngineState,
+    val onStopVoice: () -> Unit,
+)
+
 @Composable
 fun ChecklistScreen(
     activeCardBundle: CardWithObservations?,
@@ -68,8 +87,6 @@ fun ChecklistScreen(
     countryChecklistName: String = "",
     catalogError: String?,
     liveTrack: LiveTrackState,
-    voiceState: VoiceEngineState,
-    voiceSuggestions: List<VoiceMatchResult>,
     currentGps: LatLon?,
     currentDay: java.time.LocalDate = java.time.LocalDate.now(),
     liferBanner: String?,
@@ -85,29 +102,7 @@ fun ChecklistScreen(
     onUploadCard: () -> Unit,
     onSaveWithoutUpload: () -> Unit,
     onToggleTrack: () -> Unit,
-    onStartVoice: (Boolean) -> Unit,
-    voiceNotice: String,
-    voicePending: Boolean,
-    onVoiceChoice: (TaxonEntity) -> Unit,
-    onResetVoice: () -> Unit,
-    onDismissChoice: () -> Unit,
-    onStartSmartVoice: (Boolean) -> Unit = {},
-    smartVoiceActive: Boolean = false,
-    canCorrectVoice: Boolean = false,
-    onCorrectLastVoiceSpecies: (TaxonEntity) -> Unit = {},
-    onFinishSmartVoice: () -> Unit = {},
-    onCancelSmartVoice: () -> Unit = {},
-    onDismissVoiceDraft: () -> Unit = {},
-    onUpdateVoiceDraftCount: (String, Int) -> Unit = { _, _ -> },
-    onSetVoiceDraftCount: (String, Int) -> Unit = { _, _ -> },
-    onReplaceVoiceDraftTaxon: (String, TaxonEntity) -> Unit = { _, _ -> },
-    onRemoveVoiceDraftItem: (String) -> Unit = {},
-    onSetVoiceDraftDuplicateResolution: (String, ru.rubirds.app.voice.DuplicateResolution) -> Unit = { _, _ -> },
-    onCommitVoiceDraft: () -> Unit = {},
-    speechState: ru.rubirds.app.voice.SpeechEngineState = ru.rubirds.app.voice.SpeechEngineState.Idle,
-    voiceDraftItems: List<ru.rubirds.app.voice.VoiceParsedItem> = emptyList(),
-    voiceUnrecognized: List<String> = emptyList(),
-    onStopVoice: () -> Unit,
+    voice: ChecklistVoiceControls,
     seen: ru.rubirds.app.ui.viewmodel.SeenHistory,
     countryCode: String,
     defaultRegionCode: String = "",
@@ -197,7 +192,7 @@ fun ChecklistScreen(
     LaunchedEffect(isCompletedCard) {
         if (isCompletedCard) {
             voiceMode = false
-            onStopVoice()
+            voice.onStopVoice()
             if (!isEditingCompleted) {
                 searching = false
                 searchQuery = ""
@@ -216,7 +211,7 @@ fun ChecklistScreen(
     val micPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
-        if (granted) onStartVoice(constrained)
+        if (granted) voice.onStartVoice(constrained)
     }
 
     val smartMicPrefs = remember { ctx.getSharedPreferences("rubirds_voice_prefs", android.content.Context.MODE_PRIVATE) }
@@ -226,13 +221,13 @@ fun ChecklistScreen(
     val smartMicPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
-        if (granted) onStartSmartVoice(pendingOffline)
+        if (granted) voice.onStartSmartVoice(pendingOffline)
         else voiceSetupError = "Разрешите доступ к микрофону для голосового ввода."
     }
     val startSmartVoice: (Boolean) -> Unit = { offline ->
         voiceSetupError = ""
         val micGranted = ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-        if (micGranted) onStartSmartVoice(offline)
+        if (micGranted) voice.onStartSmartVoice(offline)
         else {
             pendingOffline = offline
             smartMicPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
@@ -553,17 +548,17 @@ fun ChecklistScreen(
             onUpdateCard = onUpdateCard,
             onUpdateCommonCardCoordinates = onUpdateCommonCardCoordinates,
             onUpload = {
-                onStopVoice()
+                voice.onStopVoice()
                 onUploadCard()
                 onBackHome()
             },
             onSaveOnly = {
-                onStopVoice()
+                voice.onStopVoice()
                 onSaveWithoutUpload()
                 onBackHome()
             },
             onCloseWithoutFinish = {
-                onStopVoice()
+                voice.onStopVoice()
                 onBackHome()
             },
         )
@@ -587,7 +582,7 @@ fun ChecklistScreen(
             },
             backLabel = "",
             onBack = {
-                onStopVoice()
+                voice.onStopVoice()
                 if (isCompletedCard && hasActiveEditSession) {
                     if (activeEditHasChanges) {
                         showExitUnsavedDialog = true
@@ -695,31 +690,31 @@ fun ChecklistScreen(
         }
 
         if (voiceMode) {
-            DisposableEffect(Unit) { onDispose { onStopVoice() } }
+            DisposableEffect(Unit) { onDispose { voice.onStopVoice() } }
             VoiceModeBody(
-                voiceState = voiceState,
-                suggestions = voiceSuggestions,
+                voiceState = voice.voiceState,
+                suggestions = voice.voiceSuggestions,
                 observed = groupedObserved,
                 onToggleVoice = {
-                    if (voiceState is VoiceEngineState.Listening) {
-                        onStopVoice()
+                    if (voice.voiceState is VoiceEngineState.Listening) {
+                        voice.onStopVoice()
                     } else {
                         val micGranted = ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-                        if (micGranted) onStartVoice(constrained)
+                        if (micGranted) voice.onStartVoice(constrained)
                         else micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
                     }
                 },
-                notice = voiceNotice,
-                pending = voicePending,
+                notice = voice.voiceNotice,
+                pending = voice.voicePending,
                 catalog = species,
                 constrained = constrained,
                 onDictionary = {
                     constrained = it
-                    if (voiceState is VoiceEngineState.Listening) onStartVoice(it)
+                    if (voice.voiceState is VoiceEngineState.Listening) voice.onStartVoice(it)
                 },
-                onReset = onResetVoice,
-                dismiss = onDismissChoice,
-                onPickSuggestion = onVoiceChoice,
+                onReset = voice.onResetVoice,
+                dismiss = voice.onDismissChoice,
+                onPickSuggestion = voice.onVoiceChoice,
                 onTapObs = { editingObservation = it },
                 modifier = Modifier.weight(1f),
             )
@@ -758,17 +753,17 @@ fun ChecklistScreen(
                         if (allowAutoGps) {
                             IconButton(
                                 onClick = {
-                                    if (smartVoiceActive) {
-                                        onFinishSmartVoice()
+                                    if (voice.smartVoiceActive) {
+                                        voice.onFinishSmartVoice()
                                     } else {
                                         triggerSmartVoice()
                                     }
                                 },
                             ) {
                                 Icon(
-                                    if (smartVoiceActive) Icons.Default.Stop else Icons.Default.Mic,
+                                    if (voice.smartVoiceActive) Icons.Default.Stop else Icons.Default.Mic,
                                     contentDescription = "Голосовой ввод видов",
-                                    tint = if (smartVoiceActive) Color(0xFFC62828) else BirdBrand.ActionGreen,
+                                    tint = if (voice.smartVoiceActive) Color(0xFFC62828) else BirdBrand.ActionGreen,
                                 )
                             }
                         }
@@ -790,17 +785,17 @@ fun ChecklistScreen(
                                 {
                                     IconButton(
                                         onClick = {
-                                            if (smartVoiceActive) {
-                                                onFinishSmartVoice()
+                                            if (voice.smartVoiceActive) {
+                                                voice.onFinishSmartVoice()
                                             } else {
                                                 triggerSmartVoice()
                                             }
                                         },
                                     ) {
                                         Icon(
-                                            if (smartVoiceActive) Icons.Default.Stop else Icons.Default.Mic,
+                                            if (voice.smartVoiceActive) Icons.Default.Stop else Icons.Default.Mic,
                                             contentDescription = "Голосовой ввод видов",
-                                            tint = if (smartVoiceActive) Color(0xFFC62828) else BirdBrand.ActionGreen,
+                                            tint = if (voice.smartVoiceActive) Color(0xFFC62828) else BirdBrand.ActionGreen,
                                         )
                                     }
                                 }
@@ -852,24 +847,24 @@ fun ChecklistScreen(
                     }
                 }
             }
-            if (speechState !is ru.rubirds.app.voice.SpeechEngineState.Idle) {
+            if (voice.speechState !is ru.rubirds.app.voice.SpeechEngineState.Idle) {
                 ru.rubirds.app.ui.components.CompactVoiceListeningStrip(
-                    state = speechState,
-                    onFinish = onFinishSmartVoice,
-                    onCancel = onCancelSmartVoice,
+                    state = voice.speechState,
+                    onFinish = voice.onFinishSmartVoice,
+                    onCancel = voice.onCancelSmartVoice,
                     onRetry = triggerSmartVoice,
                 )
             }
-            if (voiceSetupError.isNotBlank() || voiceNotice.isNotBlank() || canCorrectVoice) {
+            if (voiceSetupError.isNotBlank() || voice.voiceNotice.isNotBlank() || voice.canCorrectVoice) {
                 var correct by remember { mutableStateOf(false) }
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(voiceSetupError.ifBlank { voiceNotice }, Modifier.weight(1f),
+                    Text(voiceSetupError.ifBlank { voice.voiceNotice }, Modifier.weight(1f),
                         style = MaterialTheme.typography.labelSmall, maxLines = 2)
-                    if (canCorrectVoice) TextButton(onClick = {
-                        onCancelSmartVoice()
+                    if (voice.canCorrectVoice) TextButton(onClick = {
+                        voice.onCancelSmartVoice()
                         correct = true
                     }) { Text("Исправить вид") }
                 }
@@ -890,7 +885,7 @@ fun ChecklistScreen(
                                 OutlinedTextField(query, { query = it }, label = { Text("Название вида") }, singleLine = true)
                                 LazyColumn(Modifier.heightIn(max = 230.dp)) {
                                     items(matches) { taxon ->
-                                        TextButton(onClick = { correct = false; onCorrectLastVoiceSpecies(taxon) }) {
+                                        TextButton(onClick = { correct = false; voice.onCorrectLastVoiceSpecies(taxon) }) {
                                             Text(taxon.ru)
                                         }
                                     }
