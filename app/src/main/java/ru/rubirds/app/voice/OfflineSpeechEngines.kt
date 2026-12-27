@@ -33,7 +33,7 @@ class VoskSpeechRecognitionEngine(private val app: Context) : SpeechRecognitionE
                 val texts = if (alternatives == null) listOf(result.optString("text")) else
                     (0 until alternatives.length()).mapNotNull { alternatives.optJSONObject(it)?.optString("text") }
                 return RecognitionFrame(finalHypotheses = texts.map(String::trim).filter(String::isNotBlank)
-                    .distinct().map { SpeechHypothesis(it) })
+                    .distinct().mapIndexed { rank, text -> SpeechHypothesis(text, rank = rank) })
             }
         }
     }
