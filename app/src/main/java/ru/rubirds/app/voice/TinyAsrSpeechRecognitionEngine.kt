@@ -117,7 +117,7 @@ internal class TinyAsrPhraseAccumulator {
         listOf(a.trim(), b.trim()).filter { it.isNotBlank() }.joinToString(" ")
 }
 
-/** TinyASR alternative engine. Model, Silero VAD and native libs are pinned in the debug APK. */
+/** Offline TinyASR engine with a bundled model, Silero VAD, and native libraries. */
 class TinyAsrSpeechRecognitionEngine(private val app: Context) : SpeechRecognitionEngine {
     override val engineId = "tinyasr"
     override val modelVersion = "TinyASR API 10 · en-ru-uk · 7a22af6"
@@ -127,7 +127,7 @@ class TinyAsrSpeechRecognitionEngine(private val app: Context) : SpeechRecogniti
         runCatching { app.assets.open(name).use { true } }.getOrDefault(false)
 
     private fun abiSupported(): Boolean =
-        Build.SUPPORTED_ABIS.any { it == "arm64-v8a" || it == "x86_64" }
+        Build.SUPPORTED_ABIS.any { it == "armeabi-v7a" || it == "arm64-v8a" || it == "x86_64" }
 
     private fun nativeLoads(): Boolean = runCatching {
         TinyAsrNative

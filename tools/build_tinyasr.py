@@ -14,7 +14,11 @@ ARTIFACTS = {
     "en-ru-uk.tzf.gz": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53",
     "silero_vad.onnx.gz": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
 }
-ABIS = {"arm64-v8a": "aarch64-linux-android", "x86_64": "x86_64-linux-android"}
+ABIS = {
+    "armeabi-v7a": ("armv7-linux-androideabi", "armv7a-linux-androideabi"),
+    "arm64-v8a": ("aarch64-linux-android", "aarch64-linux-android"),
+    "x86_64": ("x86_64-linux-android", "x86_64-linux-android"),
+}
 
 def run(*command, **kwargs):
     return subprocess.run(command, check=True, **kwargs)
@@ -30,6 +34,7 @@ def main():
     parser.add_argument("--ndk", required=True, type=Path)
     parser.add_argument("--host", default="windows-x86_64" if os.name == "nt" else "linux-x86_64")
     parser.add_argument("--abi", choices=ABIS, action="append")
+    parser.add_argument("--source-set", choices=("debug", "main"), default="debug")
     args = parser.parse_args()
     ndk = args.ndk.resolve()
     if "Pkg.Revision = 28.2.13676358" not in (ndk / "source.properties").read_text():
@@ -55,20 +60,24 @@ def main():
         content = file.read_bytes()
         if hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest() != item["sha"]:
             raise RuntimeError(f"Unexpected TinyASR source content: {path}")
-    debug = ROOT / "app/src/debug"
+    source_set = ROOT / "app/src" / args.source_set
     for abi in args.abi or ABIS:
-        target = ABIS[abi]
+        rust_target, clang_target = ABIS[abi]
         env = os.environ.copy()
         env["RUSTFLAGS"] = "-C relocation-model=pic"
+        if abi == "armeabi-v7a":
+            # TinyASR's ARMv7 inline assembly uses NEON. Android NDK r28c
+            # enables NEON for this ABI; match it in the Rust target.
+            env["RUSTFLAGS"] += " -C target-feature=+neon"
         run("cargo", "+1.94.0", "build", "--locked", "--release", "--features", "c-api",
-            "--lib", "--target", target, cwd=source, env=env)
-        output = debug / "jniLibs" / abi / "libtinyasr_rubirds.so"
+            "--lib", "--target", rust_target, cwd=source, env=env)
+        output = source_set / "jniLibs" / abi / "libtinyasr_rubirds.so"
         output.parent.mkdir(parents=True, exist_ok=True)
-        run(clang, f"--target={target}26", "-O2", "-fPIC", "-shared",
+        run(clang, f"--target={clang_target}26", "-O2", "-fPIC", "-shared",
             "-Wl,-z,max-page-size=16384", "-Wl,--no-undefined", "-static-libstdc++",
             "-I", source / "include", ROOT / "app/src/main/cpp/tinyasr_jni.cpp",
-            source / "target" / target / "release/libtinyasr.a", "-ldl", "-lm", "-llog", "-o", output)
-    assets = debug / "assets/asr/tinyasr"
+            source / "target" / rust_target / "release/libtinyasr.a", "-ldl", "-lm", "-llog", "-o", output)
+    assets = source_set / "assets/asr/tinyasr"
     assets.mkdir(parents=True, exist_ok=True)
     for name, digest in ARTIFACTS.items():
         artifact = stage / name

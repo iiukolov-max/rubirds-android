@@ -15,11 +15,11 @@ android {
         applicationId = "ru.rubirds.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 76
-        versionName = "4.0.69"
+        versionCode = 77
+        versionName = "4.0.70"
 
         ndk {
-            abiFilters += listOf("arm64-v8a", "x86_64")
+            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")
         }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
